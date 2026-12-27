@@ -1,0 +1,94 @@
+{
+  "shadow-primitive": {
+    "difference": -11.975,
+    "ci95": [
+      -17.375,
+      -6.549375000000055
+    ],
+    "adjusted": [
+      -18.525,
+      -5.35
+    ],
+    "resolved": true
+  },
+  "reuse-discovery": {
+    "difference": 11.0,
+    "ci95": [
+      6.15,
+      15.725
+    ],
+    "adjusted": [
+      5.1,
+      16.675
+    ],
+    "resolved": true
+  },
+  "updates-discovery": {
+    "difference": 10.700000000000001,
+    "ci95": [
+      5.725,
+      15.7
+    ],
+    "adjusted": [
+      4.575,
+      16.75
+    ],
+    "resolved": true
+  },
+  "discovery-primitive": {
+    "difference": -12.450000000000001,
+    "ci95": [
+      -17.1,
+      -7.875
+    ]
+  },
+  "discovery-shadow": {
+    "difference": -0.47500000000000003,
+    "ci95": [
+      -4.675,
+      3.7
+    ]
+  },
+  "reuse-primitive": {
+    "difference": -1.45,
+    "ci95": [
+      -6.65,
+      3.775
+    ]
+  },
+  "updates-primitive": {
+    "difference": -1.7499999999999998,
+    "ci95": [
+      -6.825,
+      3.3
+    ]
+  },
+  "discovery-discovery_masked": {
+    "difference": 3.1999999999999997,
+    "ci95": [
+      -0.10000000000000027,
+      6.675
+    ]
+  },
+  "reuse-reuse_masked": {
+    "difference": 1.7,
+    "ci95": [
+      -0.17500000000000004,
+      3.575
+    ]
+  },
+  "updates-updates_masked": {
+    "difference": 3.225,
+    "ci95": [
+      0.8750000000000002,
+      5.675
+    ]
+  },
+  "reactive-primitive": {
+    "difference": 21.0,
+    "ci95": [
+      17.25,
+      24.75
+    ]
+  }
+}

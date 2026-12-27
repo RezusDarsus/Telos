@@ -1,0 +1,75 @@
+{
+  "beliefs": [
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 4400
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 4636
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 4309
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 3802
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 4099
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 3829
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 4643
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 4592
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 4578
+    },
+    {
+      "supplied": null,
+      "cheaper": 0,
+      "dearer": 0,
+      "measured_energy": 0.0,
+      "exposure": 4335
+    }
+  ],
+  "experiments": []
+}

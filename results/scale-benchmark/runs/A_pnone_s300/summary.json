@@ -1,0 +1,100 @@
+{
+  "arm": "A",
+  "seed": 300,
+  "prior": "none",
+  "effective_prior": "none",
+  "settings": {
+    "uses_prior": false,
+    "evolution": false,
+    "library": false,
+    "correction": false,
+    "targeted": true,
+    "adaptive": false,
+    "transfer": true,
+    "compose": true,
+    "gemini": false
+  },
+  "training_seconds": 11.459324300005392,
+  "evaluation_seconds": 1.646925500008365,
+  "train_episodes": 1620,
+  "train_steps": 78481,
+  "checkpoints": [
+    {
+      "generation": 1,
+      "twin_episodes": 270,
+      "primitive_steps": 12246,
+      "library_size": 0,
+      "belief_accuracy": 0.0,
+      "belief_coverage": 0.0,
+      "wrong_priors": 0,
+      "correction_recall": null,
+      "correct_prior_retention": null,
+      "experiments": 0
+    },
+    {
+      "generation": 2,
+      "twin_episodes": 540,
+      "primitive_steps": 23904,
+      "library_size": 0,
+      "belief_accuracy": 0.0,
+      "belief_coverage": 0.0,
+      "wrong_priors": 0,
+      "correction_recall": null,
+      "correct_prior_retention": null,
+      "experiments": 0
+    },
+    {
+      "generation": 3,
+      "twin_episodes": 810,
+      "primitive_steps": 34124,
+      "library_size": 0,
+      "belief_accuracy": 0.0,
+      "belief_coverage": 0.0,
+      "wrong_priors": 0,
+      "correction_recall": null,
+      "correct_prior_retention": null,
+      "experiments": 0
+    },
+    {
+      "generation": 4,
+      "twin_episodes": 1080,
+      "primitive_steps": 49239,
+      "library_size": 0,
+      "belief_accuracy": 0.0,
+      "belief_coverage": 0.0,
+      "wrong_priors": 0,
+      "correction_recall": null,
+      "correct_prior_retention": null,
+      "experiments": 0
+    },
+    {
+      "generation": 5,
+      "twin_episodes": 1350,
+      "primitive_steps": 64002,
+      "library_size": 0,
+      "belief_accuracy": 0.0,
+      "belief_coverage": 0.0,
+      "wrong_priors": 0,
+      "correction_recall": null,
+      "correct_prior_retention": null,
+      "experiments": 0
+    },
+    {
+      "generation": 6,
+      "twin_episodes": 1620,
+      "primitive_steps": 78481,
+      "library_size": 0,
+      "belief_accuracy": 0.0,
+      "belief_coverage": 0.0,
+      "wrong_priors": 0,
+      "correction_recall": null,
+      "correct_prior_retention": null,
+      "experiments": 0
+    }
+  ],
+  "promotions": [],
+  "generated_skills": 0,
+  "library": [],
+  "final_unseen_skill_usage": {},
+  "gemini": []
+}

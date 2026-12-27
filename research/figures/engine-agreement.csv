@@ -1,0 +1,4 @@
+regime,both,neither,pairs,fast_only,mujoco_only,disagreement,fast_success,fast_contacts,fast_option_calls,mujoco_success,mujoco_contacts,mujoco_option_calls
+lifelong,53,29,125,10,33,0.344,0.504,4.328,5.776,0.688,2.952,5.808
+primitive,57,37,125,5,26,0.248,0.496,3.92,0,0.664,3.344,0
+reactive,19,3,25,0,3,0.12,0.76,2.6,0,0.88,1.52,0

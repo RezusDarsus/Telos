@@ -1,0 +1,181 @@
+{
+  "regimes": {
+    "lifelong": {
+      "pairs": 125,
+      "fast_only": 10,
+      "mujoco_only": 33,
+      "disagreement": 0.344,
+      "fast_success": 0.504,
+      "fast_contacts": 4.328,
+      "fast_option_calls": 5.776,
+      "mujoco_success": 0.688,
+      "mujoco_contacts": 2.952,
+      "mujoco_option_calls": 5.808
+    },
+    "primitive": {
+      "pairs": 125,
+      "fast_only": 5,
+      "mujoco_only": 26,
+      "disagreement": 0.248,
+      "fast_success": 0.496,
+      "fast_contacts": 3.92,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.664,
+      "mujoco_contacts": 3.344,
+      "mujoco_option_calls": 0
+    },
+    "reactive": {
+      "pairs": 25,
+      "fast_only": 0,
+      "mujoco_only": 3,
+      "disagreement": 0.12,
+      "fast_success": 0.76,
+      "fast_contacts": 2.6,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.88,
+      "mujoco_contacts": 1.52,
+      "mujoco_option_calls": 0
+    }
+  },
+  "policies": {
+    "reactive": {
+      "pairs": 25,
+      "fast_only": 0,
+      "mujoco_only": 3,
+      "disagreement": 0.12,
+      "fast_success": 0.76,
+      "fast_contacts": 2.6,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.88,
+      "mujoco_contacts": 1.52,
+      "mujoco_option_calls": 0
+    },
+    "lifelong_s20": {
+      "pairs": 25,
+      "fast_only": 1,
+      "mujoco_only": 5,
+      "disagreement": 0.24,
+      "fast_success": 0.68,
+      "fast_contacts": 3.36,
+      "fast_option_calls": 4.44,
+      "mujoco_success": 0.84,
+      "mujoco_contacts": 1.88,
+      "mujoco_option_calls": 4.4
+    },
+    "lifelong_s21": {
+      "pairs": 25,
+      "fast_only": 2,
+      "mujoco_only": 8,
+      "disagreement": 0.4,
+      "fast_success": 0.36,
+      "fast_contacts": 6.24,
+      "fast_option_calls": 6.96,
+      "mujoco_success": 0.6,
+      "mujoco_contacts": 4.52,
+      "mujoco_option_calls": 7.24
+    },
+    "lifelong_s22": {
+      "pairs": 25,
+      "fast_only": 3,
+      "mujoco_only": 5,
+      "disagreement": 0.32,
+      "fast_success": 0.6,
+      "fast_contacts": 4.36,
+      "fast_option_calls": 10.56,
+      "mujoco_success": 0.68,
+      "mujoco_contacts": 3.36,
+      "mujoco_option_calls": 10.48
+    },
+    "lifelong_s23": {
+      "pairs": 25,
+      "fast_only": 1,
+      "mujoco_only": 9,
+      "disagreement": 0.4,
+      "fast_success": 0.24,
+      "fast_contacts": 4.12,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.56,
+      "mujoco_contacts": 2.44,
+      "mujoco_option_calls": 0
+    },
+    "lifelong_s24": {
+      "pairs": 25,
+      "fast_only": 3,
+      "mujoco_only": 6,
+      "disagreement": 0.36,
+      "fast_success": 0.64,
+      "fast_contacts": 3.56,
+      "fast_option_calls": 6.92,
+      "mujoco_success": 0.76,
+      "mujoco_contacts": 2.56,
+      "mujoco_option_calls": 6.92
+    },
+    "primitive_s20": {
+      "pairs": 25,
+      "fast_only": 1,
+      "mujoco_only": 5,
+      "disagreement": 0.24,
+      "fast_success": 0.6,
+      "fast_contacts": 5.24,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.76,
+      "mujoco_contacts": 3.48,
+      "mujoco_option_calls": 0
+    },
+    "primitive_s21": {
+      "pairs": 25,
+      "fast_only": 1,
+      "mujoco_only": 5,
+      "disagreement": 0.24,
+      "fast_success": 0.48,
+      "fast_contacts": 3.56,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.64,
+      "mujoco_contacts": 4,
+      "mujoco_option_calls": 0
+    },
+    "primitive_s22": {
+      "pairs": 25,
+      "fast_only": 1,
+      "mujoco_only": 6,
+      "disagreement": 0.28,
+      "fast_success": 0.64,
+      "fast_contacts": 3.04,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.84,
+      "mujoco_contacts": 2,
+      "mujoco_option_calls": 0
+    },
+    "primitive_s23": {
+      "pairs": 25,
+      "fast_only": 2,
+      "mujoco_only": 3,
+      "disagreement": 0.2,
+      "fast_success": 0.16,
+      "fast_contacts": 2.44,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.2,
+      "mujoco_contacts": 4.16,
+      "mujoco_option_calls": 0
+    },
+    "primitive_s24": {
+      "pairs": 25,
+      "fast_only": 0,
+      "mujoco_only": 7,
+      "disagreement": 0.28,
+      "fast_success": 0.6,
+      "fast_contacts": 5.32,
+      "fast_option_calls": 0,
+      "mujoco_success": 0.88,
+      "mujoco_contacts": 3.08,
+      "mujoco_option_calls": 0
+    }
+  },
+  "paired_mujoco_differences": {
+    "20": 0.07999999999999996,
+    "21": -0.040000000000000036,
+    "22": -0.15999999999999992,
+    "23": 0.36000000000000004,
+    "24": -0.12
+  }
+}

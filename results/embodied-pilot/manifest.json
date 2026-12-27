@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "training": 24,
+  "testing": 8,
+  "seeds": 3,
+  "regimes": [
+    "lifelong",
+    "reset",
+    "primitive",
+    "frozen-prior"
+  ]
+}

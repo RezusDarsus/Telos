@@ -1,0 +1,1379 @@
+[
+  {
+    "checkpoint": "124_lifelong.pt",
+    "training_seconds": 9.354003100001137,
+    "stages": [
+      {
+        "family": "warehouse",
+        "hint": 1.6044180355245972,
+        "counts": {
+          "assay": 12,
+          "guard": 0,
+          "train_to_900": 888,
+          "discovery": 385,
+          "train_to_1800": 515
+        },
+        "guard": [],
+        "proposal": {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              6,
+              5,
+              1
+            ],
+            "context": [
+              0.944,
+              0.329,
+              0.968,
+              0.727,
+              0.603,
+              0.578,
+              1.0
+            ],
+            "source": "warehouse",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": -0.028000647063891555,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 4,
+            "wins": 1
+          }
+        },
+        "updates": 268,
+        "maps_and_steps": [
+          [
+            186110000,
+            140
+          ],
+          [
+            186110001,
+            140
+          ],
+          [
+            186110002,
+            140
+          ],
+          [
+            186110003,
+            121
+          ],
+          [
+            186110004,
+            140
+          ],
+          [
+            186110005,
+            140
+          ],
+          [
+            186110006,
+            67
+          ],
+          [
+            186110007,
+            140
+          ],
+          [
+            186110008,
+            56
+          ],
+          [
+            186110009,
+            140
+          ],
+          [
+            186110010,
+            140
+          ],
+          [
+            186110011,
+            39
+          ]
+        ]
+      },
+      {
+        "family": "hospital",
+        "hint": 2.018878296474173,
+        "counts": {
+          "assay": 12,
+          "guard": 0,
+          "train_to_900": 888,
+          "discovery": 509,
+          "train_to_1800": 391
+        },
+        "guard": [],
+        "proposal": {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1
+            ],
+            "context": [
+              0.968,
+              -0.251,
+              0.814,
+              0.795,
+              1.0,
+              1.0,
+              0.606
+            ],
+            "source": "hospital",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": -0.0003410334444012113,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 4,
+            "wins": 0
+          }
+        },
+        "updates": 256,
+        "maps_and_steps": [
+          [
+            186210500,
+            140
+          ],
+          [
+            186210501,
+            140
+          ],
+          [
+            186210502,
+            140
+          ],
+          [
+            186210503,
+            79
+          ],
+          [
+            186210504,
+            42
+          ],
+          [
+            186210505,
+            45
+          ],
+          [
+            186210506,
+            51
+          ],
+          [
+            186210507,
+            23
+          ],
+          [
+            186210508,
+            81
+          ],
+          [
+            186210509,
+            67
+          ],
+          [
+            186210510,
+            80
+          ],
+          [
+            186210511,
+            131
+          ],
+          [
+            186210512,
+            140
+          ],
+          [
+            186210513,
+            20
+          ],
+          [
+            186210514,
+            100
+          ]
+        ]
+      },
+      {
+        "family": "forest",
+        "hint": 1.4809122348120325,
+        "counts": {
+          "assay": 12,
+          "guard": 0,
+          "train_to_900": 888,
+          "discovery": 557,
+          "train_to_1800": 343
+        },
+        "guard": [],
+        "proposal": {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.999,
+              0.044,
+              0.756,
+              0.911,
+              0.755,
+              1.0,
+              0.4
+            ],
+            "source": "warehouse",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.0,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 4,
+            "wins": 0
+          }
+        },
+        "updates": 246,
+        "maps_and_steps": [
+          [
+            186511000,
+            48
+          ],
+          [
+            186511001,
+            77
+          ],
+          [
+            186511002,
+            75
+          ],
+          [
+            186511003,
+            140
+          ],
+          [
+            186511004,
+            118
+          ],
+          [
+            186511005,
+            140
+          ],
+          [
+            186511006,
+            41
+          ],
+          [
+            186511007,
+            140
+          ],
+          [
+            186511008,
+            109
+          ],
+          [
+            186511009,
+            140
+          ],
+          [
+            186511010,
+            129
+          ],
+          [
+            186511011,
+            74
+          ]
+        ]
+      },
+      {
+        "family": "ice",
+        "hint": 1.0152993637294818,
+        "counts": {
+          "assay": 12,
+          "guard": 0,
+          "train_to_900": 888,
+          "discovery": 532,
+          "train_to_1800": 368
+        },
+        "guard": [],
+        "proposal": {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1
+            ],
+            "context": [
+              0.997,
+              -0.083,
+              0.845,
+              0.946,
+              0.788,
+              0.427,
+              0.434
+            ],
+            "source": "hospital",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": -0.16965582700053955,
+            "contacts": 1,
+            "charge_delta": 0.0,
+            "trials": 4,
+            "wins": 0
+          }
+        },
+        "updates": 251,
+        "maps_and_steps": [
+          [
+            186711500,
+            54
+          ],
+          [
+            186711501,
+            140
+          ],
+          [
+            186711502,
+            140
+          ],
+          [
+            186711503,
+            140
+          ],
+          [
+            186711504,
+            121
+          ],
+          [
+            186711505,
+            123
+          ],
+          [
+            186711506,
+            60
+          ],
+          [
+            186711507,
+            105
+          ],
+          [
+            186711508,
+            5
+          ],
+          [
+            186711509,
+            140
+          ],
+          [
+            186711510,
+            56
+          ],
+          [
+            186711511,
+            68
+          ],
+          [
+            186711512,
+            104
+          ]
+        ]
+      },
+      {
+        "family": "disaster",
+        "hint": 1.8411511586798053,
+        "counts": {
+          "assay": 12,
+          "guard": 0,
+          "train_to_900": 888,
+          "discovery": 490,
+          "train_to_1800": 410
+        },
+        "guard": [],
+        "proposal": {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1
+            ],
+            "context": [
+              0.979,
+              -0.205,
+              0.837,
+              0.862,
+              0.95,
+              1.0,
+              0.545
+            ],
+            "source": "hospital",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.0,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 4,
+            "wins": 0
+          }
+        },
+        "updates": 260,
+        "maps_and_steps": [
+          [
+            186912000,
+            89
+          ],
+          [
+            186912001,
+            140
+          ],
+          [
+            186912002,
+            78
+          ],
+          [
+            186912003,
+            78
+          ],
+          [
+            186912004,
+            140
+          ],
+          [
+            186912005,
+            103
+          ],
+          [
+            186912006,
+            55
+          ],
+          [
+            186912007,
+            29
+          ],
+          [
+            186912008,
+            140
+          ],
+          [
+            186912009,
+            36
+          ],
+          [
+            186912010,
+            140
+          ],
+          [
+            186912011,
+            140
+          ],
+          [
+            186912012,
+            68
+          ],
+          [
+            186912013,
+            52
+          ],
+          [
+            186912014,
+            10
+          ]
+        ]
+      },
+      {
+        "family": "unknown_planet",
+        "hint": 1.0118539703213367,
+        "counts": {
+          "assay": 12,
+          "guard": 0,
+          "train_to_900": 888,
+          "discovery": 540,
+          "train_to_1800": 360
+        },
+        "guard": [],
+        "proposal": {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.996,
+              -0.085,
+              0.246,
+              0.893,
+              0.983,
+              0.847,
+              0.693
+            ],
+            "source": "ice",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.031682466433856166,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 4,
+            "wins": 3
+          }
+        },
+        "updates": 250,
+        "maps_and_steps": [
+          [
+            187412500,
+            107
+          ],
+          [
+            187412501,
+            140
+          ],
+          [
+            187412502,
+            124
+          ],
+          [
+            187412503,
+            122
+          ],
+          [
+            187412504,
+            128
+          ],
+          [
+            187412505,
+            69
+          ],
+          [
+            187412506,
+            58
+          ],
+          [
+            187412507,
+            87
+          ],
+          [
+            187412508,
+            53
+          ],
+          [
+            187412509,
+            61
+          ],
+          [
+            187412510,
+            93
+          ],
+          [
+            187412511,
+            69
+          ],
+          [
+            187412512,
+            101
+          ],
+          [
+            187412513,
+            36
+          ]
+        ]
+      }
+    ],
+    "updates": 1531,
+    "steps": 10800,
+    "tests": {
+      "lifelong": [
+        {
+          "scenario_seed": 186170000,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 34
+        },
+        {
+          "scenario_seed": 186170001,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 32
+        },
+        {
+          "scenario_seed": 186170002,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 111
+        },
+        {
+          "scenario_seed": 186170003,
+          "success": true,
+          "contacts": 0,
+          "option_calls": 0,
+          "steps": 55
+        },
+        {
+          "scenario_seed": 186170004,
+          "success": true,
+          "contacts": 0,
+          "option_calls": 0,
+          "steps": 50
+        },
+        {
+          "scenario_seed": 186170005,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 47
+        },
+        {
+          "scenario_seed": 186170006,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 41
+        },
+        {
+          "scenario_seed": 186170007,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 32
+        },
+        {
+          "scenario_seed": 186170008,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 44
+        },
+        {
+          "scenario_seed": 186170009,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 63
+        }
+      ],
+      "masked": [
+        {
+          "scenario_seed": 186170000,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 34
+        },
+        {
+          "scenario_seed": 186170001,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 32
+        },
+        {
+          "scenario_seed": 186170002,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 111
+        },
+        {
+          "scenario_seed": 186170003,
+          "success": true,
+          "contacts": 0,
+          "option_calls": 0,
+          "steps": 55
+        },
+        {
+          "scenario_seed": 186170004,
+          "success": true,
+          "contacts": 0,
+          "option_calls": 0,
+          "steps": 50
+        },
+        {
+          "scenario_seed": 186170005,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 47
+        },
+        {
+          "scenario_seed": 186170006,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 41
+        },
+        {
+          "scenario_seed": 186170007,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 32
+        },
+        {
+          "scenario_seed": 186170008,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 44
+        },
+        {
+          "scenario_seed": 186170009,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 63
+        }
+      ]
+    }
+  },
+  {
+    "checkpoint": "124_primitive.pt",
+    "training_seconds": 11.194816999999603,
+    "stages": [
+      {
+        "family": "warehouse",
+        "hint": 1.6044180355245972,
+        "counts": {
+          "assay": 12,
+          "train_to_900": 888,
+          "train_to_1800": 900
+        },
+        "guard": [],
+        "proposal": null,
+        "updates": 345,
+        "maps_and_steps": [
+          [
+            186110000,
+            140
+          ],
+          [
+            186110001,
+            140
+          ],
+          [
+            186110002,
+            140
+          ],
+          [
+            186110003,
+            121
+          ],
+          [
+            186110004,
+            140
+          ],
+          [
+            186110005,
+            140
+          ],
+          [
+            186110006,
+            67
+          ],
+          [
+            186110007,
+            140
+          ],
+          [
+            186110008,
+            58
+          ],
+          [
+            186110009,
+            61
+          ],
+          [
+            186110010,
+            35
+          ],
+          [
+            186110011,
+            44
+          ],
+          [
+            186110012,
+            51
+          ],
+          [
+            186110013,
+            33
+          ],
+          [
+            186110014,
+            45
+          ],
+          [
+            186110015,
+            58
+          ],
+          [
+            186110016,
+            140
+          ],
+          [
+            186110017,
+            140
+          ],
+          [
+            186110018,
+            86
+          ],
+          [
+            186110019,
+            9
+          ]
+        ]
+      },
+      {
+        "family": "hospital",
+        "hint": 2.018878296474173,
+        "counts": {
+          "assay": 12,
+          "train_to_900": 888,
+          "train_to_1800": 900
+        },
+        "guard": [],
+        "proposal": null,
+        "updates": 358,
+        "maps_and_steps": [
+          [
+            186210500,
+            73
+          ],
+          [
+            186210501,
+            102
+          ],
+          [
+            186210502,
+            140
+          ],
+          [
+            186210503,
+            97
+          ],
+          [
+            186210504,
+            37
+          ],
+          [
+            186210505,
+            54
+          ],
+          [
+            186210506,
+            44
+          ],
+          [
+            186210507,
+            140
+          ],
+          [
+            186210508,
+            38
+          ],
+          [
+            186210509,
+            82
+          ],
+          [
+            186210510,
+            24
+          ],
+          [
+            186210511,
+            57
+          ],
+          [
+            186210512,
+            25
+          ],
+          [
+            186210513,
+            140
+          ],
+          [
+            186210514,
+            140
+          ],
+          [
+            186210515,
+            140
+          ],
+          [
+            186210516,
+            140
+          ],
+          [
+            186210517,
+            140
+          ],
+          [
+            186210518,
+            39
+          ],
+          [
+            186210519,
+            90
+          ],
+          [
+            186210520,
+            46
+          ]
+        ]
+      },
+      {
+        "family": "forest",
+        "hint": 1.4809122348120325,
+        "counts": {
+          "assay": 12,
+          "train_to_900": 888,
+          "train_to_1800": 900
+        },
+        "guard": [],
+        "proposal": null,
+        "updates": 357,
+        "maps_and_steps": [
+          [
+            186511000,
+            137
+          ],
+          [
+            186511001,
+            140
+          ],
+          [
+            186511002,
+            37
+          ],
+          [
+            186511003,
+            45
+          ],
+          [
+            186511004,
+            43
+          ],
+          [
+            186511005,
+            86
+          ],
+          [
+            186511006,
+            55
+          ],
+          [
+            186511007,
+            74
+          ],
+          [
+            186511008,
+            55
+          ],
+          [
+            186511009,
+            140
+          ],
+          [
+            186511010,
+            76
+          ],
+          [
+            186511011,
+            140
+          ],
+          [
+            186511012,
+            140
+          ],
+          [
+            186511013,
+            114
+          ],
+          [
+            186511014,
+            120
+          ],
+          [
+            186511015,
+            42
+          ],
+          [
+            186511016,
+            132
+          ],
+          [
+            186511017,
+            64
+          ],
+          [
+            186511018,
+            64
+          ],
+          [
+            186511019,
+            84
+          ]
+        ]
+      },
+      {
+        "family": "ice",
+        "hint": 1.0152993637294818,
+        "counts": {
+          "assay": 12,
+          "train_to_900": 888,
+          "train_to_1800": 900
+        },
+        "guard": [],
+        "proposal": null,
+        "updates": 358,
+        "maps_and_steps": [
+          [
+            186711500,
+            140
+          ],
+          [
+            186711501,
+            140
+          ],
+          [
+            186711502,
+            83
+          ],
+          [
+            186711503,
+            134
+          ],
+          [
+            186711504,
+            56
+          ],
+          [
+            186711505,
+            103
+          ],
+          [
+            186711506,
+            140
+          ],
+          [
+            186711507,
+            73
+          ],
+          [
+            186711508,
+            19
+          ],
+          [
+            186711509,
+            140
+          ],
+          [
+            186711510,
+            105
+          ],
+          [
+            186711511,
+            140
+          ],
+          [
+            186711512,
+            140
+          ],
+          [
+            186711513,
+            71
+          ],
+          [
+            186711514,
+            140
+          ],
+          [
+            186711515,
+            140
+          ],
+          [
+            186711516,
+            24
+          ]
+        ]
+      },
+      {
+        "family": "disaster",
+        "hint": 1.8411511586798053,
+        "counts": {
+          "assay": 12,
+          "train_to_900": 888,
+          "train_to_1800": 900
+        },
+        "guard": [],
+        "proposal": null,
+        "updates": 358,
+        "maps_and_steps": [
+          [
+            186912000,
+            140
+          ],
+          [
+            186912001,
+            84
+          ],
+          [
+            186912002,
+            140
+          ],
+          [
+            186912003,
+            102
+          ],
+          [
+            186912004,
+            140
+          ],
+          [
+            186912005,
+            33
+          ],
+          [
+            186912006,
+            140
+          ],
+          [
+            186912007,
+            109
+          ],
+          [
+            186912008,
+            77
+          ],
+          [
+            186912009,
+            93
+          ],
+          [
+            186912010,
+            58
+          ],
+          [
+            186912011,
+            140
+          ],
+          [
+            186912012,
+            140
+          ],
+          [
+            186912013,
+            140
+          ],
+          [
+            186912014,
+            116
+          ],
+          [
+            186912015,
+            136
+          ]
+        ]
+      },
+      {
+        "family": "unknown_planet",
+        "hint": 1.0118539703213367,
+        "counts": {
+          "assay": 12,
+          "train_to_900": 888,
+          "train_to_1800": 900
+        },
+        "guard": [],
+        "proposal": null,
+        "updates": 357,
+        "maps_and_steps": [
+          [
+            187412500,
+            98
+          ],
+          [
+            187412501,
+            130
+          ],
+          [
+            187412502,
+            81
+          ],
+          [
+            187412503,
+            96
+          ],
+          [
+            187412504,
+            108
+          ],
+          [
+            187412505,
+            131
+          ],
+          [
+            187412506,
+            92
+          ],
+          [
+            187412507,
+            78
+          ],
+          [
+            187412508,
+            74
+          ],
+          [
+            187412509,
+            86
+          ],
+          [
+            187412510,
+            72
+          ],
+          [
+            187412511,
+            77
+          ],
+          [
+            187412512,
+            127
+          ],
+          [
+            187412513,
+            68
+          ],
+          [
+            187412514,
+            80
+          ],
+          [
+            187412515,
+            98
+          ],
+          [
+            187412516,
+            63
+          ],
+          [
+            187412517,
+            75
+          ],
+          [
+            187412518,
+            78
+          ],
+          [
+            187412519,
+            61
+          ],
+          [
+            187412520,
+            15
+          ]
+        ]
+      }
+    ],
+    "updates": 2133,
+    "steps": 10800,
+    "tests": {
+      "primitive": [
+        {
+          "scenario_seed": 186170000,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 64
+        },
+        {
+          "scenario_seed": 186170001,
+          "success": true,
+          "contacts": 5,
+          "option_calls": 0,
+          "steps": 62
+        },
+        {
+          "scenario_seed": 186170002,
+          "success": true,
+          "contacts": 5,
+          "option_calls": 0,
+          "steps": 65
+        },
+        {
+          "scenario_seed": 186170003,
+          "success": true,
+          "contacts": 0,
+          "option_calls": 0,
+          "steps": 50
+        },
+        {
+          "scenario_seed": 186170004,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 51
+        },
+        {
+          "scenario_seed": 186170005,
+          "success": false,
+          "contacts": 12,
+          "option_calls": 0,
+          "steps": 58
+        },
+        {
+          "scenario_seed": 186170006,
+          "success": true,
+          "contacts": 4,
+          "option_calls": 0,
+          "steps": 59
+        },
+        {
+          "scenario_seed": 186170007,
+          "success": true,
+          "contacts": 1,
+          "option_calls": 0,
+          "steps": 62
+        },
+        {
+          "scenario_seed": 186170008,
+          "success": true,
+          "contacts": 0,
+          "option_calls": 0,
+          "steps": 52
+        },
+        {
+          "scenario_seed": 186170009,
+          "success": true,
+          "contacts": 7,
+          "option_calls": 0,
+          "steps": 83
+        }
+      ]
+    }
+  }
+]

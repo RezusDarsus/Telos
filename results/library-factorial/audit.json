@@ -1,0 +1,10 @@
+{
+  "probe_pairs": 18432,
+  "runs": 768,
+  "training_episodes": 1244160,
+  "training_primitive_steps": 52606921,
+  "evaluation_episodes": 345600,
+  "recorded_collisions": 0,
+  "replays": 768,
+  "matched_seed_prior_groups": 192
+}

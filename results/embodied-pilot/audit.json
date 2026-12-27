@@ -1,0 +1,6 @@
+{
+  "policies": 12,
+  "replays": 36,
+  "training_episodes": 1728,
+  "training_steps": 180665
+}

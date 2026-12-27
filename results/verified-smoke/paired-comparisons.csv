@@ -1,0 +1,8 @@
+arm,reference,prior,split,metric,paired_seeds,difference,ci95_low,ci95_high
+E,A,50,retention,final_success,1,0,0,0
+E,A,50,retention,mean_checkpoint_success,1,0,0,0
+E,A,50,retention,retention_change_g3_to_g6,1,0,0,0
+E,A,50,shift,final_success,1,0.0,0.0,0.0
+E,A,50,shift,mean_checkpoint_success,1,-0.06666666666666667,-0.06666666666666667,-0.06666666666666667
+E,A,50,unseen,final_success,1,0.0,0.0,0.0
+E,A,50,unseen,mean_checkpoint_success,1,0.03333333333333335,0.03333333333333335,0.03333333333333335

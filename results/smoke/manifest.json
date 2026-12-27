@@ -1,0 +1,27 @@
+{
+  "started_at_utc": "2026-12-24T12:08:00.203527+00:00",
+  "python": "3.14.7",
+  "os": "Windows-11-10.0.26100-SP0",
+  "configuration": {
+    "command": "run",
+    "output": "results\\smoke",
+    "arms": [
+      "A",
+      "E"
+    ],
+    "priors": [
+      "50"
+    ],
+    "seeds": 1,
+    "seed_start": 0,
+    "budget": 24,
+    "eval_worlds": 5,
+    "workers": 1
+  },
+  "planned_runs": [
+    "runs\\A_pnone_s000",
+    "runs\\E_p50_s000"
+  ],
+  "status": "complete",
+  "finished_at_utc": "2026-12-24T12:08:01.598762+00:00"
+}

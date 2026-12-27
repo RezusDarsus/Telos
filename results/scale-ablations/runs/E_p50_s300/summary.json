@@ -1,0 +1,164 @@
+{
+  "arm": "E",
+  "seed": 300,
+  "prior": "50",
+  "effective_prior": "50",
+  "settings": {
+    "uses_prior": true,
+    "evolution": true,
+    "library": false,
+    "correction": true,
+    "targeted": true,
+    "adaptive": true,
+    "transfer": true,
+    "compose": true,
+    "gemini": false
+  },
+  "training_seconds": 18.121202499998617,
+  "evaluation_seconds": 3.0802785999949265,
+  "train_episodes": 1620,
+  "train_steps": 78638,
+  "checkpoints": [
+    {
+      "generation": 1,
+      "twin_episodes": 270,
+      "primitive_steps": 11038,
+      "library_size": 1,
+      "belief_accuracy": 0.5,
+      "belief_coverage": 1.0,
+      "wrong_priors": 5,
+      "correction_recall": 0.0,
+      "correct_prior_retention": 1.0,
+      "experiments": 4
+    },
+    {
+      "generation": 2,
+      "twin_episodes": 540,
+      "primitive_steps": 22741,
+      "library_size": 1,
+      "belief_accuracy": 0.5,
+      "belief_coverage": 1.0,
+      "wrong_priors": 5,
+      "correction_recall": 0.0,
+      "correct_prior_retention": 1.0,
+      "experiments": 8
+    },
+    {
+      "generation": 3,
+      "twin_episodes": 810,
+      "primitive_steps": 33323,
+      "library_size": 1,
+      "belief_accuracy": 0.5,
+      "belief_coverage": 1.0,
+      "wrong_priors": 5,
+      "correction_recall": 0.0,
+      "correct_prior_retention": 1.0,
+      "experiments": 12
+    },
+    {
+      "generation": 4,
+      "twin_episodes": 1080,
+      "primitive_steps": 48626,
+      "library_size": 1,
+      "belief_accuracy": 0.9,
+      "belief_coverage": 1.0,
+      "wrong_priors": 5,
+      "correction_recall": 0.8,
+      "correct_prior_retention": 1.0,
+      "experiments": 16
+    },
+    {
+      "generation": 5,
+      "twin_episodes": 1350,
+      "primitive_steps": 63743,
+      "library_size": 1,
+      "belief_accuracy": 1.0,
+      "belief_coverage": 1.0,
+      "wrong_priors": 5,
+      "correction_recall": 1.0,
+      "correct_prior_retention": 1.0,
+      "experiments": 20
+    },
+    {
+      "generation": 6,
+      "twin_episodes": 1620,
+      "primitive_steps": 78638,
+      "library_size": 1,
+      "belief_accuracy": 1.0,
+      "belief_coverage": 1.0,
+      "wrong_priors": 5,
+      "correction_recall": 1.0,
+      "correct_prior_retention": 1.0,
+      "experiments": 24
+    }
+  ],
+  "promotions": [
+    {
+      "generation": 1,
+      "candidate": "g1-candidate1",
+      "utility_delta": 3.25685,
+      "accepted": true,
+      "paired_worlds": 4
+    },
+    {
+      "generation": 2,
+      "candidate": "g2-candidate1",
+      "utility_delta": -15.1494,
+      "accepted": false,
+      "paired_worlds": 4
+    },
+    {
+      "generation": 3,
+      "candidate": "g3-candidate2",
+      "utility_delta": -4.4444,
+      "accepted": false,
+      "paired_worlds": 4
+    },
+    {
+      "generation": 4,
+      "candidate": "g4-candidate0",
+      "utility_delta": -7.02125,
+      "accepted": false,
+      "paired_worlds": 4
+    },
+    {
+      "generation": 5,
+      "candidate": "g5-candidate0",
+      "utility_delta": -9.96615,
+      "accepted": false,
+      "paired_worlds": 4
+    },
+    {
+      "generation": 6,
+      "candidate": "g6-candidate2",
+      "utility_delta": -2.8095,
+      "accepted": false,
+      "paired_worlds": 4
+    }
+  ],
+  "generated_skills": 18,
+  "library": [
+    {
+      "label": "g1-candidate1",
+      "phases": [
+        [
+          [
+            1.648,
+            0.38,
+            2.035,
+            1.581,
+            2.139,
+            0.354,
+            -0.226
+          ],
+          3
+        ]
+      ],
+      "parents": []
+    }
+  ],
+  "final_unseen_skill_usage": {
+    "g1-candidate1": 11
+  },
+  "gemini": []
+}

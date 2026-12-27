@@ -1,0 +1,44 @@
+<mujoco model="differential robot in warehouse">
+      <compiler angle="radian"/>
+      <option timestep="0.005" gravity="0 0 -9.81" integrator="implicitfast"/>
+      <visual><global offwidth="960" offheight="620"/><headlight ambient=".6 .6 .6" diffuse=".7 .7 .7"/></visual>
+      <asset><texture name="floor-grid" type="2d" builtin="checker" rgb1=".86 .9 .95" rgb2=".93 .95 .98"
+          width="128" height="128"/><material name="floor" texture="floor-grid" texrepeat="14 10" reflectance=".02"/></asset>
+      <worldbody>
+        <light pos="4 3 10" dir="0 0 -1" diffuse=".8 .8 .8" directional="true"/>
+        <geom name="floor" type="plane" size="17 13 .1" material="floor" priority="1"
+              friction="1.0416 .004 .0002" group="0"/>
+        <geom name="goal" type="cylinder" size=".61 .004" pos="12.7 4.734007991309901 .004" contype="0" conaffinity="0"
+              rgba=".15 .66 .35 .72"/>
+        <geom name="charger" type="cylinder" size=".62 .004" pos="2.8 3.4816001565213996 .004" contype="0" conaffinity="0"
+              rgba=".98 .74 .11 .82"/>
+        <geom name="wall0" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="4.096652345331062 2.2008000782607 0.55" size="0.3500000000000001 1.4008000782607 0.55"/><geom name="wall1" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="4.096652345331062 7.6508000782606995 0.55" size="0.3500000000000001 1.5491999217392998 0.55"/><geom name="wall2" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="7.303225933463757 2.2008000782607 0.55" size="0.3500000000000001 1.4008000782607 0.55"/><geom name="wall3" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="7.303225933463757 7.6508000782606995 0.55" size="0.3500000000000001 1.5491999217392998 0.55"/><geom name="wall4" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="10.515886358818044 2.2008000782607 0.55" size="0.34999999999999964 1.4008000782607 0.55"/><geom name="wall5" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="10.515886358818044 7.6508000782606995 0.55" size="0.34999999999999964 1.5491999217392998 0.55"/><geom name="wall6" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="-0.09 5.0 0.55" size="0.09 5.199999999999999 0.55"/><geom name="wall7" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="14.09 5.0 0.55" size="0.08999999999999986 5.199999999999999 0.55"/><geom name="wall8" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="7.0 -0.1 0.55" size="7.0 0.1 0.55"/><geom name="wall9" type="box" group="2" rgba="0.22 0.33 0.46 1" pos="7.0 10.1 0.55" size="7.0 0.09999999999999964 0.55"/>
+        <body name="dynamic0" mocap="true" pos="5.7 5.302976542190389 0.26"><geom name="actor0" type="cylinder" group="2" size="0.51 0.26" rgba="0.90 0.43 0.17 1"/></body><body name="dynamic1" mocap="true" pos="9.0 3.543108015367081 0.26"><geom name="actor1" type="cylinder" group="2" size="0.45 0.26" rgba="0.90 0.43 0.17 1"/></body>
+        
+        <body name="robot" pos="1.1 4.804870972843907 .193">
+          <freejoint/>
+          <geom name="chassis" type="box" size=".25 .203 .075" group="1" mass="4.256754883421029"
+                rgba=".08 .34 .86 1"/>
+          <geom name="nose" type="box" pos=".17 0 .082" size=".069 .096 .01" mass=".018"
+                group="1" rgba=".98 .98 .98 1" contype="0" conaffinity="0"/>
+          <geom name="caster_front" type="sphere" pos=".244 0 -.154" size=".038" mass=".05"
+                group="1" friction=".05 .002 .0001" priority="3" rgba=".19 .22 .27 1"/>
+          <geom name="caster_back" type="sphere" pos="-.244 0 -.154" size=".038" mass=".05"
+                group="1" friction=".05 .002 .0001" priority="3" rgba=".19 .22 .27 1"/>
+          <body name="wheel_l" pos="0 .232 -.043">
+            <joint name="left" axis="0 1 0" damping=".03" armature=".006"/>
+            <geom name="tire_l" type="cylinder" size=".15 .036" euler="1.570796 0 0"
+                  group="1" mass=".32" friction="1.15 .004 .0002" rgba=".08 .09 .12 1"/>
+          </body>
+          <body name="wheel_r" pos="0 -.232 -.043">
+            <joint name="right" axis="0 1 0" damping=".03" armature=".006"/>
+            <geom name="tire_r" type="cylinder" size=".15 .036" euler="1.570796 0 0"
+                  group="1" mass=".32" friction="1.15 .004 .0002" rgba=".08 .09 .12 1"/>
+          </body>
+        </body>
+      </worldbody>
+      <actuator>
+        <velocity name="drive_l" joint="left" kv="1.3" ctrlrange="-20 20" forcerange="-3.2 3.2"/>
+        <velocity name="drive_r" joint="right" kv="1.3" ctrlrange="-20 20" forcerange="-3.2 3.2"/>
+      </actuator>
+    </mujoco>

@@ -1,0 +1,87 @@
+{
+  "training_seeds": [
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "arms": [
+    "enabled",
+    "masked",
+    "primitive"
+  ],
+  "source": "results/embodied-replication",
+  "family": "warehouse",
+  "engine": "fast",
+  "maps_per_pair": 100,
+  "episodes": 1500,
+  "reference_checks": 100,
+  "torch": "2.14.0+cu130",
+  "elapsed_seconds": 41.36168319999888,
+  "status": "complete",
+  "controllers": {
+    "lifelong_s20": {
+      "regime": "lifelong",
+      "training_seed": 20,
+      "checkpoint": "lifelong_s20/final.pt",
+      "sha256": "d9f45d20acf0d2c84a7808685704907077597489fda3f8725037c03a54f8abad"
+    },
+    "lifelong_s21": {
+      "regime": "lifelong",
+      "training_seed": 21,
+      "checkpoint": "lifelong_s21/final.pt",
+      "sha256": "f78334bdabb467a3f29304f3e04d9c54d14c09697220bacbf14ac4ed94a51378"
+    },
+    "lifelong_s22": {
+      "regime": "lifelong",
+      "training_seed": 22,
+      "checkpoint": "lifelong_s22/final.pt",
+      "sha256": "bffae9c7e8bd19f3bf12df738768312beac02767d9a4a975ca705c49247a6d60"
+    },
+    "lifelong_s23": {
+      "regime": "lifelong",
+      "training_seed": 23,
+      "checkpoint": "lifelong_s23/final.pt",
+      "sha256": "06538dce02e0eecd7eb8ed4ae6d330017f876d9547112a50950c5bab6a40c0f2"
+    },
+    "lifelong_s24": {
+      "regime": "lifelong",
+      "training_seed": 24,
+      "checkpoint": "lifelong_s24/final.pt",
+      "sha256": "b7ddf85e0e376abb6d4f87fc1f6c134e7f5236b5247c0456e2293f6397a0ac52"
+    },
+    "primitive_s20": {
+      "regime": "primitive",
+      "training_seed": 20,
+      "checkpoint": "primitive_s20/final.pt",
+      "sha256": "b54415f61a2582cc53b255e08ee9f79eca70ebf089899772537f1890f19121ff"
+    },
+    "primitive_s21": {
+      "regime": "primitive",
+      "training_seed": 21,
+      "checkpoint": "primitive_s21/final.pt",
+      "sha256": "8673970281c77775dcd0668ddcf9f072dc4ac94aa7ea1274e92bbb9aac66b116"
+    },
+    "primitive_s22": {
+      "regime": "primitive",
+      "training_seed": 22,
+      "checkpoint": "primitive_s22/final.pt",
+      "sha256": "ba2f3e2857dfdaad6601ca6e6562cafdd1650ed822d3907262f8ccf37450f1b4"
+    },
+    "primitive_s23": {
+      "regime": "primitive",
+      "training_seed": 23,
+      "checkpoint": "primitive_s23/final.pt",
+      "sha256": "af9706dd42183837a631dd3d73fd0b1e677307743d1df06b0314df571e9994e1"
+    },
+    "primitive_s24": {
+      "regime": "primitive",
+      "training_seed": 24,
+      "checkpoint": "primitive_s24/final.pt",
+      "sha256": "bff147626050c0ab9a7aefcae8f14dfa6a42723fe4fc1d245417ff495ae4dda0"
+    }
+  },
+  "checksum_timing": "retrospective after evaluation",
+  "checksum_reference": "results/transfer-validation/protocol.json"
+}

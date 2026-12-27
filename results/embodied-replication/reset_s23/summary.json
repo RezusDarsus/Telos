@@ -1,0 +1,1315 @@
+{
+  "regime": "reset",
+  "seed": 23,
+  "training_per_stage": 28,
+  "testing_per_split": 10,
+  "stages": [
+    {
+      "stage": 0,
+      "family": "warehouse",
+      "pre": {
+        "success": 0,
+        "reward": -9.87920190462513,
+        "steps": 32,
+        "contacts": 12,
+        "energy": 0.26378452512129097,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 12.667696687327677,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "post": {
+        "success": 0.5,
+        "reward": 6.701141103375885,
+        "steps": 83.3,
+        "contacts": 2.7,
+        "energy": 0.4461222852273553,
+        "charge": 0.14130544018214974,
+        "option_calls": 0,
+        "goal_distance": 3.6767369012671103,
+        "charge_steps": 20.2,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "primitive_only_evaluation": {
+        "success": 0.5,
+        "reward": 6.701141103375885,
+        "steps": 83.3,
+        "contacts": 2.7,
+        "energy": 0.4461222852273553,
+        "charge": 0.14130544018214974,
+        "option_calls": 0,
+        "goal_distance": 3.6767369012671103,
+        "charge_steps": 20.2,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "warehouse": {
+        "success": 0.5,
+        "reward": 6.701141103375885,
+        "steps": 83.3,
+        "contacts": 2.7,
+        "energy": 0.4461222852273553,
+        "charge": 0.14130544018214974,
+        "option_calls": 0,
+        "goal_distance": 3.6767369012671103,
+        "charge_steps": 20.2,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "milestones": [
+        {
+          "training_episodes": 14,
+          "success": 0,
+          "reward": -6.360061490350526,
+          "steps": 90.4,
+          "contacts": 10.8,
+          "energy": 0.4746728170675368,
+          "charge": 0.11283284950255,
+          "option_calls": 0,
+          "goal_distance": 6.84542165077696,
+          "charge_steps": 5.1,
+          "episodes": 10,
+          "distinct_options": 0
+        },
+        {
+          "training_episodes": 28,
+          "success": 0.5,
+          "reward": 6.701141103375885,
+          "steps": 83.3,
+          "contacts": 2.7,
+          "energy": 0.4461222852273553,
+          "charge": 0.14130544018214974,
+          "option_calls": 0,
+          "goal_distance": 3.6767369012671103,
+          "charge_steps": 20.2,
+          "episodes": 10,
+          "distinct_options": 0
+        }
+      ],
+      "skill_library_size": 0,
+      "blocked": [],
+      "transfer_probe": [],
+      "skill_proposals": [
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.987,
+              -0.161,
+              0.726,
+              0.76,
+              0.966,
+              0.288,
+              0.333
+            ],
+            "source": "warehouse",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.027169097738353166,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 5,
+            "wins": 1
+          },
+          "episode": 14
+        },
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              3,
+              1,
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.88,
+              0.475,
+              0.846,
+              0.909,
+              0.681,
+              0.439,
+              1.0
+            ],
+            "source": "warehouse",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": -0.06168459213334848,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 6,
+            "wins": 3
+          },
+          "episode": 28
+        }
+      ],
+      "mobility": {
+        "before": 0.62,
+        "after": 1.526918517779309,
+        "measured": [
+          1.429402376043322,
+          1.5802016395425476,
+          1.5920056119198656,
+          1.4736353960160704
+        ],
+        "independent_reference": 1.5387738273454215,
+        "reference_measurements": [
+          1.3804223445121433,
+          1.6371902306335189,
+          1.6218828884770942,
+          1.455664766213749
+        ],
+        "prior_error": 0.9187738273454215,
+        "updated_error": 0.01185530956611247
+      }
+    },
+    {
+      "stage": 1,
+      "family": "hospital",
+      "pre": {
+        "success": 0,
+        "reward": -9.770148837404637,
+        "steps": 31.1,
+        "contacts": 12,
+        "energy": 0.20912200896484265,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 12.690469408281773,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "post": {
+        "success": 0,
+        "reward": -2.6638631769076175,
+        "steps": 121.3,
+        "contacts": 4.9,
+        "energy": 0.49823922802784115,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 5.4252030455480895,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "primitive_only_evaluation": {
+        "success": 0,
+        "reward": -2.6638631769076175,
+        "steps": 121.3,
+        "contacts": 4.9,
+        "energy": 0.49823922802784115,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 5.4252030455480895,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "warehouse": {
+        "success": 0,
+        "reward": -5.386191196197409,
+        "steps": 101.3,
+        "contacts": 9.6,
+        "energy": 0.5516465693065719,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 5.88143729042833,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "milestones": [
+        {
+          "training_episodes": 14,
+          "success": 0,
+          "reward": -6.967862483658775,
+          "steps": 59.8,
+          "contacts": 11.7,
+          "energy": 0.2836014158149285,
+          "charge": 0.0,
+          "option_calls": 0,
+          "goal_distance": 8.370728274504442,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 0
+        },
+        {
+          "training_episodes": 28,
+          "success": 0,
+          "reward": -2.6638631769076175,
+          "steps": 121.3,
+          "contacts": 4.9,
+          "energy": 0.49823922802784115,
+          "charge": 0.0,
+          "option_calls": 0,
+          "goal_distance": 5.4252030455480895,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 0
+        }
+      ],
+      "skill_library_size": 0,
+      "blocked": [],
+      "transfer_probe": [],
+      "skill_proposals": [
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              5
+            ],
+            "context": [
+              0.932,
+              0.363,
+              0.76,
+              0.645,
+              1.0,
+              0.98,
+              0.216
+            ],
+            "source": "hospital",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": -0.11191786690276556,
+            "contacts": 2,
+            "charge_delta": 0.0,
+            "trials": 12,
+            "wins": 2
+          },
+          "episode": 14
+        },
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.992,
+              0.127,
+              0.702,
+              0.899,
+              0.557,
+              1.0,
+              1.0
+            ],
+            "source": "hospital",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.03983261456266754,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 11,
+            "wins": 4
+          },
+          "episode": 28
+        }
+      ],
+      "mobility": {
+        "before": 0.72,
+        "after": 2.162151415199266,
+        "measured": [
+          1.9990150240583557,
+          2.484327652134338,
+          1.8854699000952984,
+          2.3252878063401754
+        ],
+        "independent_reference": 1.7405221082531406,
+        "reference_measurements": [
+          1.6254513854656574,
+          1.7500725384355063,
+          1.7309716780707747,
+          1.752853617122634
+        ],
+        "prior_error": 1.0205221082531406,
+        "updated_error": 0.4216293069461252
+      }
+    },
+    {
+      "stage": 2,
+      "family": "forest",
+      "pre": {
+        "success": 0,
+        "reward": -9.748027456528492,
+        "steps": 32.2,
+        "contacts": 12,
+        "energy": 0.21365627760360478,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 12.61506926082799,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "post": {
+        "success": 0.5,
+        "reward": 6.139673722084943,
+        "steps": 71.4,
+        "contacts": 4.2,
+        "energy": 0.40374560454629727,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 3.6637337165618526,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "primitive_only_evaluation": {
+        "success": 0.5,
+        "reward": 6.139673722084943,
+        "steps": 71.4,
+        "contacts": 4.2,
+        "energy": 0.40374560454629727,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 3.6637337165618526,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "warehouse": {
+        "success": 0.3,
+        "reward": 1.6904462164408933,
+        "steps": 75.3,
+        "contacts": 8.3,
+        "energy": 0.45142007691889274,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 3.298572522755506,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "milestones": [
+        {
+          "training_episodes": 14,
+          "success": 0,
+          "reward": -1.539381939270158,
+          "steps": 135.4,
+          "contacts": 1.9,
+          "energy": 0.32601137352180465,
+          "charge": 0.0,
+          "option_calls": 0,
+          "goal_distance": 6.055962952079889,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 0
+        },
+        {
+          "training_episodes": 28,
+          "success": 0.5,
+          "reward": 6.139673722084943,
+          "steps": 71.4,
+          "contacts": 4.2,
+          "energy": 0.40374560454629727,
+          "charge": 0.0,
+          "option_calls": 0,
+          "goal_distance": 3.6637337165618526,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 0
+        }
+      ],
+      "skill_library_size": 0,
+      "blocked": [],
+      "transfer_probe": [],
+      "skill_proposals": [
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              0,
+              1
+            ],
+            "context": [
+              0.984,
+              -0.179,
+              0.773,
+              0.926,
+              0.794,
+              1.0,
+              1.0
+            ],
+            "source": "forest",
+            "creation": "crossover/mutation",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": -0.07523550757425838,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 9,
+            "wins": 0
+          },
+          "episode": 14
+        },
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.995,
+              -0.101,
+              0.763,
+              0.946,
+              0.952,
+              1.0,
+              0.944
+            ],
+            "source": "forest",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.026723609486529385,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 11,
+            "wins": 3
+          },
+          "episode": 28
+        }
+      ],
+      "mobility": {
+        "before": 2.08,
+        "after": 1.643390406313705,
+        "measured": [
+          1.3796295913683159,
+          1.6314170307789435,
+          1.6553637818484663,
+          1.8510480445167472
+        ],
+        "independent_reference": 1.5632740020811728,
+        "reference_measurements": [
+          1.6811787798165587,
+          1.3155626948348673,
+          1.445369224345787,
+          1.9294475920189909
+        ],
+        "prior_error": 0.5167259979188272,
+        "updated_error": 0.08011640423253219
+      }
+    },
+    {
+      "stage": 3,
+      "family": "ice",
+      "pre": {
+        "success": 0,
+        "reward": -9.950603681725653,
+        "steps": 37.9,
+        "contacts": 12,
+        "energy": 0.22242382822840173,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 12.610987603986999,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "post": {
+        "success": 0.1,
+        "reward": 1.8128935732961653,
+        "steps": 121.2,
+        "contacts": 3.5,
+        "energy": 0.3610388291447825,
+        "charge": 0.0,
+        "option_calls": 8.1,
+        "goal_distance": 2.6639968987150784,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 1
+      },
+      "primitive_only_evaluation": {
+        "success": 0.5,
+        "reward": 9.74886061334726,
+        "steps": 90.4,
+        "contacts": 0.8,
+        "energy": 0.3113490909825574,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 1.3468120474552863,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "warehouse": {
+        "success": 0,
+        "reward": -4.339539463241307,
+        "steps": 117.4,
+        "contacts": 6.8,
+        "energy": 0.34666956655065906,
+        "charge": 0.0,
+        "option_calls": 5.9,
+        "goal_distance": 6.439763245766881,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 1
+      },
+      "milestones": [
+        {
+          "training_episodes": 14,
+          "success": 0,
+          "reward": -3.342540379815685,
+          "steps": 140,
+          "contacts": 0,
+          "energy": 0.21820808498108646,
+          "charge": 0.022580460150584646,
+          "option_calls": 1.3,
+          "goal_distance": 9.573563288386564,
+          "charge_steps": 11.9,
+          "episodes": 10,
+          "distinct_options": 1
+        },
+        {
+          "training_episodes": 28,
+          "success": 0.1,
+          "reward": 1.8128935732961653,
+          "steps": 121.2,
+          "contacts": 3.5,
+          "energy": 0.3610388291447825,
+          "charge": 0.0,
+          "option_calls": 8.1,
+          "goal_distance": 2.6639968987150784,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 1
+        }
+      ],
+      "skill_library_size": 1,
+      "blocked": [],
+      "transfer_probe": [],
+      "skill_proposals": [
+        {
+          "accepted": true,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              5,
+              1,
+              1
+            ],
+            "context": [
+              0.967,
+              0.253,
+              0.84,
+              0.924,
+              0.403,
+              1.0,
+              0.962
+            ],
+            "source": "ice",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.07360812932105355,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 4,
+            "wins": 4
+          },
+          "episode": 14
+        },
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "context": [
+              1.0,
+              0.001,
+              0.839,
+              0.905,
+              0.969,
+              0.948,
+              0.607
+            ],
+            "source": "ice",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.005955335609187508,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 12,
+            "wins": 1
+          },
+          "episode": 28
+        }
+      ],
+      "mobility": {
+        "before": 2.23,
+        "after": 0.9211081138804216,
+        "measured": [
+          0.8360338457921804,
+          1.0395906841189169,
+          0.7735863486966901,
+          1.0061823819686628
+        ],
+        "independent_reference": 0.8655431489912502,
+        "reference_measurements": [
+          0.81870392155682,
+          0.8991969390271227,
+          1.0611393927763078,
+          0.8318893589553775
+        ],
+        "prior_error": 1.3644568510087498,
+        "updated_error": 0.0555649648891714
+      }
+    },
+    {
+      "stage": 4,
+      "family": "disaster",
+      "pre": {
+        "success": 0,
+        "reward": -9.913233133719789,
+        "steps": 34.4,
+        "contacts": 12,
+        "energy": 0.2709131323445108,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 12.606963067502294,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "post": {
+        "success": 0,
+        "reward": -2.5867742914530876,
+        "steps": 93.5,
+        "contacts": 7.3,
+        "energy": 0.33024739222836624,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 5.025846356949892,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "primitive_only_evaluation": {
+        "success": 0,
+        "reward": -2.5867742914530876,
+        "steps": 93.5,
+        "contacts": 7.3,
+        "energy": 0.33024739222836624,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 5.025846356949892,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "warehouse": {
+        "success": 0,
+        "reward": -3.9893915828976656,
+        "steps": 111.5,
+        "contacts": 7.7,
+        "energy": 0.35066414245561867,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 5.609369140433363,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "milestones": [
+        {
+          "training_episodes": 14,
+          "success": 0,
+          "reward": -5.033677101850823,
+          "steps": 111,
+          "contacts": 6.2,
+          "energy": 0.23646903040287595,
+          "charge": 0.0,
+          "option_calls": 0,
+          "goal_distance": 8.152168574868256,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 0
+        },
+        {
+          "training_episodes": 28,
+          "success": 0,
+          "reward": -2.5867742914530876,
+          "steps": 93.5,
+          "contacts": 7.3,
+          "energy": 0.33024739222836624,
+          "charge": 0.0,
+          "option_calls": 0,
+          "goal_distance": 5.025846356949892,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 0
+        }
+      ],
+      "skill_library_size": 0,
+      "blocked": [],
+      "transfer_probe": [],
+      "skill_proposals": [
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.937,
+              -0.35,
+              0.637,
+              0.771,
+              1.0,
+              0.895,
+              0.537
+            ],
+            "source": "disaster",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.02477103924259337,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 8,
+            "wins": 1
+          },
+          "episode": 14
+        },
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.997,
+              0.082,
+              0.639,
+              0.9,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "source": "disaster",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": -0.21103519844762117,
+            "contacts": 4,
+            "charge_delta": 0.0,
+            "trials": 12,
+            "wins": 0
+          },
+          "episode": 28
+        }
+      ],
+      "mobility": {
+        "before": 0.52,
+        "after": 1.6826600266710643,
+        "measured": [
+          1.7304144710445313,
+          1.634905582297597,
+          1.7948806062442164,
+          1.6276514627672107
+        ],
+        "independent_reference": 2.182709783770199,
+        "reference_measurements": [
+          1.852621012576697,
+          2.3394249169901737,
+          2.1911153129815424,
+          2.174304254558855
+        ],
+        "prior_error": 1.662709783770199,
+        "updated_error": 0.5000497570991347
+      }
+    },
+    {
+      "stage": 5,
+      "family": "unknown_planet",
+      "pre": {
+        "success": 0,
+        "reward": -10.612610657528029,
+        "steps": 43.2,
+        "contacts": 12,
+        "energy": 0.4299772480248289,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 12.77492204507256,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "post": {
+        "success": 0.2,
+        "reward": 3.6800607241006347,
+        "steps": 121.1,
+        "contacts": 1.2,
+        "energy": 0.6430588627643334,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 2.778577805597155,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "primitive_only_evaluation": {
+        "success": 0.2,
+        "reward": 3.6800607241006347,
+        "steps": 121.1,
+        "contacts": 1.2,
+        "energy": 0.6430588627643334,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 2.778577805597155,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "warehouse": {
+        "success": 0,
+        "reward": -5.096243249717705,
+        "steps": 83.5,
+        "contacts": 10,
+        "energy": 0.2942478796763051,
+        "charge": 0.0,
+        "option_calls": 0,
+        "goal_distance": 6.4534836757890695,
+        "charge_steps": 0,
+        "episodes": 10,
+        "distinct_options": 0
+      },
+      "milestones": [
+        {
+          "training_episodes": 14,
+          "success": 0.8,
+          "reward": 13.413012201885811,
+          "steps": 62.5,
+          "contacts": 0.9,
+          "energy": 0.6160229965124254,
+          "charge": 0.0,
+          "option_calls": 0,
+          "goal_distance": 1.0228309469116572,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 0
+        },
+        {
+          "training_episodes": 28,
+          "success": 0.2,
+          "reward": 3.6800607241006347,
+          "steps": 121.1,
+          "contacts": 1.2,
+          "energy": 0.6430588627643334,
+          "charge": 0.0,
+          "option_calls": 0,
+          "goal_distance": 2.778577805597155,
+          "charge_steps": 0,
+          "episodes": 10,
+          "distinct_options": 0
+        }
+      ],
+      "skill_library_size": 0,
+      "blocked": [],
+      "transfer_probe": [],
+      "skill_proposals": [
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1
+            ],
+            "context": [
+              0.994,
+              -0.105,
+              0.72,
+              0.901,
+              0.544,
+              0.84,
+              1.0
+            ],
+            "source": "unknown_planet",
+            "creation": "crossover/mutation",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.002771849463038315,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 12,
+            "wins": 2
+          },
+          "episode": 14
+        },
+        {
+          "accepted": false,
+          "proposed": 14,
+          "candidate": {
+            "actions": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "context": [
+              1.0,
+              -0.016,
+              0.894,
+              0.792,
+              0.918,
+              1.0,
+              1.0
+            ],
+            "source": "unknown_planet",
+            "creation": "trajectory",
+            "evidence": 0.0,
+            "trials": 0
+          },
+          "validation": {
+            "difference": 0.008734365739475197,
+            "contacts": 0,
+            "charge_delta": 0.0,
+            "trials": 12,
+            "wins": 3
+          },
+          "episode": 28
+        }
+      ],
+      "mobility": {
+        "before": 2.18,
+        "after": 1.0749409946655435,
+        "measured": [
+          1.0571803502536408,
+          0.9122989220297109,
+          1.2582660644247234,
+          1.0927016390774462
+        ],
+        "independent_reference": 1.0665986683996296,
+        "reference_measurements": [
+          1.2694896195616283,
+          1.0755604558384286,
+          0.8855955853125749,
+          1.0576368809608305
+        ],
+        "prior_error": 1.1134013316003706,
+        "updated_error": 0.008342326265913913
+      }
+    }
+  ],
+  "final_family_checks": {
+    "warehouse": {
+      "success": 0,
+      "reward": -3.0774955190328894,
+      "steps": 113.1,
+      "contacts": 6.6,
+      "energy": 0.384911484436528,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 5.213054491705533,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": false
+    },
+    "hospital": {
+      "success": 0,
+      "reward": -2.5982002452396245,
+      "steps": 100.4,
+      "contacts": 6.5,
+      "energy": 0.33829602105665757,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 5.329146878621723,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": false
+    },
+    "university": {
+      "success": 0,
+      "reward": -3.7416279541522295,
+      "steps": 63.6,
+      "contacts": 10,
+      "energy": 0.2285998742299047,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 5.810661049424694,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    },
+    "mall": {
+      "success": 0,
+      "reward": -5.4295673957298884,
+      "steps": 71.9,
+      "contacts": 11,
+      "energy": 0.23241747304902297,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 6.7081344424259735,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    },
+    "forest": {
+      "success": 0.1,
+      "reward": 4.1184648862370175,
+      "steps": 130.1,
+      "contacts": 0.3,
+      "energy": 0.4015514857119943,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 1.859309491853835,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": false
+    },
+    "desert": {
+      "success": 0,
+      "reward": 5.797851118403558,
+      "steps": 30.2,
+      "contacts": 0,
+      "energy": 0.3624416173863754,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 2.9842966070580785,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    },
+    "ice": {
+      "success": 0.7,
+      "reward": 13.433538480553628,
+      "steps": 71.8,
+      "contacts": 0,
+      "energy": 0.3154420900004852,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 0.6865712835319877,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": false
+    },
+    "flood": {
+      "success": 0.4,
+      "reward": 8.442510452727984,
+      "steps": 114.9,
+      "contacts": 0,
+      "energy": 0.3986410560749054,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 1.137573301058194,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    },
+    "disaster": {
+      "success": 0,
+      "reward": -4.056514254206603,
+      "steps": 96,
+      "contacts": 5.6,
+      "energy": 0.21893733522575692,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 8.082563475697297,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": false
+    },
+    "maze": {
+      "success": 0,
+      "reward": -3.985714438978789,
+      "steps": 140,
+      "contacts": 1.6,
+      "energy": 0.19963598984204883,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 9.18069272648081,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    },
+    "tunnels": {
+      "success": 0.5,
+      "reward": 4.648647390615352,
+      "steps": 109,
+      "contacts": 5.5,
+      "energy": 0.4011816606917236,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 2.8652112884919245,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    },
+    "construction": {
+      "success": 0,
+      "reward": -3.227739648771876,
+      "steps": 81.2,
+      "contacts": 7.6,
+      "energy": 0.3200118727397864,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 6.065846702906243,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    },
+    "multi_floor": {
+      "success": 0,
+      "reward": 0.7799015054739525,
+      "steps": 140,
+      "contacts": 1.4,
+      "energy": 0.44216356820279756,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 6.313210615086085,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    },
+    "unknown_planet": {
+      "success": 0.6,
+      "reward": 11.217025297229368,
+      "steps": 85,
+      "contacts": 0.1,
+      "energy": 0.5956796147502741,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 0.971572347305719,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": false
+    },
+    "multi_robot": {
+      "success": 0,
+      "reward": 2.534063170501219,
+      "steps": 119.2,
+      "contacts": 1.6,
+      "energy": 0.3425370334510329,
+      "charge": 0.0,
+      "option_calls": 0,
+      "goal_distance": 2.1408477244404307,
+      "charge_steps": 0,
+      "episodes": 10,
+      "distinct_options": 0,
+      "outside_curriculum": true
+    }
+  },
+  "unknown_before_training": {
+    "success": 0,
+    "reward": -10.612610657528029,
+    "steps": 43.2,
+    "contacts": 12,
+    "energy": 0.4299772480248289,
+    "charge": 0.0,
+    "option_calls": 0,
+    "goal_distance": 12.77492204507256,
+    "charge_steps": 0,
+    "episodes": 10,
+    "distinct_options": 0
+  },
+  "warehouse_first": {
+    "success": 0.5,
+    "reward": 6.701141103375885,
+    "steps": 83.3,
+    "contacts": 2.7,
+    "energy": 0.4461222852273553,
+    "charge": 0.14130544018214974,
+    "option_calls": 0,
+    "goal_distance": 3.6767369012671103,
+    "charge_steps": 20.2,
+    "episodes": 10,
+    "distinct_options": 0
+  },
+  "warehouse_return": {
+    "success": 0,
+    "reward": -5.096243249717705,
+    "steps": 83.5,
+    "contacts": 10,
+    "energy": 0.2942478796763051,
+    "charge": 0.0,
+    "option_calls": 0,
+    "goal_distance": 6.4534836757890695,
+    "charge_steps": 0,
+    "episodes": 10,
+    "distinct_options": 0
+  },
+  "hint_memory": {
+    "unknown_planet": 1.0749409946655435
+  },
+  "training_episodes": 168,
+  "training_steps": 18811,
+  "seconds": 46.04113380000126
+}

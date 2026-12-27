@@ -1,0 +1,217 @@
+{
+  "question": "How often do success outcomes change across physics engines for fixed policies?",
+  "primary": "Paired fraction of binary success disagreements by regime over the same controller and world.",
+  "secondary": "Success, contacts per episode and option use. MuJoCo lifelong minus primitive success paired by training seed over the same 25 worlds. All analyses descriptive.",
+  "world_design": "91,300,000 + family index * 100 + index 0 through 4. No exclusion or early stopping.",
+  "families": [
+    "warehouse",
+    "forest",
+    "ice",
+    "disaster",
+    "unknown_planet"
+  ],
+  "worlds": [
+    [
+      "warehouse",
+      91300000
+    ],
+    [
+      "warehouse",
+      91300001
+    ],
+    [
+      "warehouse",
+      91300002
+    ],
+    [
+      "warehouse",
+      91300003
+    ],
+    [
+      "warehouse",
+      91300004
+    ],
+    [
+      "forest",
+      91300100
+    ],
+    [
+      "forest",
+      91300101
+    ],
+    [
+      "forest",
+      91300102
+    ],
+    [
+      "forest",
+      91300103
+    ],
+    [
+      "forest",
+      91300104
+    ],
+    [
+      "ice",
+      91300200
+    ],
+    [
+      "ice",
+      91300201
+    ],
+    [
+      "ice",
+      91300202
+    ],
+    [
+      "ice",
+      91300203
+    ],
+    [
+      "ice",
+      91300204
+    ],
+    [
+      "disaster",
+      91300300
+    ],
+    [
+      "disaster",
+      91300301
+    ],
+    [
+      "disaster",
+      91300302
+    ],
+    [
+      "disaster",
+      91300303
+    ],
+    [
+      "disaster",
+      91300304
+    ],
+    [
+      "unknown_planet",
+      91300400
+    ],
+    [
+      "unknown_planet",
+      91300401
+    ],
+    [
+      "unknown_planet",
+      91300402
+    ],
+    [
+      "unknown_planet",
+      91300403
+    ],
+    [
+      "unknown_planet",
+      91300404
+    ]
+  ],
+  "engines": [
+    "fast",
+    "mujoco"
+  ],
+  "policy_source": "embodied-replication",
+  "controllers": {
+    "reactive": {
+      "controller": "embodied.physics.reactive",
+      "regime": "reactive",
+      "training_seed": null
+    },
+    "lifelong_s20": {
+      "regime": "lifelong",
+      "training_seed": 20,
+      "checkpoint": "lifelong_s20/final.pt",
+      "sha256": "d9f45d20acf0d2c84a7808685704907077597489fda3f8725037c03a54f8abad",
+      "skills": 1,
+      "blocked": []
+    },
+    "lifelong_s21": {
+      "regime": "lifelong",
+      "training_seed": 21,
+      "checkpoint": "lifelong_s21/final.pt",
+      "sha256": "f78334bdabb467a3f29304f3e04d9c54d14c09697220bacbf14ac4ed94a51378",
+      "skills": 2,
+      "blocked": []
+    },
+    "lifelong_s22": {
+      "regime": "lifelong",
+      "training_seed": 22,
+      "checkpoint": "lifelong_s22/final.pt",
+      "sha256": "bffae9c7e8bd19f3bf12df738768312beac02767d9a4a975ca705c49247a6d60",
+      "skills": 3,
+      "blocked": []
+    },
+    "lifelong_s23": {
+      "regime": "lifelong",
+      "training_seed": 23,
+      "checkpoint": "lifelong_s23/final.pt",
+      "sha256": "06538dce02e0eecd7eb8ed4ae6d330017f876d9547112a50950c5bab6a40c0f2",
+      "skills": 2,
+      "blocked": [
+        0
+      ]
+    },
+    "lifelong_s24": {
+      "regime": "lifelong",
+      "training_seed": 24,
+      "checkpoint": "lifelong_s24/final.pt",
+      "sha256": "b7ddf85e0e376abb6d4f87fc1f6c134e7f5236b5247c0456e2293f6397a0ac52",
+      "skills": 2,
+      "blocked": [
+        0
+      ]
+    },
+    "primitive_s20": {
+      "regime": "primitive",
+      "training_seed": 20,
+      "checkpoint": "primitive_s20/final.pt",
+      "sha256": "b54415f61a2582cc53b255e08ee9f79eca70ebf089899772537f1890f19121ff",
+      "skills": 0,
+      "blocked": []
+    },
+    "primitive_s21": {
+      "regime": "primitive",
+      "training_seed": 21,
+      "checkpoint": "primitive_s21/final.pt",
+      "sha256": "8673970281c77775dcd0668ddcf9f072dc4ac94aa7ea1274e92bbb9aac66b116",
+      "skills": 0,
+      "blocked": []
+    },
+    "primitive_s22": {
+      "regime": "primitive",
+      "training_seed": 22,
+      "checkpoint": "primitive_s22/final.pt",
+      "sha256": "ba2f3e2857dfdaad6601ca6e6562cafdd1650ed822d3907262f8ccf37450f1b4",
+      "skills": 0,
+      "blocked": []
+    },
+    "primitive_s23": {
+      "regime": "primitive",
+      "training_seed": 23,
+      "checkpoint": "primitive_s23/final.pt",
+      "sha256": "af9706dd42183837a631dd3d73fd0b1e677307743d1df06b0314df571e9994e1",
+      "skills": 0,
+      "blocked": []
+    },
+    "primitive_s24": {
+      "regime": "primitive",
+      "training_seed": 24,
+      "checkpoint": "primitive_s24/final.pt",
+      "sha256": "bff147626050c0ab9a7aefcae8f14dfa6a42723fe4fc1d245417ff495ae4dda0",
+      "skills": 0,
+      "blocked": []
+    }
+  },
+  "max_steps": 140,
+  "mobility_hint": 0.75,
+  "evaluation": "Frozen, greedy, closed-loop, identical default mobility hint. Shared ranging interface. Contact denotes a control interval with a detected obstacle contact in the respective model.",
+  "sample_replays": "First warehouse seed, MuJoCo, reactive and both learned regimes at training seed 20.",
+  "torch_version": "2.14.0+cu130",
+  "mujoco_version": "3.8.0"
+}

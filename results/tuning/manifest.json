@@ -1,0 +1,77 @@
+{
+  "seeds": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529
+  ],
+  "development": false,
+  "arms": {
+    "primitive": {
+      "search": false,
+      "execute": false
+    },
+    "reuse": {
+      "search": true,
+      "execute": true
+    }
+  },
+  "levels": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "scales": [
+    1,
+    3
+  ],
+  "families": [
+    "warehouse",
+    "hospital",
+    "forest",
+    "ice",
+    "disaster",
+    "unknown_planet"
+  ],
+  "test_maps": 50,
+  "torch": "2.14.0+cu130",
+  "numpy": "2.5.2",
+  "sha256_before_run": {
+    "TUNING.md": "14079fff8b9ff54988846c8cfc3b3dcc92baa02411337137de717420257ae841",
+    "embodied/tuning.py": "4695af7a1a2aa225cc7aeee34cc5ad2b8c5441c306c1a6bbe938cc9b8ddcec95",
+    "embodied/mechanism.py": "89dcd451ca71af8d24c86ff1b7c596048f41f99b95926d9c996f3198d8823228",
+    "embodied/matched.py": "7754f65bd7a345aa4a2ec42ae67adde41b04afe17490deec87a7f5d78fa86a38",
+    "embodied/learning.py": "199506ac2e527219642483609d6ae6fbe3840faa2f7e871394f048ebd483bf3e",
+    "embodied/lifetime.py": "f3131c8d915b14c85d44f5484a96883a52b6a39a4f38ae62edfd13a6ccc78523",
+    "embodied/environment.py": "3463d11a50802505aad6debcc6bb7e9a9218f8d55599daf1b7c2b7a3f144cb2a",
+    "embodied/worlds.py": "983a8c34f631b7eddae35e3c04942a8226463ce6cc3a13a919781cdbc92e9be0",
+    "embodied/physics.py": "11167cd0a8d2b2e8a808eea1ca46d6d5bed495bb7b3fd1bd3859e53961ece412"
+  }
+}

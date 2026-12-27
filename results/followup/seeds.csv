@@ -1,0 +1,6 @@
+training_seed,enabled_success,enabled_contacts,enabled_option_calls,enabled_steps,enabled_goal_distance,masked_success,masked_contacts,masked_option_calls,masked_steps,masked_goal_distance,primitive_success,primitive_contacts,primitive_option_calls,primitive_steps,primitive_goal_distance,enabled_minus_masked_pp,wins_vs_masked,losses_vs_masked,enabled_minus_primitive_pp,wins_vs_primitive,losses_vs_primitive
+20,0.71,5.17,1.8,50.57,2.238895487668984,0.68,5.44,0,59.1,2.5148047963975664,0.56,6.05,0,51.29,3.2953229058154094,3.0,23,20,15.0,25,10
+21,0.2,9.26,6.23,68.85,5.244279778438738,0.43,7.59,0,64.36,3.94571019012886,0.27,9.35,0,65.66,4.446344153856556,-23.0,13,36,-7.0,16,23
+22,0.58,6.7,10.14,54.58,2.888609337163162,0.44,7.59,0,58.04,3.745710422250959,0.7,5.56,0,51.78,2.1143271140351687,14.0,23,9,-12.0,12,24
+23,0.49,6.99,0,53.07,3.3197149307875713,0.49,6.99,0,53.07,3.3197149307875713,0.49,7.29,0,63.13,3.360839937297085,0.0,0,0,0.0,16,16
+24,0.52,6.47,5.17,55.94,3.3275592047855316,0.44,7.02,0,60.07,3.5520823078469426,0.62,6.86,0,56.39,2.744680456669328,8.0,22,14,-10.0,14,24

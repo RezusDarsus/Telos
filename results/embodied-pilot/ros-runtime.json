@@ -1,0 +1,13 @@
+{
+  "runtime": "native ROS 2",
+  "received": {
+    "odom": 30,
+    "battery": 30,
+    "scan": 30
+  },
+  "sample": {
+    "odom": 4.8996909433775455,
+    "battery": 0.698022186756134,
+    "scan": 7
+  }
+}

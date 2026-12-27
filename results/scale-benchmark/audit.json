@@ -1,0 +1,8 @@
+{
+  "replays": 960,
+  "training_episodes": 1555200,
+  "training_primitive_steps": 71402590,
+  "evaluation_episodes": 432000,
+  "recorded_collisions": 0,
+  "runs": 960
+}

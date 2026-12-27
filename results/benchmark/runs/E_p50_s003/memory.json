@@ -1,0 +1,340 @@
+{
+  "beliefs": [
+    {
+      "supplied": -1,
+      "cheaper": 3,
+      "dearer": 0,
+      "measured_energy": 1.6500000000000001,
+      "exposure": 1196
+    },
+    {
+      "supplied": 1,
+      "cheaper": 0,
+      "dearer": 2,
+      "measured_energy": 3.5,
+      "exposure": 708
+    },
+    {
+      "supplied": 1,
+      "cheaper": 3,
+      "dearer": 0,
+      "measured_energy": 2.0999999999999996,
+      "exposure": 1323
+    },
+    {
+      "supplied": -1,
+      "cheaper": 0,
+      "dearer": 2,
+      "measured_energy": 3.0,
+      "exposure": 1053
+    },
+    {
+      "supplied": 1,
+      "cheaper": 2,
+      "dearer": 0,
+      "measured_energy": 1.3,
+      "exposure": 849
+    },
+    {
+      "supplied": 1,
+      "cheaper": 0,
+      "dearer": 2,
+      "measured_energy": 3.7,
+      "exposure": 978
+    },
+    {
+      "supplied": -1,
+      "cheaper": 3,
+      "dearer": 0,
+      "measured_energy": 2.25,
+      "exposure": 1235
+    },
+    {
+      "supplied": -1,
+      "cheaper": 0,
+      "dearer": 2,
+      "measured_energy": 3.3,
+      "exposure": 836
+    },
+    {
+      "supplied": 1,
+      "cheaper": 3,
+      "dearer": 0,
+      "measured_energy": 1.7999999999999998,
+      "exposure": 1363
+    },
+    {
+      "supplied": 1,
+      "cheaper": 0,
+      "dearer": 2,
+      "measured_energy": 2.8,
+      "exposure": 887
+    }
+  ],
+  "experiments": [
+    {
+      "stage": 1,
+      "experiment_seed": 3010,
+      "material": 4,
+      "treatment_energy": 0.65,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 1,
+      "experiment_seed": 3011,
+      "material": 7,
+      "treatment_energy": 1.65,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 1,
+      "experiment_seed": 3012,
+      "material": 8,
+      "treatment_energy": 0.6,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 1,
+      "experiment_seed": 3013,
+      "material": 1,
+      "treatment_energy": 1.75,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 2,
+      "experiment_seed": 3020,
+      "material": 2,
+      "treatment_energy": 0.7,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 2,
+      "experiment_seed": 3021,
+      "material": 5,
+      "treatment_energy": 1.85,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 2,
+      "experiment_seed": 3022,
+      "material": 3,
+      "treatment_energy": 1.5,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 2,
+      "experiment_seed": 3023,
+      "material": 9,
+      "treatment_energy": 1.4,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 3,
+      "experiment_seed": 3030,
+      "material": 0,
+      "treatment_energy": 0.55,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 3,
+      "experiment_seed": 3031,
+      "material": 6,
+      "treatment_energy": 0.75,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 3,
+      "experiment_seed": 3032,
+      "material": 5,
+      "treatment_energy": 1.85,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 3,
+      "experiment_seed": 3033,
+      "material": 2,
+      "treatment_energy": 0.7,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 4,
+      "experiment_seed": 3040,
+      "material": 3,
+      "treatment_energy": 1.5,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 4,
+      "experiment_seed": 3041,
+      "material": 0,
+      "treatment_energy": 0.55,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 4,
+      "experiment_seed": 3042,
+      "material": 6,
+      "treatment_energy": 0.75,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 4,
+      "experiment_seed": 3043,
+      "material": 9,
+      "treatment_energy": 1.4,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 5,
+      "experiment_seed": 3050,
+      "material": 8,
+      "treatment_energy": 0.6,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 5,
+      "experiment_seed": 3051,
+      "material": 7,
+      "treatment_energy": 1.65,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 5,
+      "experiment_seed": 3052,
+      "material": 4,
+      "treatment_energy": 0.65,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 5,
+      "experiment_seed": 3053,
+      "material": 1,
+      "treatment_energy": 1.75,
+      "control_energy": 1.0,
+      "before": 1,
+      "after": 1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 6,
+      "experiment_seed": 3060,
+      "material": 2,
+      "treatment_energy": 0.7,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 6,
+      "experiment_seed": 3061,
+      "material": 8,
+      "treatment_energy": 0.6,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 6,
+      "experiment_seed": 3062,
+      "material": 6,
+      "treatment_energy": 0.75,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    },
+    {
+      "stage": 6,
+      "experiment_seed": 3063,
+      "material": 0,
+      "treatment_energy": 0.55,
+      "control_energy": 1.0,
+      "before": -1,
+      "after": -1,
+      "twin_episodes": 2,
+      "primitive_steps": 2
+    }
+  ]
+}

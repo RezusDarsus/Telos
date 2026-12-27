@@ -1,0 +1,65 @@
+﻿# ZER · Robot navigation and skill discovery
+
+**Can a robot learn useful motion sequences without giving up too much practice time?** In a six-environment simulation, the agent that searched for sequences returned to the warehouse goal on **99 of 460 trials (21.5%)**. The agent that spent the same simulator budget learning from individual actions succeeded on **173 of 460 (37.6%)**.
+
+[Watch the 90-second demo](research/demo.mp4) · [Read the working paper](research/paper.pdf) · [Inspect the paired results](research/figures/README.md) · [Open the protocol](MATCHED.md)
+
+![Warehouse return in the desktop viewer, with the recorded trajectory, robot state and distance trace](research/screens/warehouse.png)
+
+The image shows one selected recording from the earlier five-seed study. Its purpose is to make the controller's behavior inspectable. The experiment below uses 46 fresh training pairs. All results come from simulation.
+
+## Where the performance gap appeared
+
+Both agents retained their neural networks and replay experience as they moved from warehouse to hospital, forest, ice, disaster and an unfamiliar low-gravity environment. Each received **10,800 simulator steps**, including calibration, search and validation. Each training pair returned to the same ten warehouse maps without further updates.
+
+![Warehouse return success under a matched interaction budget](research/figures/matched-training.png)
+
+The gap of **−16.1 percentage points** (paired 95% interval −23.9 to −8.3) measures the whole training strategy. Searching for motion sequences used steps the other learner spent on navigation. The design cannot attribute the difference solely to executing a learned sequence. [Study report](results/matched-training/REPORT.md) · [Seed-by-seed data](results/matched-training/seeds.csv) · [Budget and map assignments](results/matched-training/manifest.json)
+
+| Question | Evidence |
+|---|---|
+| Do the same trained weights benefit from using sequences at deployment? | On 500 fresh maps, five earlier continuous policies scored 50.0% with sequences available and 49.6% with them disabled. The paired 95% interval spans −12.2 to +9.6 points. [Intervention](results/followup/REPORT.md) |
+| Does success transfer between physics engines? | The same policy and world gave different success outcomes in 43 of 125 comparisons for the five sequence-learning controllers. [Cross-engine results](results/transfer-validation/REPORT.md) |
+| How demanding is a fixed library as a benchmark? | In a separate grid study with 48 training seeds, the full agent beat standard reinforcement learning by 8.9 points and trailed a fixed library by 9.9 points. [Grid comparison](research/figures/grid-comparison.csv) |
+
+## Run locally
+
+From the project root with Python 3.14, verify one saved grid trajectory using only the standard library.
+
+```powershell
+python -m robotics replay results/benchmark/runs/E_p50_s003
+```
+
+For the continuous simulator, install Python with Tk support. These Windows commands use an isolated environment. On Linux or macOS, use `.venv/bin/python` for the interpreter.
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r embodied/requirements.txt
+.venv/Scripts/python.exe -m embodied studio results/embodied-replication
+```
+
+Choose `lifelong_s20` and **warehouse return**. At step 30 the robot is 4.55 m from the goal. Use the arrow keys to inspect the crossing and Space to continue.
+
+| Inspect | Launch from the project root |
+|---|---|
+| [Grid navigation and terrain probes](research/screens/grid.png) | `python -m robotics studio --campaign library-factorial` |
+| [MuJoCo recording of the reactive baseline](research/screens/mujoco.png) | `.venv/Scripts/python.exe -m embodied studio results/mujoco-replication` |
+| [Three policies on the same MuJoCo warehouse scene](research/screens/transfer.png) | `.venv/Scripts/python.exe -m embodied studio results/transfer-validation` |
+
+## Reproduce the evidence
+
+Rebuild the charts from saved observations and rerun the tests before launching a new experiment.
+
+```powershell
+.venv/Scripts/python.exe -m research.figures
+.venv/Scripts/python.exe -m research.figures --matched
+.venv/Scripts/python.exe -m unittest discover -s tests
+.venv/Scripts/python.exe -m unittest embodied.test_simulation
+```
+
+To verify all 1,380 matched-study evaluations from the 92 saved checkpoints, run `.venv/Scripts/python.exe -m research.audit_matched`. This replays the primary comparison and the diagnostic with sequences disabled.
+
+- [Grid guide](GRID.md) covers training, prior corruption, ablations and the original [grid paper](PAPER.md).
+- [Continuous guide](EMBODIED.md) covers 15 environment families, continual learning, evaluation and physics.
+- [Frozen intervention](FOLLOWUP.md) and [matched training](MATCHED.md) explain the two distinct tests of learned motion sequences.
+- [Review package](research/PACKAGE.md) lists included data, build commands for the paper and demo, and the limits of the compact copy.

@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "training": 28,
+  "testing": 10,
+  "seeds": 5,
+  "seed_start": 20,
+  "regimes": [
+    "lifelong",
+    "reset",
+    "primitive",
+    "frozen-prior"
+  ]
+}
