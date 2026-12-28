@@ -1,0 +1,103 @@
+{
+  "seeds": [
+    96
+  ],
+  "development": true,
+  "source": "final-dev",
+  "maps": 50,
+  "other_maps": 20,
+  "parts": {
+    "speed": [
+      "slowed",
+      "quickened"
+    ],
+    "stopping": [
+      "front_fast",
+      "front_mujoco",
+      "every_fast",
+      "every_mujoco"
+    ],
+    "environments": [
+      "hospital_fast",
+      "hospital_mujoco",
+      "forest_fast",
+      "forest_mujoco",
+      "ice_fast",
+      "ice_mujoco",
+      "disaster_fast",
+      "disaster_mujoco",
+      "unknown_planet_fast",
+      "unknown_planet_mujoco"
+    ]
+  },
+  "cells": {
+    "primitive_1x_2u": [
+      "primitive_1x_2u",
+      false
+    ],
+    "reuse_1x_2u": [
+      "reuse_1x_2u",
+      true
+    ],
+    "primitive_3x_1u": [
+      "primitive_3x_1u",
+      false
+    ],
+    "reuse_3x_1u": [
+      "reuse_3x_1u",
+      true
+    ],
+    "reuse_1x_2u_off": [
+      "reuse_1x_2u",
+      false
+    ],
+    "reuse_3x_1u_off": [
+      "reuse_3x_1u",
+      false
+    ]
+  },
+  "slow_gain": 1.19,
+  "quick_acceleration": 3.46,
+  "stop_below": 0.24,
+  "check_seeds": [
+    600,
+    620,
+    640,
+    660,
+    680,
+    700,
+    720,
+    740,
+    760,
+    780,
+    800,
+    820,
+    840,
+    860,
+    880,
+    900,
+    920,
+    940,
+    960,
+    980
+  ],
+  "torch": "2.14.0+cu130",
+  "numpy": "2.5.2",
+  "mujoco": "3.8.0",
+  "sha256_before_run": {
+    "DIAGNOSIS.md": "54b9d6802461c740a5450489518639b5f48741078e766f8cf18622df31c7cb9e",
+    "diagnosis.py": "7e353ffeb3415b7588d9c1afa82922798c801d06d84b0523f4d6c9a790ef0aa2",
+    "retest.py": "23ec331b003b8b790696b6ff0c86a3cff710be6652d563c43589547ef5321470",
+    "CROSSCHECK.md": "9427346f1c1f30ce4fa9f80afa1ace433e58eb1f79165ad32480fedf23d7bd51",
+    "crosscheck.py": "a6bfdfbe9d10867686383dc3392e1d43d0a8b650c048d75ae32e8eab3833b578",
+    "final.py": "5952f334685eb1c1cecc010c167f8a5239e15cc81985bbcbf7457258194e8f1c",
+    "tuning.py": "4695af7a1a2aa225cc7aeee34cc5ad2b8c5441c306c1a6bbe938cc9b8ddcec95",
+    "mechanism.py": "89dcd451ca71af8d24c86ff1b7c596048f41f99b95926d9c996f3198d8823228",
+    "learning.py": "199506ac2e527219642483609d6ae6fbe3840faa2f7e871394f048ebd483bf3e",
+    "lifetime.py": "f3131c8d915b14c85d44f5484a96883a52b6a39a4f38ae62edfd13a6ccc78523",
+    "environment.py": "3463d11a50802505aad6debcc6bb7e9a9218f8d55599daf1b7c2b7a3f144cb2a",
+    "worlds.py": "983a8c34f631b7eddae35e3c04942a8226463ce6cc3a13a919781cdbc92e9be0",
+    "physics.py": "11167cd0a8d2b2e8a808eea1ca46d6d5bed495bb7b3fd1bd3859e53961ece412",
+    "checkpoints": "7c8dad2a04a7d901505e3a9dd9ab160136f6d1b1ab31cf41a4016210d07d7a72"
+  }
+}
