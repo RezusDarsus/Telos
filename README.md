@@ -1,4 +1,9 @@
-﻿# ZER · Robot navigation and skill discovery
+# Telos — Robot Navigation and Autonomous Skill Discovery
+
+**Rezo Darsavelidze · Working paper, 2026** · [Citation metadata](CITATION.cff)
+
+Telos compares two ways of spending a fixed training budget. ZER is the name used in the research materials for the skill-discovery work.
+
 
 **Can a robot learn useful motion sequences without giving up too much practice time?** In this simulated six-environment curriculum, not yet. Searching for sequences first looked harmful, mostly because it displaced learning updates. With updates matched and tuned, discovery drew level with a learner using individual actions, but it gained no overall advantage and fell behind in a second simulator.
 
