@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite this software when using the Telos experiments. The accompanying manuscript is a working paper."
-title: "Telos — Robot Navigation and Autonomous Skill Discovery"
+message: "Please cite this software when using the Telos experiments. The accompanying manuscript is a working paper and has not been peer reviewed."
+title: "Telos I: Robot navigation, reinforcement learning and skill discovery"
 type: software
 authors:
   - given-names: Rezo
     family-names: Darsavelidze
+license: Apache-2.0
 repository-code: "https://github.com/RezusDarsus/Telos"
 url: "https://github.com/RezusDarsus/Telos/blob/main/research/paper.pdf"

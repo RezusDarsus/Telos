@@ -19,13 +19,13 @@ GRID = {
 
 def entries():
     for filename in ("README.md", "EMBODIED.md", "PROTOCOL.md", "PAPER.md", "GRID.md",
-                     "MATCHED.md", "FOLLOWUP.md", "MECHANISM.md", "TUNING.md", "FINAL.md", "CROSSCHECK.md",
-                     "studio_theme.py", ".gitignore"):
+                     "MATCHED.md", "FOLLOWUP.md", "MECHANISM.md", "TUNING.md", "FINAL.md", "CROSSCHECK.md", "RETEST.md",
+                     "studio_theme.py", ".gitignore", ".gitattributes", "LICENSE", "CITATION.cff"):
         yield ROOT / filename
     for directory in ("embodied", "robotics", "tests", "research"):
         yield from (ROOT / directory).glob("*.py")
     yield ROOT / "embodied/requirements.txt"
-    for pattern in ("*.md", "paper.pdf", "demo.mp4", "requirements-media.txt", "figures/*.png",
+    for pattern in ("*.md", "paper.pdf", "demo.mp4", "requirements-media.txt", "environment.txt", "contrasts.csv", "figures/*.png",
                     "figures/*.svg", "figures/*.pdf", "figures/*.csv", "figures/*.md", "screens/*.png"):
         yield from (ROOT / "research").glob(pattern)
     yield ROOT / "plans/replay.html"
@@ -43,7 +43,7 @@ def entries():
             for artifact in ("demo.json", "episodes.jsonl", "lineage.json", "memory.json",
                              "policy.json", "summary.json"):
                 yield base / "runs" / run / artifact
-    for study in ("mechanism", "tuning", "final", "crosscheck", "masked-transfer"):
+    for study in ("mechanism", "tuning", "final", "crosscheck", "masked-transfer", "retest"):
         for name in ("REPORT.md", "seeds.csv", "contrasts.json", "choice.json", "manifest.json"):
             if name != ("contrasts.json" if study == "tuning" else "choice.json"):
                 yield RESULTS / study / name
@@ -83,9 +83,9 @@ def write_archive(dest, paths):
         for path in paths:
             name = path.relative_to(ROOT).as_posix()
             data = path.read_bytes()
-            archive.writestr("ZER/" + name, data)
+            archive.writestr("Telos-I/" + name, data)
             hashes.append(f"{hashlib.sha256(data).hexdigest()}  {name}\n")
-        archive.writestr("ZER/SHA256SUMS", "".join(hashes))
+        archive.writestr("Telos-I/SHA256SUMS", "".join(hashes))
     with ZipFile(dest) as archive:
         error = archive.testzip()
         if error:
@@ -94,7 +94,7 @@ def write_archive(dest, paths):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "dist/ZER-navigation.zip")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/Telos-I.zip")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".zip":
         parser.error("Output must be a .zip file.")

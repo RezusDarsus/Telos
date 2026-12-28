@@ -453,12 +453,46 @@ def transfer_plot(columns):
     return table
 
 
+def retest_plot(columns):
+    ax = panel("What the corrected physics reading changed in MuJoCo",
+               "400 training seeds   /   The same frozen policies and maps, with the old and the corrected reading")
+    for x, color, marker, text in ((46, FIRST, "o", "Original reading"), (250, SECOND, "s", "Corrected reading")):
+        ax.scatter(x + 7, 145, color=color, marker=marker, s=70)
+        label(ax, x + 24, 145, text, 11)
+    label(ax, 1154, 145, "Difference [95% interval]", 10.5, SUB, "right", True)
+    line(ax, 46, 1154, 172)
+    def place(value):
+        return 720 + value * 24
+    for tick in range(-10, 6, 5):
+        ax.vlines(place(tick), 172, 480, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .75)
+        label(ax, place(tick), 499, str(tick).replace("-", MINUS), 10, SUB, "center")
+    table = []
+    contrasts = [("primitive_{}", scale, "Discovery vs primitive only") for scale in ("1x_2u", "3x_1u")]
+    contrasts += [("reuse_{}_off", scale, "Same policies, skills on vs off") for scale in ("1x_2u", "3x_1u")]
+    for index, (right, scale, name) in enumerate(contrasts):
+        y = 210 + 76 * index
+        label(ax, 46, y - 9, name, 11.5, INK, bold=True)
+        label(ax, 46, y + 12, "10,800 steps" if scale[0] == "1" else "32,400 steps", 9.5, SUB)
+        for offset, condition, color, marker in ((-12, "original_mujoco", FIRST, "o"), (12, "corrected", SECOND, "s")):
+            values = gap(columns, f"{condition}_reuse_{scale}", f"{condition}_{right.format(scale)}")
+            line(ax, place(values[1]), place(values[2]), y + offset, color, 2)
+            ax.scatter(place(values[0]), y + offset, color=color, marker=marker, s=70, zorder=3)
+            label(ax, 1154, y + offset, estimate(values), 10.5, INK, "right")
+            table.append({"contrast": name, "steps": scale[0], "reading": condition,
+                          "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
+    line(ax, 46, 1154, 520)
+    label(ax, 46, 545, "Differences in success, percentage points. Left of zero, discovery or running skills did worse.", 10.5, SUB)
+    label(ax, 46, 572, "Intervals resample whole training seeds. Planned after the original MuJoCo results were known.", 10.5, SUB)
+    export(ax, "retest")
+    return table
+
+
 def main():
     import matplotlib
     matplotlib.rcParams.update({"svg.hashsalt": "zer-research", "pdf.fonttype": 42})
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matched", action="store_true", help="Only rebuild the 46-pair matched training study.")
-    parser.add_argument("--fairness", action="store_true", help="Only rebuild the five-arm, tuning and transfer figures.")
+    parser.add_argument("--fairness", action="store_true", help="Only rebuild the five-arm, tuning, transfer and retest figures.")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.matched:
@@ -471,7 +505,8 @@ def main():
         save_table("mechanism.csv", mechanism_plot(seed_columns("mechanism")))
         save_table("tuning.csv", tuning_plot(seed_columns("tuning")))
         save_table("transfer.csv", transfer_plot(seed_columns("crosscheck")))
-        print("Rebuilt the five-arm, tuning and transfer figures from per-seed tables.")
+        save_table("retest.csv", retest_plot(seed_columns("retest")))
+        print("Rebuilt the five-arm, tuning, transfer and retest figures from per-seed tables.")
         return
     rows, by_arm = grid_summary()
     warehouse = warehouse_summary()

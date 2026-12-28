@@ -77,6 +77,53 @@ class PaperNumbers(unittest.TestCase):
             self.assertTrue(on[0][1] > 0 > on[1][2])
             self.quoted(*(f"({number(low)} to {number(high)})" for _, low, high in plain))
 
+    def test_retest(self):
+        import csv
+        import json
+
+        saved = json.loads((ROOT / "results/retest/contrasts.json").read_text(encoding="utf-8"))
+        for name, gap in (("Discovery − primitive", "discovery gap"), ("Skills on − off", "skill effect")):
+            for steps, budget in (("10,800", "1x"), ("32,400", "3x")):
+                row = saved[f"{gap}@{budget}"]
+                self.assertIn("No support", row["reading"])
+                cells = [f"{number(row[key], True)} ({' to '.join(number(x, True) for x in row[f'{key}_adjusted'])})"
+                         for key in ("corrected", "change")]
+                self.quoted(f"| {name}, {steps} steps | {number(row['original'], True)} | {' | '.join(cells)} |")
+        cells = [row for key, row in saved.items() if key.startswith("corrected:")]
+        self.assertEqual(len(cells), 8)
+        for key, scale, phrase in (("change", -1, "fell by {:.1f} to {:.1f} points"),
+                                   ("flipped", 100, "outcome of {:.0f}% to {:.0f}% of attempts")):
+            values = [scale * row[key] for row in cells]
+            self.quoted(phrase.format(min(values), max(values)))
+        # Holm correction of the one fragile result, over the original contrasts and then over all of them.
+        with (ROOT / "research/contrasts.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        fragile = next(r for r in rows if (r["study"], r["contrast"], r["steps"]) ==
+                       ("Final", "Running − never running", "10,800"))
+        original = [float(r["p"]) for r in rows if r["study"] != "Retest"]
+        later = float(fragile["p"]) * sum(p >= float(fragile["p"]) for p in original)
+        self.assertEqual(len(original), 11)
+        self.quoted(f"p = {later:.2f} over the eleven", f"p = {float(fragile['holm']):.2f} once the eight")
+
+    @unittest.skipUnless(find_spec("scipy"), "The appendix statistics need SciPy")
+    def test_appendix_tables_match_the_saved_results(self):
+        from research.contrasts import fill, tables
+
+        generated, sheet = tables()
+        appendix = (ROOT / "research/appendix.md").read_text(encoding="utf-8")
+        self.assertEqual(fill(appendix, generated), appendix)
+        self.assertEqual((ROOT / "research/contrasts.csv").read_text(encoding="utf-8"), sheet)
+
+    @unittest.skipUnless(find_spec("scipy"), "The appendix statistics need SciPy")
+    def test_appendix_statistics_agree_with_known_answers(self):
+        import numpy as np
+        from research.contrasts import holm, sign_flip
+
+        np.testing.assert_allclose(holm(np.array([.01, .04, .03])), [.03, .06, .06])
+        # All eight pairs favour one side, so 2 of 256 sign patterns are as extreme.
+        self.assertAlmostEqual(sign_flip(np.ones(8)), 2 / 256, delta=.002)
+        self.assertEqual(sign_flip(np.array([1., -1.])), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

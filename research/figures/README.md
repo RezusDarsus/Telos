@@ -68,7 +68,11 @@ Thirty seeds used only to choose settings. Do not quote these rates as a compari
 
 Four hundred seeds and 50 new maps each, with the same frozen policies in both engines. The training-simulator values differ slightly from the [final report](../../results/final/REPORT.md), which used a different set of maps. [Report](../../results/crosscheck/REPORT.md) · [Data](transfer.csv) · [SVG](transfer.svg) · [PDF](transfer.pdf)
 
-Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all three from the per-seed tables.
+![Four gaps in MuJoCo with the original and the corrected physics reading](retest.png)
+
+The same 400 seeds, policies and maps, with the mobility reading measured in MuJoCo. This study was planned after the original MuJoCo results were known. [Report](../../results/retest/REPORT.md) · [Data](retest.csv) · [SVG](retest.svg) · [PDF](retest.pdf)
+
+Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all four from the per-seed tables.
 
 ## Do the engines agree on individual outcomes?
 
