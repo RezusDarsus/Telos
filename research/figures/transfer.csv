@@ -1,0 +1,9 @@
+contrast,steps,engine,difference_pp,low_pp,high_pp
+reuse-primitive,1,fast,-1.2499999999999998,-3.63,1.085
+reuse-primitive,1,mujoco,-6.655,-9.31,-3.995
+reuse-primitive,3,fast,-0.2100000000000001,-2.0,1.56
+reuse-primitive,3,mujoco,-5.935,-7.860125,-4.01
+reuse-unused,1,fast,2.6750000000000003,0.93,4.42
+reuse-unused,1,mujoco,-1.94,-3.985,0.12499999999999993
+reuse-unused,3,fast,1.51,0.12000000000000004,2.895
+reuse-unused,3,mujoco,-2.85,-4.315125,-1.395

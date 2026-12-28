@@ -52,6 +52,24 @@ Each dot represents ten shared warehouse maps under one training seed. The diamo
 
 [Training records](../../results/matched-training/seeds.csv) · [Exact counts](matched-training.csv) · [SVG](matched-training.svg) · [PDF](matched-training.pdf)
 
+## Why did discovery lose, and does it still lose after tuning?
+
+These figures belong to the later studies described in the [working paper](../paper.md). Every interval resamples whole training seeds 20,000 times with NumPy seed 7294. The figures show unadjusted 95% intervals. The linked reports add the adjusted intervals for planned contrasts.
+
+![Success and update counts for five learners](mechanism.png)
+
+Eighty seeds, 50 maps each. The code calls the "search only" learner `shadow`. [Report](../../results/mechanism/REPORT.md) · [Data](mechanism.csv) · [SVG](mechanism.svg) · [PDF](mechanism.pdf)
+
+![Success against update rate at two step budgets](tuning.png)
+
+Thirty seeds used only to choose settings. Do not quote these rates as a comparison of methods. [Report](../../results/tuning/REPORT.md) · [Data](tuning.csv) · [SVG](tuning.svg) · [PDF](tuning.pdf)
+
+![Four planned contrasts in the training simulator and MuJoCo](transfer.png)
+
+Four hundred seeds and 50 new maps each, with the same frozen policies in both engines. The training-simulator values differ slightly from the [final report](../../results/final/REPORT.md), which used a different set of maps. [Report](../../results/crosscheck/REPORT.md) · [Data](transfer.csv) · [SVG](transfer.svg) · [PDF](transfer.pdf)
+
+Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all three from the per-seed tables.
+
 ## Do the engines agree on individual outcomes?
 
 The [additional transfer study](../../results/transfer-validation/REPORT.md) compared 11 fixed controllers across the same 25 new scenarios in both simulators. The controller with learned skills had a higher mean success rate in MuJoCo, yet ten controller–map pairs succeeded only in the fast simulator. Only comparing means would hide those losses.

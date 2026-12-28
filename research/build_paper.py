@@ -1,6 +1,6 @@
 """Typeset the working paper from its Markdown and generated figures.
 
-Run python -m research.figures, then python -m research.figures --matched.
+Run python -m research.figures --fairness first.
 Page boundaries are the Markdown
 horizontal rules. A page that no longer fits raises an error before saving.
 """
@@ -27,12 +27,12 @@ INK = "#202A28"
 TEAL = "#006B5E"
 SUBTLE = "#485754"
 RULE = "#B8C6BF"
-FONTS = {"body": "DejaVuSerif", "head": "DejaVuSans-Bold",
+FONTS = {"body": "DejaVuSerif", "strong": "DejaVuSerif-Bold", "head": "DejaVuSans-Bold",
          "sans": "DejaVuSans", "code": "DejaVuSansMono"}
 
 
 def rich_text(source):
-    """Only the paper's simple inline links and command spans are supported."""
+    """Only the paper's simple inline links, bold and command spans are supported."""
     def link(match):
         label, target = match.groups()
         if target.startswith("https://"):
@@ -42,23 +42,26 @@ def rich_text(source):
         return label
 
     result = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, escape(source))
+    result = re.sub(r"\*\*([^*]+)\*\*", r'<font name="strong">\1</font>', result)
     return re.sub(r"`([^`]+)`", r'<font name="code" size="9.4">\1</font>', result)
 
 
-def text_block(canvas, text, y, font="body", size=10.6, leading=15.6, color=INK):
+def text_block(canvas, text, y, font="body", size=10.6, leading=15.6, color=INK, bullet=False):
     style = ParagraphStyle("copy", fontName=font, fontSize=size, leading=leading,
-                           textColor=colors.HexColor(color), splitLongWords=False)
-    paragraph = Paragraph(rich_text(text), style)
+                           textColor=colors.HexColor(color), splitLongWords=False,
+                           leftIndent=16 if bullet else 0, bulletIndent=3)
+    paragraph = Paragraph(rich_text(text), style, bulletText="•" if bullet else None)
     _, height = paragraph.wrap(MEASURE, HEIGHT)
     paragraph.drawOn(canvas, LEFT, y - height)
-    return y - height - 10
+    return y - height - (5 if bullet else 10)
 
 
 def draw_table(canvas, block, y):
     rows = [[cell.strip() for cell in line.strip("|").split("|")]
             for line in block.splitlines()]
     rows.pop(1)
-    table = Table(rows, colWidths=[MEASURE - 318, 74, 130, 114], rowHeights=22)
+    widths = [74, 130, 114] if len(rows[0]) == 4 else [118] * (len(rows[0]) - 1)
+    table = Table(rows, colWidths=[MEASURE - sum(widths), *widths], rowHeights=22)
     table.setStyle(TableStyle([
         ("FONT", (0, 0), (-1, 0), "head", 8.9),
         ("FONT", (0, 1), (0, -1), "sans", 9.4),
@@ -85,7 +88,7 @@ def render(canvas, source, page, count):
     for position in (HEIGHT - 52, 50):
         canvas.line(LEFT, position, WIDTH - LEFT, position)
     canvas.setFillColor(colors.HexColor(SUBTLE))
-    canvas.drawString(LEFT, 32, "Motion sequences in continual robot navigation")
+    canvas.drawString(LEFT, 32, "Search cost, learning updates and transfer")
     canvas.setFont("code", 9)
     canvas.drawRightString(WIDTH - LEFT, 32, f"{page:02d} / {count:02d}")
     y = HEIGHT - 70
@@ -109,6 +112,10 @@ def render(canvas, source, page, count):
             y = text_block(canvas, caption, y - 6, "sans", 9.1, 12, SUBTLE)
         elif block.startswith("|"):
             y = draw_table(canvas, block, y)
+        elif block.startswith("- "):
+            for item in block[2:].split("\n- "):
+                y = text_block(canvas, item, y, bullet=True)
+            y -= 5
         elif re.match(r"^\[\d+\]", block):
             y = text_block(canvas, block, y, "sans", 9, 12.5)
         else:

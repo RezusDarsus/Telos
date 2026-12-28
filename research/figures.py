@@ -319,11 +319,146 @@ def matched_plot(rows, estimate, low, high):
     export(ax, "matched-training")
 
 
+# Two engine or learner colors, checked for color-vision separation on the figure background.
+FIRST, SECOND = "#00897A", "#C2571A"
+MINUS = "\u2212"
+
+
+def seed_columns(folder):
+    """Read a study's per-seed table as one list per column, with rates in percent."""
+    rows = list(records(RESULTS / folder / "seeds.csv"))
+    return {key: [float(row[key]) * (1 if key.endswith("_updates") else 100) for row in rows]
+            for key in rows[0] if key != "seed"}
+
+
+def summary(values):
+    """Match the studies' bootstrap: 20,000 draws of whole seeds, NumPy seed 7294."""
+    import numpy as np
+    draws = np.random.default_rng(7294).choice(np.asarray(values), (20_000, len(values))).mean(axis=1)
+    return (mean(values), *(float(x) for x in np.quantile(draws, [.025, .975])))
+
+
+def gap(columns, left, right):
+    return summary([a - b for a, b in zip(columns[left], columns[right])])
+
+
+def estimate(values):
+    return f"{number(values[0], True)}  [{number(values[1], True)}, {number(values[2], True)}]"
+
+
+def mechanism_plot(columns):
+    ax = panel("Matching learning updates recovers most of the loss",
+               "Training simulator   /   80 training seeds   /   10,800 steps per learner   /   50 return maps per seed")
+    arms = [("primitive", "Primitive only", "Never searches"),
+            ("updates", "Discovery, updates matched", "Same search, extra replay updates"),
+            ("reuse", "Discovery, search steps reused", "Search steps stored for learning"),
+            ("shadow", "Search only", "Pays for search, never runs a skill"),
+            ("discovery", "Discovery", "Search steps discarded")]
+    for x, text, ha in [(46, "Learner", "left"), (690, "Warehouse return success", "center"),
+                        (985, "Mean updates", "right"), (1154, "Success", "right")]:
+        label(ax, x, 150, text, 10.5, SUB, ha, True)
+    line(ax, 46, 1154, 175)
+    def place(value):
+        return 480 + (value - 15) * 14
+    for tick in range(15, 46, 5):
+        ax.vlines(place(tick), 175, 480, color=LIGHT, lw=.75)
+        label(ax, place(tick), 499, f"{tick}%", 10, SUB, "center")
+    table = []
+    for index, (key, name, note) in enumerate(arms):
+        y, (point, low, high) = 207 + 61 * index, summary(columns[f"{key}_success"])
+        updates = mean(columns[f"{key}_updates"])
+        label(ax, 46, y - 9, name, 11.5, INK, bold=True)
+        label(ax, 46, y + 12, note, 9.5, SUB)
+        line(ax, place(low), place(high), y, FIRST, 2)
+        ax.scatter(place(point), y, color=FIRST, s=80, zorder=3)
+        label(ax, 985, y, f"{updates:,.0f}", align="right")
+        label(ax, 1154, y, f"{number(point)}%", align="right")
+        table.append({"arm": key, "success": point, "low": low, "high": high, "updates": updates})
+    line(ax, 46, 1154, 520)
+    label(ax, 46, 545, "Bars are 95% intervals from resampling whole training seeds. Compare arms with the paired differences in the text.", 10.5, SUB)
+    label(ax, 46, 572, f"The hand-written controller reached {number(mean(columns['reactive_success']))}% on the same maps.", 10.5, SUB)
+    export(ax, "mechanism")
+    return table
+
+
+def tuning_plot(columns):
+    ax = panel("Too many updates hurt both learners",
+               "Training simulator   /   30 tuning seeds, used only to choose settings   /   50 return maps per seed")
+    levels, table = (1, 2, 4, 8), []
+    def height(value):
+        return 465 - value * 4.1
+    for scale, left, title in ((1, 100, "10,800 simulator steps"), (3, 670, "32,400 simulator steps")):
+        label(ax, left, 192, title, 11.5, INK, bold=True)
+        for tick in range(0, 61, 20):
+            line(ax, left, left + 460, height(tick), LIGHT if tick else SUB, .8)
+            label(ax, left - 10, height(tick), f"{tick}%", 10, SUB, "right")
+        for shift, arm, color, marker in ((-7, "primitive", FIRST, "o"), (7, "reuse", SECOND, "s")):
+            xs, ys = [], []
+            for index, level in enumerate(levels):
+                x, values = left + 55 + 117 * index + shift, summary(columns[f"{arm}_{scale}x_{level}u"])
+                ax.vlines(x, height(values[2]), height(values[1]), color=color, lw=1.5)
+                xs.append(x)
+                ys.append(height(values[0]))
+                table.append({"steps": scale, "updates": level, "arm": arm, "success": values[0],
+                              "low": values[1], "high": values[2]})
+            ax.plot(xs, ys, color=color, lw=2, zorder=3)
+            ax.scatter(xs, ys, color=color, marker=marker, s=58, zorder=4, edgecolor=PAPER, lw=1)
+        chosen = {1: 1, 3: 0}[scale]
+        for index, level in enumerate(levels):
+            label(ax, left + 55 + 117 * index, 486, f"{level}\u00d7", 11, INK, "center", index == chosen)
+            if index == chosen:
+                label(ax, left + 55 + 117 * index, 505, "chosen", 9.5, SUB, "center")
+        label(ax, left + 230, 527, "Gradient updates per five steps", 10, SUB, "center")
+    for x, color, marker, text in ((46, FIRST, "o", "Primitive only"), (220, SECOND, "s", "Discovery with reuse")):
+        ax.plot([x, x + 26], [145, 145], color=color, lw=2)
+        ax.scatter(x + 13, 145, color=color, marker=marker, s=58)
+        label(ax, x + 36, 145, text, 11)
+    line(ax, 46, 1154, 548)
+    label(ax, 46, 573, "Bars are 95% seed intervals. Both learners make the same number of updates at each setting.", 10.5, SUB)
+    export(ax, "tuning")
+    return table
+
+
+def transfer_plot(columns):
+    ax = panel("Discovered skills lost ground in a second simulator",
+               "400 training seeds   /   The same frozen policies and 50 new maps per seed in both simulators")
+    for x, color, marker, text in ((46, FIRST, "o", "Training simulator"), (250, SECOND, "s", "MuJoCo")):
+        ax.scatter(x + 7, 145, color=color, marker=marker, s=70)
+        label(ax, x + 24, 145, text, 11)
+    label(ax, 1154, 145, "Difference [95% interval]", 10.5, SUB, "right", True)
+    line(ax, 46, 1154, 172)
+    def place(value):
+        return 720 + value * 24
+    for tick in range(-10, 6, 5):
+        ax.vlines(place(tick), 172, 480, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .75)
+        label(ax, place(tick), 499, str(tick).replace("-", MINUS), 10, SUB, "center")
+    table = []
+    contrasts = [("reuse", "primitive", scale, "Discovery vs primitive only") for scale in ("1x_2u", "3x_1u")]
+    contrasts += [("reuse", "unused", scale, "Running vs never running skills") for scale in ("1x_2u", "3x_1u")]
+    for index, (left, right, scale, name) in enumerate(contrasts):
+        y = 210 + 76 * index
+        label(ax, 46, y - 9, name, 11.5, INK, bold=True)
+        label(ax, 46, y + 12, "10,800 steps" if scale[0] == "1" else "32,400 steps", 9.5, SUB)
+        for offset, engine, color, marker in ((-12, "fast", FIRST, "o"), (12, "mujoco", SECOND, "s")):
+            values = gap(columns, f"{engine}_{left}_{scale}_success", f"{engine}_{right}_{scale}_success")
+            line(ax, place(values[1]), place(values[2]), y + offset, color, 2)
+            ax.scatter(place(values[0]), y + offset, color=color, marker=marker, s=70, zorder=3)
+            label(ax, 1154, y + offset, estimate(values), 10.5, INK, "right")
+            table.append({"contrast": f"{left}-{right}", "steps": scale[0], "engine": engine,
+                          "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
+    line(ax, 46, 1154, 520)
+    label(ax, 46, 545, "Differences in success, percentage points. Left of zero, the first-named learner did worse.", 10.5, SUB)
+    label(ax, 46, 572, "Intervals resample whole training seeds. All arms at one budget make the same number of updates.", 10.5, SUB)
+    export(ax, "transfer")
+    return table
+
+
 def main():
     import matplotlib
     matplotlib.rcParams.update({"svg.hashsalt": "zer-research", "pdf.fonttype": 42})
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matched", action="store_true", help="Only rebuild the 46-pair matched training study.")
+    parser.add_argument("--fairness", action="store_true", help="Only rebuild the five-arm, tuning and transfer figures.")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.matched:
@@ -331,6 +466,12 @@ def main():
         save_table("matched-training.csv", data)
         matched_plot(data, estimate, low, high)
         print(f"46 matched training pairs. Difference {estimate:.2f} pp [{low:.2f}, {high:.2f}].")
+        return
+    if args.fairness:
+        save_table("mechanism.csv", mechanism_plot(seed_columns("mechanism")))
+        save_table("tuning.csv", tuning_plot(seed_columns("tuning")))
+        save_table("transfer.csv", transfer_plot(seed_columns("crosscheck")))
+        print("Rebuilt the five-arm, tuning and transfer figures from per-seed tables.")
         return
     rows, by_arm = grid_summary()
     warehouse = warehouse_summary()

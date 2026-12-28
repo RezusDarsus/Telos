@@ -1,20 +1,32 @@
 ﻿# ZER · Robot navigation and skill discovery
 
-**Can a robot learn useful motion sequences without giving up too much practice time?** In a six-environment simulation, the agent that searched for sequences returned to the warehouse goal on **99 of 460 trials (21.5%)**. The agent that spent the same simulator budget learning from individual actions succeeded on **173 of 460 (37.6%)**.
+**Can a robot learn useful motion sequences without giving up too much practice time?** In this simulated six-environment curriculum, not yet. Searching for sequences first looked harmful, mostly because it displaced learning updates. With updates matched and tuned, discovery drew level with a learner using individual actions, but it gained no overall advantage and fell behind in a second simulator.
 
-[Watch the 90-second demo](research/demo.mp4) · [Read the working paper](research/paper.pdf) · [Inspect the paired results](research/figures/README.md) · [Open the protocol](MATCHED.md)
+[Read the working paper](research/paper.pdf) · [Inspect the figures and data](research/figures/README.md) · [Watch the 90-second demo of the earlier study](research/demo.mp4)
 
 ![Warehouse return in the desktop viewer, with the recorded trajectory, robot state and distance trace](research/screens/warehouse.png)
 
-The image shows one selected recording from the earlier five-seed study. Its purpose is to make the controller's behavior inspectable. The experiment below uses 46 fresh training pairs. All results come from simulation.
+The image shows one selected recording from the earlier five-seed study. Its purpose is to make the controller's behavior inspectable. All results come from simulation.
 
-## Where the performance gap appeared
+## What we found
 
-Both agents retained their neural networks and replay experience as they moved from warehouse to hospital, forest, ice, disaster and an unfamiliar low-gravity environment. Each received **10,800 simulator steps**, including calibration, search and validation. Each training pair returned to the same ten warehouse maps without further updates.
+Each learner keeps its network and experience while moving from warehouse to hospital, forest, ice, disaster and low-gravity environments. It then returns to the warehouse without further training. Every simulator step counts toward the budget, including search. Differences are in percentage points of warehouse success.
 
-![Warehouse return success under a matched interaction budget](research/figures/matched-training.png)
+![Four planned comparisons in the training simulator and in MuJoCo](research/figures/transfer.png)
 
-The gap of **−16.1 percentage points** (paired 95% interval −23.9 to −8.3) measures the whole training strategy. Searching for motion sequences used steps the other learner spent on navigation. The design cannot attribute the difference solely to executing a learned sequence. [Study report](results/matched-training/REPORT.md) · [Seed-by-seed data](results/matched-training/seeds.csv) · [Budget and map assignments](results/matched-training/manifest.json)
+| Step | Result |
+|---|---|
+| [Discovery under equal steps](results/mechanism/REPORT.md), 80 seeds | Discovery trailed by 12.5 points. A learner that searched but never ran a skill trailed by 12.0. Restoring the lost updates recovered 10.7. |
+| [Tuned comparison](results/final/REPORT.md), 400 new seeds | Discovery minus primitive learning was −1.4 points at 10,800 steps and 0.0 at 32,400. Any effect was small. |
+| [The same policies in MuJoCo](results/crosscheck/REPORT.md) | Discovery trailed by 6.7 and 5.9 points. None of the four planned comparisons gave the same reading in both simulators. |
+| [Skills switched on and off](results/masked-transfer/REPORT.md), exploratory | In the same policies, skills added 2.2 and 1.4 points in the training simulator and cost 2.5 and 2.9 in MuJoCo. |
+| Hand-written controller | It reached 58.5% in the training simulator and 73.3% in MuJoCo, ahead of every learner. |
+
+Protocols, written before each main run: [five arms](MECHANISM.md) · [tuning](TUNING.md) · [final comparison](FINAL.md) · [MuJoCo](CROSSCHECK.md)
+
+## Earlier studies
+
+The first matched comparison used 46 training pairs and ten maps per pair. Discovery reached 99 of 460 goals and primitive learning 173, a gap of −16.1 points (95% interval −23.9 to −8.3). It could not explain the cause. [Report](results/matched-training/REPORT.md) · [Protocol](MATCHED.md)
 
 | Question | Evidence |
 |---|---|
@@ -53,6 +65,7 @@ Rebuild the charts from saved observations and rerun the tests before launching 
 ```powershell
 .venv/Scripts/python.exe -m research.figures
 .venv/Scripts/python.exe -m research.figures --matched
+.venv/Scripts/python.exe -m research.figures --fairness
 .venv/Scripts/python.exe -m unittest discover -s tests
 .venv/Scripts/python.exe -m unittest embodied.test_simulation
 ```

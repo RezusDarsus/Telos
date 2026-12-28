@@ -19,7 +19,8 @@ GRID = {
 
 def entries():
     for filename in ("README.md", "EMBODIED.md", "PROTOCOL.md", "PAPER.md", "GRID.md",
-                     "MATCHED.md", "FOLLOWUP.md", "studio_theme.py", ".gitignore"):
+                     "MATCHED.md", "FOLLOWUP.md", "MECHANISM.md", "TUNING.md", "FINAL.md", "CROSSCHECK.md",
+                     "studio_theme.py", ".gitignore"):
         yield ROOT / filename
     for directory in ("embodied", "robotics", "tests", "research"):
         yield from (ROOT / directory).glob("*.py")
@@ -42,6 +43,11 @@ def entries():
             for artifact in ("demo.json", "episodes.jsonl", "lineage.json", "memory.json",
                              "policy.json", "summary.json"):
                 yield base / "runs" / run / artifact
+    for study in ("mechanism", "tuning", "final", "crosscheck", "masked-transfer"):
+        for name in ("REPORT.md", "seeds.csv", "contrasts.json", "choice.json", "manifest.json"):
+            if name != ("contrasts.json" if study == "tuning" else "choice.json"):
+                yield RESULTS / study / name
+    yield from (RESULTS / "mechanism/frozen").glob("*")
     for regime in ("lifelong", "primitive", "reset", "frozen-prior"):
         for seed in range(20, 25):
             for artifact in ("summary.json", "evaluation.json", "replays.json", "final.pt"):
@@ -57,7 +63,7 @@ def build(dest):
     for path in paths:
         if not path.is_file() or path.resolve() != path or not path.is_relative_to(ROOT):
             raise ValueError(f"Missing or redirected source file: {path}")
-        if path.suffix == ".md":
+        if path.suffix == ".md" and path.parent.name != "frozen":  # Frozen originals keep links relative to the root.
             for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
                 if link.startswith(("http://", "https://", "mailto:", "#")):
                     continue
