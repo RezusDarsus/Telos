@@ -1,0 +1,88 @@
+{
+  "seeds": [
+    96
+  ],
+  "development": true,
+  "source": "final-dev",
+  "maps": 50,
+  "cells": {
+    "primitive_1x_2u": [
+      "primitive_1x_2u",
+      false
+    ],
+    "reuse_1x_2u": [
+      "reuse_1x_2u",
+      true
+    ],
+    "unused_1x_2u": [
+      "unused_1x_2u",
+      false
+    ],
+    "primitive_3x_1u": [
+      "primitive_3x_1u",
+      false
+    ],
+    "reuse_3x_1u": [
+      "reuse_3x_1u",
+      true
+    ],
+    "unused_3x_1u": [
+      "unused_3x_1u",
+      false
+    ],
+    "reuse_1x_2u_off": [
+      "reuse_1x_2u",
+      false
+    ],
+    "reuse_3x_1u_off": [
+      "reuse_3x_1u",
+      false
+    ]
+  },
+  "conditions": [
+    "corrected",
+    "swapped",
+    "uncapped"
+  ],
+  "check_seeds": [
+    600,
+    620,
+    640,
+    660,
+    680,
+    700,
+    720,
+    740,
+    760,
+    780,
+    800,
+    820,
+    840,
+    860,
+    880,
+    900,
+    920,
+    940,
+    960,
+    980
+  ],
+  "torch": "2.14.0+cu130",
+  "numpy": "2.5.2",
+  "mujoco": "3.8.0",
+  "sha256_before_run": {
+    "RETEST.md": "b57dc147dbffbca010b30a23932ddb9f823ba727ebb3d61c4a14780f54f04620",
+    "retest.py": "23ec331b003b8b790696b6ff0c86a3cff710be6652d563c43589547ef5321470",
+    "masked_transfer.py": "a7713d652949008b4115516a640b17b7d94bf7697e95454a5a7de816d0e399f5",
+    "CROSSCHECK.md": "9427346f1c1f30ce4fa9f80afa1ace433e58eb1f79165ad32480fedf23d7bd51",
+    "crosscheck.py": "a6bfdfbe9d10867686383dc3392e1d43d0a8b650c048d75ae32e8eab3833b578",
+    "final.py": "5952f334685eb1c1cecc010c167f8a5239e15cc81985bbcbf7457258194e8f1c",
+    "tuning.py": "4695af7a1a2aa225cc7aeee34cc5ad2b8c5441c306c1a6bbe938cc9b8ddcec95",
+    "mechanism.py": "89dcd451ca71af8d24c86ff1b7c596048f41f99b95926d9c996f3198d8823228",
+    "learning.py": "199506ac2e527219642483609d6ae6fbe3840faa2f7e871394f048ebd483bf3e",
+    "lifetime.py": "f3131c8d915b14c85d44f5484a96883a52b6a39a4f38ae62edfd13a6ccc78523",
+    "environment.py": "3463d11a50802505aad6debcc6bb7e9a9218f8d55599daf1b7c2b7a3f144cb2a",
+    "worlds.py": "983a8c34f631b7eddae35e3c04942a8226463ce6cc3a13a919781cdbc92e9be0",
+    "physics.py": "11167cd0a8d2b2e8a808eea1ca46d6d5bed495bb7b3fd1bd3859e53961ece412",
+    "checkpoints": "7c8dad2a04a7d901505e3a9dd9ab160136f6d1b1ab31cf41a4016210d07d7a72"
+  }
+}
