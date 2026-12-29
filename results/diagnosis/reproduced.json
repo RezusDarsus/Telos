@@ -1,0 +1,1 @@
+{"seeds": [600, 620, 640, 660, 680, 700, 720, 740, 760, 780, 800, 820, 840, 860, 880, 900, 920, 940, 960, 980], "engines": ["fast", "mujoco"], "cells": ["primitive_1x_2u", "reuse_1x_2u", "primitive_3x_1u", "reuse_3x_1u", "reuse_1x_2u_off", "reuse_3x_1u_off"]}
