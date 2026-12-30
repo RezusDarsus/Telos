@@ -26,7 +26,7 @@ def entries():
     for directory in ("embodied", "robotics", "tests", "research"):
         yield from (ROOT / directory).glob("*.py")
     yield ROOT / "embodied/requirements.txt"
-    for pattern in ("*.md", "paper.pdf", "demo.mp4", "requirements-media.txt", "environment.txt", "contrasts.csv", "figures/*.png",
+    for pattern in ("*.md", "paper.pdf", "paper.tex", "demo.mp4", "requirements-media.txt", "environment.txt", "contrasts.csv", "figures/*.png",
                     "figures/*.svg", "figures/*.pdf", "figures/*.csv", "figures/*.md", "screens/*.png"):
         yield from (ROOT / "research").glob(pattern)
     yield ROOT / "plans/replay.html"

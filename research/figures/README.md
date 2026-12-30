@@ -80,7 +80,11 @@ The same 400 seeds, discovery policies and maps. Each condition is compared with
 
 Four hundred new training seeds, 1000 to 1399, with 50 new maps each. The code calls the learner with two given skills `given`. This study was planned after the results above were known, and its protocol was published before the run. [Report](../../results/repeat/REPORT.md) · [Data](repeat.csv) · [SVG](repeat.svg) · [PDF](repeat.pdf)
 
-Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all six from the per-seed tables.
+![One example map of each of the six training environments](environments.png)
+
+The maps come from the map generator, drawn at the start of an attempt. [SVG](environments.svg) · [PDF](environments.pdf)
+
+Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all seven.
 
 ## Do the engines agree on individual outcomes?
 

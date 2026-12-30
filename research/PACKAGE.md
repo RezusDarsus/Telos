@@ -27,7 +27,7 @@ The saved files can be viewed without training. For rebuilding media, the option
 .venv/Scripts/python.exe -m research.demo
 ```
 
-Capture the desktop windows on Windows with `.venv/Scripts/python.exe -m research.capture_viewers --mode warehouse grid mujoco transfer`. This opens the viewers for capture. Regenerating media replaces those files in the current copy.
+Capture the desktop windows on Windows with `.venv/Scripts/python.exe -m research.capture_viewers --mode warehouse grid mujoco transfer`. This opens the viewers for capture. Regenerating media replaces those files in the current copy. Building the paper also needs the [Tectonic](https://tectonic-typesetting.github.io) LaTeX compiler, tested with version 0.17.0.
 
 ## Recheck the frozen experiments
 

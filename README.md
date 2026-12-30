@@ -49,6 +49,8 @@ python -m venv .venv
 .venv/Scripts/python.exe -m research.build_paper
 ```
 
+The paper is typeset with LaTeX. The last command needs the [Tectonic](https://tectonic-typesetting.github.io) compiler on the PATH, tested with version 0.17.0.
+
 Each protocol lists the command that repeats its study. Use a new output folder so that the recorded results stay intact. The exact package versions are in [environment.txt](research/environment.txt).
 
 ## Explore the recordings

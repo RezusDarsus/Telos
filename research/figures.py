@@ -24,7 +24,16 @@ LABELS = {
     "E-no-evolution": "Full agent, fixed skills",
     "D-local": "Fixed library + RL",
 }
-PAPER, INK, TEAL, SUB, LIGHT = "#FAFBF7", "#202A28", "#006B5E", "#51625C", "#D3DCD6"
+# Two colors that stay distinct with color-vision deficiency. Marker shape repeats the distinction for gray prints.
+FIRST, SECOND, GRID_LINE = "#0072B2", "#D55E00", "0.85"
+MINUS = "\u2212"
+COLUMN = 5.5  # Text width of the paper in inches, so figure text prints at its true size.
+STYLE = {"font.family": "STIXGeneral", "mathtext.fontset": "stix", "font.size": 8, "axes.titlesize": 8,
+         "axes.labelsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8,
+         "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5,
+         "ytick.major.size": 2.5, "lines.linewidth": 1, "lines.markersize": 4, "legend.frameon": False,
+         "axes.spines.top": False, "axes.spines.right": False, "axes.axisbelow": True,
+         "svg.hashsalt": "zer-research", "pdf.fonttype": 42}
 
 
 def records(path):
@@ -121,90 +130,62 @@ def number(value, signed=False):
     return (f"{rounded:+.1f}" if signed else f"{rounded:.1f}").replace("-", "−")
 
 
-def panel(title, subtitle):
-    # Figure coordinates are in a common 1200 by 600 layout for both panels.
+def axes(height, columns=1, **options):
+    """A figure at the paper's text width with one row of axes."""
     from matplotlib.figure import Figure
-    fig = Figure(figsize=(12, 6), facecolor=PAPER)
-    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 1200), ylim=(600, 0))
-    ax.set_axis_off()
-    label(ax, 46, 53, title, 19, INK, bold=True)
-    label(ax, 46, 95, subtitle, 11.5, SUB)
-    return ax
+    fig = Figure(figsize=(COLUMN, height), layout="constrained")
+    return fig, fig.subplots(1, columns, squeeze=False, **options)[0]
 
 
-def label(ax, x, y, text, size=11, color=INK, align="left", bold=False):
-    ax.text(x, y, text, size=size, color=color, ha=align, va="center",
-            weight="bold" if bold else "normal", fontfamily="DejaVu Sans")
+def intervals(ax, rows, series, zero=True):
+    """Points with 95% intervals. Rows run downward, and each series holds one (mean, low, high) per row."""
+    spread = 0.15 if len(series) == 2 else 0
+    for index, values in enumerate(series):
+        points, lows, highs = zip(*values)
+        ax.errorbar(points, [row + (2 * index - 1) * spread for row in range(len(rows))],
+                    xerr=[[p - low for p, low in zip(points, lows)], [high - p for p, high in zip(points, highs)]],
+                    fmt="os"[index], color=(FIRST, SECOND)[index], capsize=2, elinewidth=1, capthick=0.8)
+    if zero:
+        ax.axvline(0, color="0.4", lw=0.7, zorder=0)
+    ax.grid(axis="x", color=GRID_LINE, lw=0.4)
+    ax.set_yticks(range(len(rows)), rows)
+    ax.set_ylim(len(rows) - 0.5, -0.5)
+    ax.tick_params(axis="y", length=0)
 
 
-def line(ax, x1, x2, y, color=LIGHT, width=0.8):
-    ax.plot([x1, x2], [y, y], color=color, lw=width, solid_capstyle="butt")
+def key(fig, names):
+    """One legend above the axes."""
+    from matplotlib.lines import Line2D
+    fig.legend([Line2D([], [], color=c, marker=m) for c, m in zip((FIRST, SECOND), "os")], names,
+               loc="outside upper center", ncols=2)
 
 
-def export(ax, name):
+def export(fig, name):
     for ext, metadata in (("png", {}), ("svg", {"Date": None}), ("pdf", {"CreationDate": None})):
-        ax.figure.savefig(OUT / f"{name}.{ext}", dpi=160, metadata=metadata)
+        fig.savefig(OUT / f"{name}.{ext}", dpi=300, metadata=metadata)
 
 
 def grid_plot(rows):
-    full = number(100 * rows[0]["full_goals"] / rows[0]["trials_per_arm"])
-    ax = panel("The full agent beat standard RL but trailed fixed skills",
-               f"Grid simulation   /   Unseen maps at generation 6   /   48 paired training seeds   /   Full agent success {full}%")
-    for x, text, ha in [(46, "Comparator", "left"), (328, "Success", "right"),
-                        (613, "Full agent minus comparator", "center"), (1154, "Difference [95% interval]", "right")]:
-        label(ax, x, 157, text, 10.5, SUB, ha, True)
-    line(ax, 46, 1154, 183)
-    for tick in range(-15, 16, 5):
-        x = 613 + tick * 15
-        ax.vlines(x, 183, 467, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .6)
-        label(ax, x, 489, str(tick).replace("-", "−"), 10, SUB, "center")
-    for index, row in enumerate(rows):
-        y = 211 + 57 * index
-        label(ax, 46, y, row["comparator"])
-        label(ax, 328, y, number(100 * row["comparator_goals"] / row["trials_per_arm"]) + "%", align="right")
-        point, low, high = (row[k] for k in ("full_minus_comparator_pp", "low_pp", "high_pp"))
-        lo, hi = 613 + low * 15, 613 + high * 15
-        line(ax, lo, hi, y, TEAL, 2)
-        ax.vlines([lo, hi], y - 6, y + 6, color=TEAL, lw=1.3)
-        ax.scatter(613 + point * 15, y, color=TEAL, s=64, zorder=3)
-        label(ax, 1154, y, f"{number(point, True)}   [{number(low, True)}, {number(high, True)}]", 11, INK, "right")
-    line(ax, 46, 1154, 517)
-    label(ax, 46, 544, "Differences in percentage points. Positive values favor the full agent. Intervals use paired seed resampling.", 10.5, SUB)
-    label(ax, 46, 571, "Standard and evolutionary RL received no priors. For the other agents, half of the supplied terrain beliefs were wrong.", 10.5, SUB)
-    export(ax, "grid-comparison")
+    fig, (ax,) = axes(1.9)
+    intervals(ax, [row["comparator"] for row in rows],
+              [[(row["full_minus_comparator_pp"], row["low_pp"], row["high_pp"]) for row in rows]])
+    ax.set_xlabel("Difference in success, full agent minus comparator (percentage points)")
+    export(fig, "grid-comparison")
 
 
 def warehouse_plot(rows):
-    ax = panel("Warehouse return varied across the five seed pairs",
-               "Continuous simulation   /   Ten original warehouse maps per seed   /   After the sixth training stage")
-    for x, text, ha in [(46, "Seed", "left"), (455, "Warehouse return success", "center"),
-                        (883, "With skills", "right"), (1035, "Primitives", "right"), (1154, "Gap", "right")]:
-        label(ax, x, 150, text, 10.5, SUB, ha, True)
-    line(ax, 46, 1154, 175)
-    for tick in range(0, 101, 20):
-        x = 155 + tick * 6
-        ax.vlines(x, 175, 473, color=LIGHT, lw=.75)
-        label(ax, x, 492, f"{tick}%", 10, SUB, "center")
-    summary = {key: mean(r[key] for r in rows) for key in ("lifelong", "primitive", "lifelong_minus_primitive_pp")}
-    for idx, row in enumerate([*rows, dict(seed="Mean", **summary)]):
-        last = idx == len(rows)
-        y = 199 + idx * 47 + 16 * last
-        if last:
-            line(ax, 46, 1154, y - 33)
-        label(ax, 46, y, str(row["seed"]), bold=last)
-        skills, primitives = (round(row[key] * 10) for key in ("lifelong", "primitive"))
-        a, b = 155 + 6 * skills, 155 + 6 * primitives
-        line(ax, a, b, y, "#93A49E", 2)
-        ax.scatter(b, y, s=100, marker="s", edgecolor=INK, facecolor=PAPER, lw=1.6, zorder=3)
-        ax.scatter(a, y, s=55 if a != b else 25, color=TEAL, zorder=4)
-        label(ax, 883, y, f"{skills}%", 11, TEAL, "right", True)
-        label(ax, 1035, y, f"{primitives}%", 11, INK, "right", last)
-        gap = round(row["lifelong_minus_primitive_pp"])
-        label(ax, 1154, y, (f"{gap:+d}" if gap else "0").replace("-", "−"), 11, INK, "right", last)
-    line(ax, 46, 1154, 517)
-    label(ax, 46, 544, "Circles show the learner with discovered skills. Squares show the primitive-only learner. Both retained experience.", 10.5, SUB)
-    label(ax, 46, 571, "Gap in percentage points, skills minus primitives. The skill learner won one pair, tied one and lost three.", 10.5, SUB)
-    export(ax, "warehouse-return")
+    fig, (ax,) = axes(2.1)
+    seeds = range(len(rows))
+    for shift, name, arm, color in ((-.19, "Discovered skills", "lifelong", FIRST),
+                                    (.19, "Primitive actions", "primitive", SECOND)):
+        ax.bar([x + shift for x in seeds], [10 * row[arm] for row in rows], .36, color=color, label=name)
+        ax.axhline(10 * mean(row[arm] for row in rows), color=color, lw=.8, ls="--")
+    ax.set_xticks(seeds, [str(row["seed"]) for row in rows])
+    ax.set_xlabel("Training seed")
+    ax.set_ylabel("Warehouse return success (%)")
+    ax.set_ylim(0, 100)
+    fig.legend(*ax.get_legend_handles_labels(), loc="outside upper center", ncols=2)
+    export(fig, "warehouse-return")
 
 
 def engine_summary():
@@ -227,34 +208,20 @@ def engine_summary():
 
 
 def engine_plot(rows):
-    ax = panel("With learned skills, the engines disagreed in 43 of 125 pairs",
-               "Cross-engine validation   /   One pair compares the same controller on the same map in both engines")
-    for x, text, ha in [(46, "Controller", "left"), (307, "Fast", "right"), (416, "MuJoCo", "right"),
-                        (594, "Fast only", "center"), (865, "MuJoCo only", "center"),
-                        (1154, "Disagreement", "right")]:
-        label(ax, x, 156, text, 10.5, SUB, ha, True)
-    line(ax, 46, 1154, 182)
-    center = 730
-    for tick in range(-30, 31, 10):
-        x = center + tick * 8.5
-        ax.vlines(x, 182, 444, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .65)
-        label(ax, x, 465, f"{abs(tick)}%", 10, SUB, "center")
-    for i, (name, row) in enumerate(zip(("With skills", "Primitives only", "Reactive"), rows)):
-        y = 226 + i * 87
-        label(ax, 46, y, name)
-        for x, engine in ((307, "fast"), (416, "mujoco")):
-            label(ax, x, y, f"{row[engine + '_success']:.1%}", align="right")
-        for sign, key, color in [(-1, "fast_only", INK), (1, "mujoco_only", TEAL)]:
-            proportion = row[key] / row["pairs"]
-            end = center + sign * proportion * 850
-            if proportion:
-                line(ax, center, end, y, color, 13)
-            label(ax, end + sign * 9, y, f"{proportion:.1%}", 10, color, "right" if sign < 0 else "left")
-        label(ax, 1154, y, f"{row['disagreement']:.1%}", 12, INK, "right", True)
-    line(ax, 46, 1154, 504)
-    label(ax, 46, 537, "The two rate columns show success. Bars split disagreements by which engine reached the goal.", 10.5, SUB)
-    label(ax, 46, 568, "All 25 maps were shared. Each learned regime reused five policies (125 pairs). One reactive controller ran 25 pairs.", 10.5, SUB)
-    export(ax, "engine-agreement")
+    fig, (ax,) = axes(1.7)
+    left = [0.0] * len(rows)
+    parts = [("both", "Both succeeded", "0.75"), ("fast_only", "Training simulator only", FIRST),
+             ("mujoco_only", "MuJoCo only", SECOND), ("neither", "Neither succeeded", "0.92")]
+    for part, name, color in parts:
+        shares = [100 * row[part] / row["pairs"] for row in rows]
+        ax.barh(range(len(rows)), shares, .55, left=left, color=color, edgecolor="black", lw=.4, label=name)
+        left = [a + b for a, b in zip(left, shares)]
+    ax.set_yticks(range(len(rows)), ["Learned skills", "Primitives", "Reactive"])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Share of paired attempts (%)")
+    fig.legend(*ax.get_legend_handles_labels(), loc="outside upper center", ncols=4, columnspacing=1)
+    export(fig, "engine-agreement")
 
 
 def matched_summary(folder):
@@ -288,40 +255,16 @@ def matched_summary(folder):
 def matched_plot(rows, estimate, low, high):
     from collections import Counter
 
-    frequencies = Counter(r["difference_pp"] for r in rows)
-    ax = panel("Warehouse success under equal simulator budgets",
-               "Continuous simulation   /   46 training pairs   /   10,800 training steps per policy   /   Ten return maps per pair")
-    label(ax, 46, 150, "Success difference in percentage points, learned skills minus primitives", 11, INK, bold=True)
-    label(ax, 1154, 150, "One dot per seed pair", 11, SUB, "right")
-    line(ax, 46, 1154, 175)
-    center = 600
-    ax.vlines([center, center], [177, 390], [351, 432], color=SUB, lw=1)
-    for tick in range(-60, 61, 10):
-        x = center + tick * 8.55
-        for i in range(frequencies[tick]):
-            ax.scatter(x, 336 - i * 21, s=103, color=INK if tick <= 0 else TEAL, zorder=3)
-        label(ax, x, 369, str(tick).replace("-", "−"), 10.5, SUB, "center")
-    line(ax, 46, 1154, 351)
-    xlow, xhigh = center + low * 8.55, center + high * 8.55
-    line(ax, xlow, xhigh, 415, TEAL, 2.5)
-    ax.vlines([xlow, xhigh], 407, 423, color=TEAL, lw=1.5)
-    ax.scatter(center + estimate * 8.55, 415, marker="D", color=TEAL, s=85, zorder=3)
-    label(ax, 46, 415, "Paired mean", 11, TEAL, bold=True)
-    label(ax, 1154, 415, f"{number(estimate)} points    [95% interval {number(low)} to {number(high)}]",
-          11.5, TEAL, "right", True)
-    line(ax, 46, 1154, 455)
-    a, b = (sum(r[field] for r in rows) for field in ("lifelong", "primitive"))
-    wins = sum(r["difference_pp"] > 0 for r in rows)
-    ties = frequencies[0]
-    label(ax, 46, 489, f"Skills reached {a} of 460 goals. Primitives reached {b}. Skills led in {wins} pairs, tied in {ties} and trailed in {46-wins-ties}.", 11)
-    label(ax, 46, 533, "Each pair used the same ten warehouse maps. The interval resamples whole training pairs 20,000 times.", 10.5, SUB)
-    label(ax, 46, 561, "The skills budget includes search and validation. The primitive learner could use those steps for navigation.", 10.5, SUB)
-    export(ax, "matched-training")
-
-
-# Two engine or learner colors, checked for color-vision separation on the figure background.
-FIRST, SECOND = "#00897A", "#C2571A"
-MINUS = "\u2212"
+    fig, (ax,) = axes(2.2)
+    counts = Counter(r["difference_pp"] for r in rows)
+    ax.scatter(*zip(*((gap, i + 1) for gap, n in counts.items() for i in range(n))), s=16, color="0.45", lw=0)
+    ax.errorbar(estimate, -1, xerr=[[estimate - low], [high - estimate]], fmt="D", color=FIRST, capsize=2)
+    ax.axvline(0, color="0.4", lw=.7, zorder=0)
+    ax.set_ylim(-2, max(counts.values()) + 1)
+    ax.set_yticks(range(0, max(counts.values()) + 1, 2))
+    ax.set_xlabel("Difference in success, learned skills minus primitives (percentage points)")
+    ax.set_ylabel("Training pairs")
+    export(fig, "matched-training")
 
 
 def seed_columns(folder):
@@ -342,236 +285,185 @@ def gap(columns, left, right):
     return summary([a - b for a, b in zip(columns[left], columns[right])])
 
 
-def estimate(values):
-    return f"{number(values[0], True)}  [{number(values[1], True)}, {number(values[2], True)}]"
+def world_plot():
+    """One example map of each training environment, drawn from the map generator at the start of an attempt."""
+    from matplotlib.figure import Figure
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Circle, Patch, Rectangle
+
+    from embodied.worlds import HEIGHT, LIFETIME, WIDTH, build_world
+
+    names = ("Warehouse", "Hospital", "Forest", "Ice", "Disaster area", "Low gravity")
+    fig = Figure(figsize=(COLUMN, 3.05), layout="constrained")
+    for ax, family, letter, name in zip(fig.subplots(2, 3).flat, LIFETIME, "abcdef", names):
+        world = build_world(family, 7294)
+
+        def box(corners, **style):
+            x0, y0, x1, y1 = corners
+            ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, **style))
+        for surface in world.surfaces:
+            box(surface.box, facecolor="0.88", lw=0)
+        for wall in world.walls[0]:
+            box(wall, facecolor="0.25", lw=0)
+        for gate in world.gates:
+            box(gate.box, facecolor="white", edgecolor="0.25", hatch="//////", lw=.6)
+        for actor in world.actors:
+            ax.add_patch(Circle(actor.center(0, world.start), actor.radius, facecolor=SECOND, lw=0))
+        ax.plot(*world.start, "o", color=FIRST, ms=4)
+        ax.plot(*world.goal, "*", color="black", ms=6)
+        ax.set(xlim=(0, WIDTH), ylim=(0, HEIGHT), aspect="equal", xticks=[], yticks=[])
+        ax.set_title(f"({letter}) {name}", pad=3)
+        ax.spines[:].set_visible(True)
+    fig.legend([Line2D([], [], color=FIRST, marker="o", ls=""), Line2D([], [], color="black", marker="*", ls="", ms=6),
+                Patch(facecolor="0.25"), Line2D([], [], color=SECOND, marker="o", ls="", ms=5),
+                Patch(facecolor="white", edgecolor="0.25", hatch="//////"), Patch(facecolor="0.88")],
+               ["Start", "Goal", "Wall", "Moving obstacle", "Closing gate", "Changed ground"],
+               loc="outside lower center", ncols=6, columnspacing=1.2, handletextpad=.4)
+    export(fig, "environments")
 
 
 def mechanism_plot(columns):
-    ax = panel("Matching learning updates recovers most of the loss",
-               "Training simulator   /   80 training seeds   /   10,800 steps per learner   /   50 return maps per seed")
-    arms = [("primitive", "Primitive only", "Never searches"),
-            ("updates", "Discovery, updates matched", "Same search, extra replay updates"),
-            ("reuse", "Discovery, search steps reused", "Search steps stored for learning"),
-            ("shadow", "Search only", "Pays for search, never runs a skill"),
-            ("discovery", "Discovery", "Search steps discarded")]
-    for x, text, ha in [(46, "Learner", "left"), (690, "Warehouse return success", "center"),
-                        (985, "Mean updates", "right"), (1154, "Success", "right")]:
-        label(ax, x, 150, text, 10.5, SUB, ha, True)
-    line(ax, 46, 1154, 175)
-    def place(value):
-        return 480 + (value - 15) * 14
-    for tick in range(15, 46, 5):
-        ax.vlines(place(tick), 175, 480, color=LIGHT, lw=.75)
-        label(ax, place(tick), 499, f"{tick}%", 10, SUB, "center")
+    arms = [("primitive", "Primitive only"), ("updates", "Discovery, updates restored"),
+            ("reuse", "Discovery, search steps stored"), ("shadow", "Search only"), ("discovery", "Discovery")]
     table = []
-    for index, (key, name, note) in enumerate(arms):
-        y, (point, low, high) = 207 + 61 * index, summary(columns[f"{key}_success"])
-        updates = mean(columns[f"{key}_updates"])
-        label(ax, 46, y - 9, name, 11.5, INK, bold=True)
-        label(ax, 46, y + 12, note, 9.5, SUB)
-        line(ax, place(low), place(high), y, FIRST, 2)
-        ax.scatter(place(point), y, color=FIRST, s=80, zorder=3)
-        label(ax, 985, y, f"{updates:,.0f}", align="right")
-        label(ax, 1154, y, f"{number(point)}%", align="right")
-        table.append({"arm": key, "success": point, "low": low, "high": high, "updates": updates})
-    line(ax, 46, 1154, 520)
-    label(ax, 46, 545, "Bars are 95% intervals from resampling whole training seeds. Compare arms with the paired differences in the text.", 10.5, SUB)
-    label(ax, 46, 572, f"The hand-written controller reached {number(mean(columns['reactive_success']))}% on the same maps.", 10.5, SUB)
-    export(ax, "mechanism")
+    for arm, _ in arms:
+        point, low, high = summary(columns[f"{arm}_success"])
+        table.append({"arm": arm, "success": point, "low": low, "high": high, "updates": mean(columns[f"{arm}_updates"])})
+    fig, (ax,) = axes(1.75)
+    intervals(ax, [name for _, name in arms], [[(r["success"], r["low"], r["high"]) for r in table]], zero=False)
+    ax.set_xticks(range(20, 46, 5))
+    ax.set_xlabel("Success on return to the warehouse (%)")
+    side = ax.twinx()
+    side.set_ylim(ax.get_ylim())
+    side.set_yticks(range(len(arms)), [f"{row['updates']:,.0f}" for row in table])
+    side.tick_params(axis="y", length=0)
+    side.set_ylabel("Mean gradient updates")
+    export(fig, "mechanism")
     return table
 
 
 def tuning_plot(columns):
-    ax = panel("Too many updates hurt both learners",
-               "Training simulator   /   30 tuning seeds, used only to choose settings   /   50 return maps per seed")
+    from matplotlib.ticker import NullLocator
+
     levels, table = (1, 2, 4, 8), []
-    def height(value):
-        return 465 - value * 4.1
-    for scale, left, title in ((1, 100, "10,800 simulator steps"), (3, 670, "32,400 simulator steps")):
-        label(ax, left, 192, title, 11.5, INK, bold=True)
-        for tick in range(0, 61, 20):
-            line(ax, left, left + 460, height(tick), LIGHT if tick else SUB, .8)
-            label(ax, left - 10, height(tick), f"{tick}%", 10, SUB, "right")
-        for shift, arm, color, marker in ((-7, "primitive", FIRST, "o"), (7, "reuse", SECOND, "s")):
-            xs, ys = [], []
-            for index, level in enumerate(levels):
-                x, values = left + 55 + 117 * index + shift, summary(columns[f"{arm}_{scale}x_{level}u"])
-                ax.vlines(x, height(values[2]), height(values[1]), color=color, lw=1.5)
-                xs.append(x)
-                ys.append(height(values[0]))
-                table.append({"steps": scale, "updates": level, "arm": arm, "success": values[0],
-                              "low": values[1], "high": values[2]})
-            ax.plot(xs, ys, color=color, lw=2, zorder=3)
-            ax.scatter(xs, ys, color=color, marker=marker, s=58, zorder=4, edgecolor=PAPER, lw=1)
-        chosen = {1: 1, 3: 0}[scale]
-        for index, level in enumerate(levels):
-            label(ax, left + 55 + 117 * index, 486, f"{level}\u00d7", 11, INK, "center", index == chosen)
-            if index == chosen:
-                label(ax, left + 55 + 117 * index, 505, "chosen", 9.5, SUB, "center")
-        label(ax, left + 230, 527, "Gradient updates per five steps", 10, SUB, "center")
-    for x, color, marker, text in ((46, FIRST, "o", "Primitive only"), (220, SECOND, "s", "Discovery with reuse")):
-        ax.plot([x, x + 26], [145, 145], color=color, lw=2)
-        ax.scatter(x + 13, 145, color=color, marker=marker, s=58)
-        label(ax, x + 36, 145, text, 11)
-    line(ax, 46, 1154, 548)
-    label(ax, 46, 573, "Bars are 95% seed intervals. Both learners make the same number of updates at each setting.", 10.5, SUB)
-    export(ax, "tuning")
+    fig, panels = axes(2.2, 2, sharey=True)
+    for ax, scale, title in zip(panels, (1, 3), ("(a) 10,800 steps", "(b) 32,400 steps")):
+        for shift, arm, color, marker in ((.97, "primitive", FIRST, "o"), (1.03, "reuse", SECOND, "s")):
+            values = [summary(columns[f"{arm}_{scale}x_{level}u"]) for level in levels]
+            table += [{"steps": scale, "updates": level, "arm": arm, "success": v[0], "low": v[1], "high": v[2]}
+                      for level, v in zip(levels, values)]
+            ax.errorbar([level * shift for level in levels], [v[0] for v in values],
+                        yerr=[[v[0] - v[1] for v in values], [v[2] - v[0] for v in values]],
+                        color=color, marker=marker, capsize=2, elinewidth=.8, capthick=.8)
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(levels, [str(level) for level in levels])
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.set_ylim(0, 60)
+        ax.grid(axis="y", color=GRID_LINE, lw=.4)
+        ax.set_title(title)
+        ax.set_xlabel("Gradient updates per five steps")
+    panels[0].set_ylabel("Success on return (%)")
+    key(fig, ("Primitive only", "Discovery"))
+    export(fig, "tuning")
     return table
 
 
+def by_budget(rows, names, height, limits):
+    """Contrasts in rows, step budgets in panels. Each row holds one interval per series and budget."""
+    fig, panels = axes(height, 2, sharey=True, sharex=True)
+    for budget, (ax, title) in enumerate(zip(panels, ("(a) 10,800 steps", "(b) 32,400 steps"))):
+        intervals(ax, [name for name, _ in rows], [[cells[series][budget] for _, cells in rows] for series in (0, 1)])
+        ax.set_title(title)
+        ax.set_xlim(*limits)
+    fig.supxlabel("Difference in success (percentage points)", fontsize=8)
+    key(fig, names)
+    return fig
+
+
 def transfer_plot(columns):
-    ax = panel("Discovered skills lost ground in a second simulator",
-               "400 training seeds   /   The same frozen policies and 50 new maps per seed in both simulators")
-    for x, color, marker, text in ((46, FIRST, "o", "Training simulator"), (250, SECOND, "s", "MuJoCo")):
-        ax.scatter(x + 7, 145, color=color, marker=marker, s=70)
-        label(ax, x + 24, 145, text, 11)
-    label(ax, 1154, 145, "Difference [95% interval]", 10.5, SUB, "right", True)
-    line(ax, 46, 1154, 172)
-    def place(value):
-        return 720 + value * 24
-    for tick in range(-10, 6, 5):
-        ax.vlines(place(tick), 172, 480, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .75)
-        label(ax, place(tick), 499, str(tick).replace("-", MINUS), 10, SUB, "center")
-    table = []
-    contrasts = [("reuse", "primitive", scale, "Discovery vs primitive only") for scale in ("1x_2u", "3x_1u")]
-    contrasts += [("reuse", "unused", scale, "Running vs never running skills") for scale in ("1x_2u", "3x_1u")]
-    for index, (left, right, scale, name) in enumerate(contrasts):
-        y = 210 + 76 * index
-        label(ax, 46, y - 9, name, 11.5, INK, bold=True)
-        label(ax, 46, y + 12, "10,800 steps" if scale[0] == "1" else "32,400 steps", 9.5, SUB)
-        for offset, engine, color, marker in ((-12, "fast", FIRST, "o"), (12, "mujoco", SECOND, "s")):
-            values = gap(columns, f"{engine}_{left}_{scale}_success", f"{engine}_{right}_{scale}_success")
-            line(ax, place(values[1]), place(values[2]), y + offset, color, 2)
-            ax.scatter(place(values[0]), y + offset, color=color, marker=marker, s=70, zorder=3)
-            label(ax, 1154, y + offset, estimate(values), 10.5, INK, "right")
-            table.append({"contrast": f"{left}-{right}", "steps": scale[0], "engine": engine,
-                          "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
-    line(ax, 46, 1154, 520)
-    label(ax, 46, 545, "Differences in success, percentage points. Left of zero, the first-named learner did worse.", 10.5, SUB)
-    label(ax, 46, 572, "Intervals resample whole training seeds. All arms at one budget make the same number of updates.", 10.5, SUB)
-    export(ax, "transfer")
+    table, rows = [], []
+    for left, right, name in (("reuse", "primitive", "Discovery \u2212\nprimitive only"),
+                              ("reuse", "unused", "Running \u2212\nnever running skills")):
+        cells = [[], []]
+        for scale in ("1x_2u", "3x_1u"):
+            for index, engine in enumerate(("fast", "mujoco")):
+                values = gap(columns, f"{engine}_{left}_{scale}_success", f"{engine}_{right}_{scale}_success")
+                cells[index].append(values)
+                table.append({"contrast": f"{left}-{right}", "steps": scale[0], "engine": engine,
+                              "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
+        rows.append((name, cells))
+    export(by_budget(rows, ("Training simulator", "MuJoCo"), 1.75, (-11, 6)), "transfer")
     return table
 
 
 def retest_plot(columns):
-    ax = panel("What the corrected physics reading changed in MuJoCo",
-               "400 training seeds   /   The same frozen policies and maps, with the old and the corrected reading")
-    for x, color, marker, text in ((46, FIRST, "o", "Original reading"), (250, SECOND, "s", "Corrected reading")):
-        ax.scatter(x + 7, 145, color=color, marker=marker, s=70)
-        label(ax, x + 24, 145, text, 11)
-    label(ax, 1154, 145, "Difference [95% interval]", 10.5, SUB, "right", True)
-    line(ax, 46, 1154, 172)
-    def place(value):
-        return 720 + value * 24
-    for tick in range(-10, 6, 5):
-        ax.vlines(place(tick), 172, 480, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .75)
-        label(ax, place(tick), 499, str(tick).replace("-", MINUS), 10, SUB, "center")
-    table = []
-    contrasts = [("primitive_{}", scale, "Discovery vs primitive only") for scale in ("1x_2u", "3x_1u")]
-    contrasts += [("reuse_{}_off", scale, "Same policies, skills on vs off") for scale in ("1x_2u", "3x_1u")]
-    for index, (right, scale, name) in enumerate(contrasts):
-        y = 210 + 76 * index
-        label(ax, 46, y - 9, name, 11.5, INK, bold=True)
-        label(ax, 46, y + 12, "10,800 steps" if scale[0] == "1" else "32,400 steps", 9.5, SUB)
-        for offset, condition, color, marker in ((-12, "original_mujoco", FIRST, "o"), (12, "corrected", SECOND, "s")):
-            values = gap(columns, f"{condition}_reuse_{scale}", f"{condition}_{right.format(scale)}")
-            line(ax, place(values[1]), place(values[2]), y + offset, color, 2)
-            ax.scatter(place(values[0]), y + offset, color=color, marker=marker, s=70, zorder=3)
-            label(ax, 1154, y + offset, estimate(values), 10.5, INK, "right")
-            table.append({"contrast": name, "steps": scale[0], "reading": condition,
-                          "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
-    line(ax, 46, 1154, 520)
-    label(ax, 46, 545, "Differences in success, percentage points. Left of zero, discovery or running skills did worse.", 10.5, SUB)
-    label(ax, 46, 572, "Intervals resample whole training seeds. Planned after the original MuJoCo results were known.", 10.5, SUB)
-    export(ax, "retest")
+    table, rows = [], []
+    for right, saved, name in (("primitive_{}", "Discovery vs primitive only", "Discovery \u2212\nprimitive only"),
+                               ("reuse_{}_off", "Same policies, skills on vs off", "Skills on \u2212 off,\nsame policies")):
+        cells = [[], []]
+        for scale in ("1x_2u", "3x_1u"):
+            for index, condition in enumerate(("original_mujoco", "corrected")):
+                values = gap(columns, f"{condition}_reuse_{scale}", f"{condition}_{right.format(scale)}")
+                cells[index].append(values)
+                table.append({"contrast": saved, "steps": scale[0], "reading": condition,
+                              "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
+        rows.append((name, cells))
+    export(by_budget(rows, ("Original reading", "Corrected reading"), 1.75, (-11, 6)), "retest")
     return table
 
 
-def diagnosis_plot(columns):
+def exact_gap(left, right):
+    """The paired difference with its interval. NumPy's mean rounds ties as the reports do."""
     import numpy as np
-    ax = panel("Shortening skills removed most of their cost in MuJoCo",
-               "400 training seeds   /   The same discovery policies and maps, each compared with its skills switched off")
-    for x, color, marker, text in ((46, FIRST, "o", "10,800 steps"), (250, SECOND, "s", "32,400 steps")):
-        ax.scatter(x + 7, 145, color=color, marker=marker, s=70)
-        label(ax, x + 24, 145, text, 11)
-    label(ax, 1154, 145, "Effect of skills [95% interval]", 10.5, SUB, "right", True)
-    line(ax, 46, 1154, 172)
-    def place(value):
-        return 690 + value * 48
-    for tick in range(-4, 5, 2):
-        ax.vlines(place(tick), 172, 480, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .75)
-        label(ax, place(tick), 499, str(tick).replace("-", MINUS), 10, SUB, "center")
-    rows = [("original_fast", "original_fast", "Training simulator", "Original condition"),
-            ("quickened", "quickened", "Training simulator, faster robot", "MuJoCo's speed"),
-            ("original_mujoco", "original_mujoco", "MuJoCo", "Original condition"),
-            ("slowed", "slowed", "MuJoCo, slower robot", "The training simulator's speed"),
-            ("front_mujoco", "original_mujoco", "MuJoCo, skills can stop", "Close to an obstacle"),
-            ("every_mujoco", "original_mujoco", "MuJoCo, skills cut short", "After every command")]
-    table = []
-    for index, (condition, base, name, note) in enumerate(rows):
-        y = 200 + 51 * index
-        label(ax, 46, y - 8, name, 11.5, INK, bold=True)
-        label(ax, 46, y + 11, note, 9.5, SUB)
-        for offset, scale, color, marker in ((-9, "1x_2u", FIRST, "o"), (9, "3x_1u", SECOND, "s")):
-            left, right = (np.array(columns[name]) for name in (f"{condition}:reuse_{scale}", f"{base}:reuse_{scale}_off"))
-            values = (float((left - right).mean()), *summary(list(left - right))[1:])  # Rounds ties as the report does.
-            line(ax, place(values[1]), place(values[2]), y + offset, color, 2)
-            ax.scatter(place(values[0]), y + offset, color=color, marker=marker, s=60, zorder=3)
-            point, low, high = (f"{v:+.1f}".replace("-", MINUS) for v in values)
-            label(ax, 1154, y + offset, f"{point}  [{low}, {high}]", 10.5, INK, "right")
+    values = np.array(left) - np.array(right)
+    return (float(values.mean()), *summary(list(values))[1:])
+
+
+def diagnosis_plot(columns):
+    conditions = [("original_fast", "original_fast", "Training simulator"),
+                  ("quickened", "quickened", "Training simulator, faster robot"),
+                  ("original_mujoco", "original_mujoco", "MuJoCo"),
+                  ("slowed", "slowed", "MuJoCo, slower robot"),
+                  ("front_mujoco", "original_mujoco", "MuJoCo, stop near obstacles"),
+                  ("every_mujoco", "original_mujoco", "MuJoCo, stop after one command")]
+    table, series = [], [[], []]
+    for condition, base, _ in conditions:
+        for index, scale in enumerate(("1x_2u", "3x_1u")):
+            values = exact_gap(columns[f"{condition}:reuse_{scale}"], columns[f"{base}:reuse_{scale}_off"])
+            series[index].append(values)
             table.append({"condition": condition, "steps": scale[0], "difference_pp": values[0],
                           "low_pp": values[1], "high_pp": values[2]})
-    line(ax, 46, 1154, 520)
-    label(ax, 46, 545, "Differences in success, percentage points. Left of zero, running skills did worse than not running them.", 10.5, SUB)
-    label(ax, 46, 572, "Intervals resample whole training seeds. Planned after the original MuJoCo results were known.", 10.5, SUB)
-    export(ax, "diagnosis")
+    fig, (ax,) = axes(2.5)
+    intervals(ax, [name for _, _, name in conditions], series)
+    ax.set_xlabel("Difference in success, skills on \u2212 off (percentage points)")
+    key(fig, ("10,800 steps", "32,400 steps"))
+    export(fig, "diagnosis")
     return table
 
 
 def repeat_plot(columns):
-    import numpy as np
-    ax = panel("Two given skills did better than a search for skills",
-               "400 new training seeds   /   The same frozen policies and 50 new maps per seed in both simulators")
-    for x, color, marker, text in ((46, FIRST, "o", "Training simulator"), (250, SECOND, "s", "MuJoCo")):
-        ax.scatter(x + 7, 145, color=color, marker=marker, s=70)
-        label(ax, x + 24, 145, text, 11)
-    label(ax, 1154, 145, "Difference [95% interval]", 10.5, SUB, "right", True)
-    line(ax, 46, 1154, 172)
-    def place(value):
-        return 610 + value * 23
-    for tick in range(-10, 16, 5):
-        ax.vlines(place(tick), 172, 480, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .75)
-        label(ax, place(tick), 499, str(tick).replace("-", MINUS), 10, SUB, "center")
-    rows = [(left, right, name, scale) for left, right, name in (
-        ("given", "reuse", "Given repeats vs discovery"), ("given", "primitive", "Given repeats vs primitive only"),
-        ("reuse", "primitive", "Discovery vs primitive only")) for scale in ("1x_2u", "3x_1u")]
-    table = []
-    for index, (left, right, name, scale) in enumerate(rows):
-        y = 200 + 51 * index
-        label(ax, 46, y - 8, name, 11.5, INK, bold=True)
-        label(ax, 46, y + 11, "10,800 steps" if scale[0] == "1" else "32,400 steps", 9.5, SUB)
-        for offset, engine, color, marker in ((-9, "fast", FIRST, "o"), (9, "mujoco", SECOND, "s")):
-            first, second = (np.array(columns[f"{engine}:{arm}_{scale}"]) for arm in (left, right))
-            values = (float((first - second).mean()), *summary(list(first - second))[1:])  # Rounds ties as the report does.
-            line(ax, place(values[1]), place(values[2]), y + offset, color, 2)
-            ax.scatter(place(values[0]), y + offset, color=color, marker=marker, s=60, zorder=3)
-            point, low, high = (f"{v:+.1f}".replace("-", MINUS) for v in values)
-            label(ax, 1154, y + offset, f"{point}  [{low}, {high}]", 10.5, INK, "right")
-            table.append({"contrast": f"{left}-{right}", "steps": scale[0], "engine": engine,
-                          "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
-    line(ax, 46, 1154, 520)
-    label(ax, 46, 545, "Differences in success, percentage points. Left of zero, the first-named learner did worse.", 10.5, SUB)
-    label(ax, 46, 572, "Intervals resample whole training seeds. All arms at one budget make the same number of updates.", 10.5, SUB)
-    export(ax, "repeat")
+    table, rows = [], []
+    for left, right, name in (("given", "reuse", "Given repeats \u2212\ndiscovery"),
+                              ("given", "primitive", "Given repeats \u2212\nprimitive only"),
+                              ("reuse", "primitive", "Discovery \u2212\nprimitive only")):
+        cells = [[], []]
+        for scale in ("1x_2u", "3x_1u"):
+            for index, engine in enumerate(("fast", "mujoco")):
+                values = exact_gap(columns[f"{engine}:{left}_{scale}"], columns[f"{engine}:{right}_{scale}"])
+                cells[index].append(values)
+                table.append({"contrast": f"{left}-{right}", "steps": scale[0], "engine": engine,
+                              "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
+        rows.append((name, cells))
+    export(by_budget(rows, ("Training simulator", "MuJoCo"), 2.2, (-11, 14)), "repeat")
     return table
 
 
 def main():
     import matplotlib
-    matplotlib.rcParams.update({"svg.hashsalt": "zer-research", "pdf.fonttype": 42})
+    matplotlib.rcParams.update(STYLE)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matched", action="store_true", help="Only rebuild the 46-pair matched training study.")
-    parser.add_argument("--fairness", action="store_true", help="Only rebuild the five-arm, tuning, transfer, retest, diagnosis and repeat figures.")
+    parser.add_argument("--fairness", action="store_true", help="Only rebuild the environment, five-arm, tuning, transfer, retest, diagnosis and repeat figures.")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.matched:
@@ -581,13 +473,14 @@ def main():
         print(f"46 matched training pairs. Difference {estimate:.2f} pp [{low:.2f}, {high:.2f}].")
         return
     if args.fairness:
+        world_plot()
         save_table("mechanism.csv", mechanism_plot(seed_columns("mechanism")))
         save_table("tuning.csv", tuning_plot(seed_columns("tuning")))
         save_table("transfer.csv", transfer_plot(seed_columns("crosscheck")))
         save_table("retest.csv", retest_plot(seed_columns("retest")))
         save_table("diagnosis.csv", diagnosis_plot(seed_columns("diagnosis")))
         save_table("repeat.csv", repeat_plot(seed_columns("repeat")))
-        print("Rebuilt the five-arm, tuning, transfer, retest, diagnosis and repeat figures from per-seed tables.")
+        print("Rebuilt the environment, five-arm, tuning, transfer, retest, diagnosis and repeat figures from per-seed tables.")
         return
     rows, by_arm = grid_summary()
     warehouse = warehouse_summary()

@@ -242,5 +242,17 @@ class PaperNumbers(unittest.TestCase):
         self.assertEqual(sign_flip(np.array([1., -1.])), 1)
 
 
+class PaperLayout(unittest.TestCase):
+    def test_tables_and_figures_are_numbered_in_order_and_cited(self):
+        import re
+        from research.build_paper import document
+
+        text = "\n\n".join((ROOT / "research" / name).read_text(encoding="utf-8") for name in ("paper.md", "appendix.md"))
+        for kind, pattern, total in (("tab", r"^\*\*Table (\d+)\.\*\*", 26), ("fig", r"^!\[Figure (\d+)\.", 7)):
+            self.assertEqual([int(n) for n in re.findall(pattern, text, re.M)], list(range(1, total + 1)))
+            cited = set(re.findall(rf"\\ref\{{{kind}:(\d+)\}}", document()))
+            self.assertEqual({int(n) for n in cited}, set(range(1, total + 1)))
+
+
 if __name__ == "__main__":
     unittest.main()

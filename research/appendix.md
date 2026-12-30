@@ -1,6 +1,6 @@
 # Technical appendix
 
-This appendix gives the details needed to check or repeat the studies. Every table of results is generated from the saved per-seed data by `python -m research.contrasts`. Appendices G to I cover the later studies, which are kept apart from the original ones.
+This appendix gives the details needed to check or repeat the studies. Every table of results is generated from the saved per-seed data by `python -m research.contrasts`. Appendices G to I cover the later studies, which are kept apart from the original ones. Differences are in percentage points of success unless stated.
 
 ## A. The simulated task
 
@@ -12,9 +12,15 @@ This appendix gives the details needed to check or repeat the studies. Every tab
 
 **Mobility reading.** Before each stage the robot drives forward for three steps from four start positions. A least-squares fit gives its acceleration, and the median of the four is the reading. It enters the network divided by two and capped at 1. It is constant within a stage. Learners return to the warehouse with the reading from their first warehouse stage.
 
-**Reward.** Each step earns 0.86 × (progress toward the goal in metres) − 0.034 − 1.65 × (battery used) − 0.62 × (contact) + 0.9 × (battery gained), plus 10 on reaching the goal. The discount is 0.98 per step.
+**Reward.** The reward for one step is
 
-**Dynamics in the training simulator.** Speed moves toward its target by at most (deceleration × grip ÷ mass × 0.18) per step, where the deceleration constant is 2.7, or 3.9 when braking. Grip is traction × √gravity, limited to 0.12 to 1. Low grip also weakens turning and adds sideways slip.
+$$r = 0.86\,\Delta d - 0.034 - 1.65\,e - 0.62\,c + 0.9\,g + 10\,h,$$
+
+where $\Delta d$ is the progress toward the goal in metres, $e$ the battery charge used, $g$ the charge gained, $c$ equals 1 on contact and $h$ equals 1 on reaching the goal. The discount is 0.98 per step.
+
+**Dynamics in the training simulator.** Speed moves toward its target by at most $0.18\,b\mu/m$ per step, where $\mu$ is the grip, $m$ the mass and the constant $b$ is 2.7, or 3.9 when braking. Grip is the traction times the square root of gravity, limited to 0.12 to 1. Low grip also weakens turning and adds sideways slip. Table 8 lists the six stages.
+
+**Table 8.** The six training stages, in order.
 
 | Stage | Traction | Drag | Gravity | Distinctive features |
 |---|---:|---:|---:|---|
@@ -27,6 +33,10 @@ This appendix gives the details needed to check or repeat the studies. Every tab
 
 ## B. The learner
 
+Table 9 lists the settings shared by all learners.
+
+**Table 9.** Settings of the learner.
+
 | Setting | Value |
 |---|---|
 | Network | 24 inputs, two hidden layers of 72 ReLU units, 15 outputs (7 commands, 8 skill slots) |
@@ -37,7 +47,7 @@ This appendix gives the details needed to check or repeat the studies. Every tab
 | Exploration | Random action with probability falling from 0.55 to 0.15 within each stage |
 | Skill transitions | One transition with the discounted reward of the whole sequence |
 
-**Update schedule.** In the tuning and final studies every learner has made L × (⌊n ÷ 5⌋ − 12) updates after n non-calibration steps, where L is the tuned level. Search steps count toward n. This gives 4,266 updates at 10,800 steps (L = 2) and 6,453 at 32,400 (L = 1) for every arm.
+**Update schedule.** In the tuning and final studies every learner has made $L(\lfloor n/5 \rfloor - 12)$ updates after $n$ non-calibration steps, where $L$ is the tuned level. Search steps count toward $n$. This gives 4,266 updates at 10,800 steps ($L = 2$) and 6,453 at 32,400 ($L = 1$) for every arm.
 
 **Not tuned.** The learning rate, network size, exploration schedule, target interval, discount and all search settings kept their initial values in every arm.
 
@@ -54,6 +64,8 @@ This appendix gives the details needed to check or repeat the studies. Every tab
 
 **Limits on search.** Screening may use 420 steps per stage and discovery 780. Each comparison uses at most four starting states. A skill is therefore accepted on the evidence of four short comparisons, which is weak evidence that it helps in general.
 
+**Table 10.** Outcomes of the skill searches in the final study.
+
 <!-- search -->
 
 | Outcome of a search | 10,800 steps | 32,400 steps |
@@ -68,9 +80,11 @@ This appendix gives the details needed to check or repeat the studies. Every tab
 
 <!-- end -->
 
-The table counts all 2,400 searches per budget by the final study's discovery learners. Most searches found nothing that cleared the bar, so most learners finished with zero, one or two skills.
+Table 10 counts all 2,400 searches per budget by the final study's discovery learners. Most searches found nothing that cleared the bar, so most learners finished with zero, one or two skills.
 
-**What the skills were.** The most common skills were repeats of the forward command. The commands of every skill are saved with its learner.
+**What the skills were.** The most common skills were repeats of the forward command. The commands of every skill are saved with its learner. Table 11 summarizes them.
+
+**Table 11.** Contents of the accepted skills in the final study.
 
 <!-- skills -->
 
@@ -88,7 +102,9 @@ The table counts all 2,400 searches per budget by the final study's discovery le
 
 Skills blocked on entry to the low-gravity stage stayed blocked in the warehouse test. This affected few skills.
 
-The next table splits the learners by the skills they could use at the end of training. It is exploratory, with unadjusted 95% intervals, and uses the warehouse maps of the MuJoCo comparison.
+Table 12 splits the learners by the skills they could use at the end of training. It is exploratory, with unadjusted 95% intervals, and uses the warehouse maps of the MuJoCo comparison.
+
+**Table 12.** Effect of running skills by the skills a learner could use, with unadjusted 95% intervals (exploratory).
 
 <!-- skill types -->
 
@@ -101,9 +117,13 @@ The next table splits the learners by the skills they could use at the end of tr
 
 <!-- end -->
 
-## D. Where the steps went
+## D. Step budgets and seeds
 
-| Learner, mean per run | Screening | Discovery | All steps | Training episodes |
+Table 13 shows how each learner spent its steps, and Table 14 lists the seeds of every study.
+
+**Table 13.** Simulator steps and training episodes in the final study, as means per run.
+
+| Learner | Screening | Discovery | All steps | Training episodes |
 |---|---:|---:|---:|---:|
 | Primitive, 10,800 | 0 | 0 | 10,800 | 120 |
 | Discovery, 10,800 | 547 | 3,130 | 10,800 | 84 |
@@ -113,6 +133,8 @@ The next table splits the learners by the skills they could use at the end of tr
 Calibration takes 12 steps per stage in every arm. Search took 34% of the smaller budget and 11.5% of the larger one.
 
 **Seeds.** Rows with the same training seeds use the same policies. No other training seed is shared between studies.
+
+**Table 14.** Training seeds and test maps of every study.
 
 | Study | Training seeds | Maps per seed | Role |
 |---|---|---:|---|
@@ -139,7 +161,9 @@ The two robots differ most in how fast they gain speed. From rest in the warehou
 
 **Unit of analysis.** The training seed. The 50 attempts of one policy are averaged first, because they share a network and are not independent evidence about a learning method.
 
-**Intervals.** Percentile intervals from 20,000 bootstrap samples of whole seeds. The adjusted interval divides 5% by the number of planned contrasts in that study. The protocols fixed both choices. The first table lists the contrasts planned before the MuJoCo results were known.
+**Intervals.** Percentile intervals from 20,000 bootstrap samples of whole seeds. The adjusted interval divides 5% by the number of planned contrasts in that study. The protocols fixed both choices. Table 15 lists the contrasts planned before the MuJoCo results were known.
+
+**Table 15.** Contrasts planned before the MuJoCo results were known.
 
 <!-- contrasts -->
 
@@ -159,7 +183,9 @@ The two robots differ most in how fast they gain speed. From rest in the warehou
 
 <!-- end -->
 
-The second table lists the contrasts of the later studies. *Speed*, *Stopping* and *Environments* are the three tests of Appendix H and, like the retest, reuse the final policies. *Repeats* is the study of Appendix I, which trained new learners.
+Table 16 lists the contrasts of the later studies. *Speed*, *Stopping* and *Environments* are the three tests of Appendix H and, like the retest, reuse the final policies. *Repeats* is the study of Appendix I, which trained new learners.
+
+**Table 16.** Planned contrasts of the later studies.
 
 <!-- later contrasts -->
 
@@ -204,7 +230,9 @@ The second table lists the contrasts of the later studies. *Speed*, *Stopping* a
 
 <!-- end -->
 
-**Robustness checks added later.** These were not in the protocols and did not replace any planned reading. *SD* is the standard deviation of the paired differences. *Detectable* is the true difference that study could find with 80% power at its adjusted level, given that SD. The *t interval* does not rely on resampling. *Middle half* is the mean of the central 50% of paired differences, which ignores extreme seeds. *p* comes from 100,000 random sign flips of the paired differences. *Holm p* corrects it for all 47 planned contrasts together, across the original and later studies.
+**Robustness checks added later.** The checks in Tables 17 and 18 were not in the protocols and did not replace any planned reading. *SD* is the standard deviation of the paired differences. *Detectable* is the true difference that study could find with 80% power at its adjusted level, given that SD. The *t interval* does not rely on resampling. *Middle half* is the mean of the central 50% of paired differences, which ignores extreme seeds. *p* comes from 100,000 random sign flips of the paired differences. *Holm p* corrects it for all 47 planned contrasts together, across the original and later studies.
+
+**Table 17.** Robustness checks for the contrasts in Table 15.
 
 <!-- robustness -->
 
@@ -223,6 +251,8 @@ The second table lists the contrasts of the later studies. *Speed*, *Stopping* a
 | MuJoCo | Running − never running | 32,400 | 14.9 | 2.5 | −4.3 to −1.4 | −1.6 (−2.6 to −0.6) | <0.001 | 0.006 |
 
 <!-- end -->
+
+**Table 18.** Robustness checks for the contrasts in Table 16.
 
 <!-- later robustness -->
 
@@ -267,7 +297,9 @@ The second table lists the contrasts of the later studies. *Speed*, *Stopping* a
 
 <!-- end -->
 
-The middle half is often closer to zero than the mean for skill effects. In the original MuJoCo condition, running skills changed nothing for 28% of discovery learners at 10,800 steps and 32% at 32,400, because they held no skill, never used one or gained as often as they lost. The average loss comes mainly from a minority of learners with large losses.
+The middle half is often closer to zero than the mean for skill effects. In the original MuJoCo condition, running skills changed nothing for 28% of discovery learners at 10,800 steps and 32% at 32,400, because they held no skill, never used one or gained as often as they lost. The average loss comes mainly from a minority of learners with large losses. Table 19 gives the success rate of every arm.
+
+**Table 19.** Success rates on the warehouse maps of the final and MuJoCo studies.
 
 <!-- rates -->
 
@@ -291,7 +323,7 @@ The middle half is often closer to zero than the mean for skill effects. In the 
 
 <!-- end -->
 
-Success rates are means over seeds with 95% bootstrap intervals. The hand-written controller has no training budget, so its rate is repeated.
+Success rates in Table 19 are means over seeds with 95% bootstrap intervals. The hand-written controller has no training budget, so its rate is repeated.
 
 ## G. Retest with a corrected physics reading
 
@@ -303,7 +335,9 @@ This study came after the original results and used the same policies and maps. 
 
 **Check before the run.** The original condition was repeated for 20 seeds in both engines. Every saved field of every episode matched.
 
-**Conclusions fixed in advance.** The outdated reading would account for the loss if the change was clear and positive and the corrected gap was no longer clearly negative. It would account for part of the loss if the change was clear and positive but the corrected gap was still clearly negative. Any other result would give no support to the explanation. The adjusted intervals are at 99.375%, for eight primary quantities.
+**Conclusions fixed in advance.** The outdated reading would account for the loss if the change was clear and positive and the corrected gap was no longer clearly negative. It would account for part of the loss if the change was clear and positive but the corrected gap was still clearly negative. Any other result would give no support to the explanation. The adjusted intervals are at 99.375%, for eight primary quantities. Table 20 gives the results.
+
+**Table 20.** Differences in MuJoCo with the original and the corrected mobility reading.
 
 <!-- retest gaps -->
 
@@ -318,7 +352,9 @@ This study came after the original results and used the same policies and maps. 
 
 All four gaps led to the same planned conclusion: no support for the explanation, and any contribution is at most small. The discovery gap is discovery minus primitive learning. The skill effect is the same discovery policies with skills on minus off.
 
-The next table gives the change in success from the original reading in the same engine, an unadjusted 95% interval, and the share of attempts whose outcome changed.
+Table 21 gives the change in success from the original reading in the same engine, an unadjusted 95% interval, and the share of attempts whose outcome changed.
+
+**Table 21.** Change in success from the original reading, with a 95% interval and the share of attempts whose outcome changed.
 
 <!-- retest arms -->
 
@@ -343,7 +379,9 @@ With the cap removed, discovery trailed primitive learning by 8.3 points at 10,8
 
 This study came after the retest and used the same 400 seeds and policies. Its [protocol](../DIAGNOSIS.md) was committed before any policy ran under these conditions on the main seeds. Nothing was retrained. The episode loop was first checked against the original warehouse records of 20 seeds in both engines, and every saved field matched.
 
-**Speed conditions.** In *MuJoCo, slowed*, forward and reverse commands follow the training simulator's top speed and rate of speed change. In *Training simulator, faster*, they follow MuJoCo's. One gain per condition was set on 100 calibration maps, without any policy, so that the mean mobility reading matched the other simulator. Turning, contact and friction kept each simulator's own rules. The adjusted intervals are at 99.375%, for eight primary quantities.
+**Speed conditions.** In *MuJoCo, slowed*, forward and reverse commands follow the training simulator's top speed and rate of speed change. In *Training simulator, faster*, they follow MuJoCo's. One gain per condition was set on 100 calibration maps, without any policy, so that the mean mobility reading matched the other simulator. Turning, contact and friction kept each simulator's own rules. The adjusted intervals are at 99.375%, for eight primary quantities. Table 22 gives the results.
+
+**Table 22.** Effect of running skills at the original and the changed robot speed.
 
 <!-- speed -->
 
@@ -358,7 +396,9 @@ This study came after the retest and used the same 400 seeds and policies. Its [
 
 The protocol would have called speed the main cause only if slowing MuJoCo had accounted for the loss at both budgets and the faster training simulator had shown a clear negative change at both. Its overall reading is that speed contributes to the loss. Discovery still trailed primitive learning in the slowed MuJoCo by 5.6 points at 10,800 steps (95% interval 3.0 to 8.2) and 4.6 at 32,400 (2.7 to 6.6).
 
-**Stopping rules.** *Close to an obstacle* ends a skill after any command that leaves the front range reading below 0.24 of sensor range (1.25 m in the warehouse) or leaves no reading. The hand-written controller already used this threshold, and it was not tuned. *After every command* ends every skill after one command. The policy may choose the same skill again. The primary contrasts are the first two differences for the first rule in MuJoCo, listed as *Stopping* in Appendix F. All intervals below are unadjusted 95% intervals.
+**Stopping rules.** *Close to an obstacle* ends a skill after any command that leaves the front range reading below 0.24 of sensor range (1.25 m in the warehouse) or leaves no reading. The hand-written controller already used this threshold, and it was not tuned. *After every command* ends every skill after one command. The policy may choose the same skill again. The primary contrasts are the first two differences for the first rule in MuJoCo, listed as *Stopping* in Appendix F. All intervals in Table 23 are unadjusted 95% intervals.
+
+**Table 23.** Differences in success for discovery policies under each stopping rule. The last column is the share of skill runs that ended early.
 
 <!-- stopping -->
 
@@ -377,7 +417,9 @@ The protocol would have called speed the main cause only if slowing MuJoCo had a
 
 In the training simulator both rules lowered success slightly. Following a sequence to its end was worth a little there, which fits the way the skills were selected.
 
-**Five other environments.** Each policy ran on 20 new maps per environment and seed. All five environments were part of training. Policies received the mobility reading from their own training stage in that environment. Skills blocked in the last training stage stayed blocked. The primary quantity is the mean difference over the five environments, listed as *Environments* in Appendix F. The intervals below are unadjusted, and no correction covers the comparison of single environments.
+**Five other environments.** Each policy ran on 20 new maps per environment and seed. All five environments were part of training. Policies received the mobility reading from their own training stage in that environment. Skills blocked in the last training stage stayed blocked. The primary quantity is the mean difference over the five environments, listed as *Environments* in Appendix F. The intervals in Table 24 are unadjusted, and no correction covers the comparison of single environments.
+
+**Table 24.** Success in the five other training environments, with unadjusted 95% intervals.
 
 <!-- environments -->
 
@@ -418,7 +460,9 @@ This study came after the others and trained new learners on seeds 1000 to 1399.
 
 **What the comparison covers.** Given repeats differ from discovery in three ways: the skills themselves, the states in which they may start and the absence of search. The study compares the two procedures as wholes and does not separate these parts.
 
-**Check before the run.** Primitive learning and discovery were retrained for seeds 600, 733 and 866 at both budgets. Their training records, and their tests in both simulators, matched the saved ones exactly.
+**Check before the run.** Primitive learning and discovery were retrained for seeds 600, 733 and 866 at both budgets. Their training records, and their tests in both simulators, matched the saved ones exactly. Table 25 gives the success rates.
+
+**Table 25.** Success rates in the study on new learners, with 95% bootstrap intervals. The last two columns give the share of test steps spent inside a skill.
 
 <!-- repeat rates -->
 
@@ -434,13 +478,13 @@ This study came after the others and trained new learners on seeds 1000 to 1399.
 
 <!-- end -->
 
-Rates carry 95% bootstrap intervals. The last two columns give the share of test steps spent inside a skill.
-
 **Conclusions fixed in advance.** Given repeats would be worth more than discovery if the adjusted interval of their difference lay above zero, and worth less if it lay below. An interval that included zero and stayed within ±5 points would mean no more than a small difference. The earlier results would count as repeated if discovery clearly trailed primitive learning in MuJoCo and the difference in the training simulator stayed within ±5 points. Each question has four contrasts, so the adjusted intervals are at 98.75%. They are listed as *Repeats* in Appendix F.
 
 Given repeats were worth more than discovery in three of the four settings. In MuJoCo at 32,400 steps the difference was no more than small. The earlier results repeated in all four settings.
 
-**Inside the policies.** The next table is secondary, with unadjusted intervals. The first difference switches skills off in the same policies, as the protocol planned. The second compares those policies, without skills, with primitive learners. It was added after the results were read and is exploratory.
+**Inside the policies.** Table 26 is secondary, with unadjusted intervals. The first difference switches skills off in the same policies, as the protocol planned. The second compares those policies, without skills, with primitive learners. It was added after the results were read and is exploratory.
+
+**Table 26.** Effects inside the policies of the study on new learners.
 
 <!-- repeat effects -->
 
@@ -468,7 +512,7 @@ The software was Python 3.14.7, PyTorch 2.14.0, NumPy 2.5.2, Gymnasium 1.3.0 and
 Each study folder holds a manifest with SHA-256 hashes of the protocol and code recorded before its run. Commit `0dbc74c` preserves the project as it stood before the retest, with all 2,400 final policies. The retest protocol calls it `part-1-original`.
 
 - **Verify the tables:** `python -m research.contrasts --check`
-- **Rebuild one report from saved records:** `python -m embodied.final results/final --report-only`
+- **Rebuild a report:** `python -m embodied.final results/final --report-only`
 - **Repeat a study:** give its command a new output folder, as its protocol shows.
 
 ## K. What could undermine these results
@@ -482,3 +526,17 @@ Each study folder holds a manifest with SHA-256 hashes of the protocol and code 
 - **A bundled comparison.** Given repeats avoid the search, start in any state and are chosen by hand. The study cannot say how much each of these contributed.
 - **Shared parts.** The simulators share sensing and map code. Agreement between them would not rule out errors there.
 - **Policies were chosen by neither engine, but questions were.** The skills-off test, the retest and the tests in Appendix H were designed after seeing the MuJoCo results, on the same policies. The study in Appendix I was also designed after them, on new learners.
+
+## L. Departures from the protocols and earlier experiments
+
+The protocols were written before their runs but were not entered in a public registry, and the repository's history confirms this order only in part. The five-arm, final and MuJoCo protocols first appear in the same commit as their results, and the tuning protocol was committed during its run. The protocols in Sections 5.7 and 5.8 were committed before their runs. The protocol in Section 5.9 was committed and also published in the online repository before its run. Departures from the written protocols and later additions were:
+
+- In the five-arm study, an integrity check stopped the report because 7 of 80 learners had made one update too many (2,134 instead of 2,133). We relaxed that check before reading outcomes. No run was repeated or removed.
+- The final study was planned with 200 seeds. We raised this to 400 before any final seed ran, because the chosen settings trained quickly. Differences at the smaller budget varied more than tuning suggested (a standard deviation of 24.5 points, not 17.7), so precision there was lower than planned.
+- A computer shutdown interrupted the MuJoCo run after 241 of 400 seeds. It resumed with the code, policies and saved records unchanged. Outcomes were not read in between.
+- The test with skills switched off was added after the MuJoCo results were known, and the retest in Section 5.7 after the first version of this paper. The protocol of the retest was committed before any policy ran with the corrected reading.
+- The robustness checks in Appendix F were added with the retest and did not replace any planned reading.
+- The study in Section 5.8 was added after the retest. Its protocol was committed before any policy ran under its conditions on the main seeds. The run stopped twice, after 590 and 1,141 of 1,200 records, and resumed from the saved records with unchanged code. Results were first read after the last record.
+- The study in Section 5.9 was added after an inspection showed that most discovered skills only repeat the forward command. One test of its 2,800 jobs stopped because the computer ran out of memory. The learner had already been trained and saved, and only its test was run again, with unchanged code. Results were first read after the last record.
+
+**Earlier experiments.** This project began with a separate grid study of evolving skills, described in the [grid paper](../PAPER.md). There, the full agent beat ordinary reinforcement learning by 8.9 points and trailed a fixed skill library by 9.9. An early five-seed version of the continuous study was too small to settle the question studied here. Both are recorded in the [figure notes](figures/README.md). Their rates should not be pooled with those above.

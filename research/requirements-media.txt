@@ -1,5 +1,4 @@
 # Optional tools for regenerating the paper and video.
 -r ../embodied/requirements.txt
-reportlab==5.1.3
 scipy==1.18.1
 imageio-ffmpeg==0.8.2
