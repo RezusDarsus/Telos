@@ -170,25 +170,60 @@ def outcome(proposal):
     return "starts" if not evidence and not proposal.get("reason") else "other"
 
 
+@cache
+def discovery_stages(key):
+    """The stages of every final-study discovery learner at one budget, in seed order."""
+    def read(path):
+        return json.loads(path.read_text(encoding="utf-8"))["stages"]
+
+    with ThreadPoolExecutor() as pool:
+        records = list(pool.map(read, sorted((RESULTS / "final").glob(f"*_reuse_{key}.json"))))
+    if len(records) != 400:
+        raise ValueError("The raw final-study records are required")
+    return records
+
+
+def libraries(key):
+    """Each learner's accepted skills as command sequences, and the indices blocked after the last stage."""
+    return [([tuple(s["proposal"]["candidate"]["actions"]) for s in stages if s["proposal"].get("accepted")],
+             {g["skill"] for g in stages[-1]["guard"] if g.get("blocked")}) for stages in discovery_stages(key)]
+
+
+def skill_contents():
+    """What the accepted skills were, and the skill effect by the kind of skill a learner could use."""
+    names = {(1,) * 5: "Forward, five times", (1,) * 3: "Forward, three times"}
+    columns_, effects = [], []
+    difference = scaled("diagnosis")
+    for steps, key in BUDGETS:
+        learners = libraries(key)
+        skills, usable = [s for owned, _ in learners for s in owned], [
+            [s for i, s in enumerate(owned) if i not in blocked] for owned, blocked in learners]
+        share = lambda count: f"{100 * count / len(skills):.0f}%"
+        columns_.append([len(skills), share(sum(set(s) == {1} for s in skills)),
+                         *(share(skills.count(s)) for s in names), share(sum(len(s) == 5 for s in skills)),
+                         share(sum(len(blocked) for _, blocked in learners)), sum(map(bool, usable))])
+        forward = np.array([bool(own) and all(set(s) == {1} for s in own) for own in usable])
+        for label, chosen in (("Only forward repeats", forward), ("At least one other", np.array(list(map(bool, usable))) & ~forward)):
+            cells = [difference(f"original_{e}:reuse_{key}", f"original_{e}:reuse_{key}_off")[chosen] for e, _ in SIMULATORS]
+            effects.append((label, steps, chosen.sum(),
+                            *(f"{number(v.mean())} ({span(bootstrap(v, 0.95)[0])})" for v in cells)))
+    labels = ("Accepted skills", "Only the forward command", *names.values(), "Five commands long",
+              "Blocked after the last training stage", "Learners with a usable skill")
+    return (table(("Accepted skills, final study", "10,800 steps", "32,400 steps"), zip(labels, *columns_)),
+            table(("Usable skills of a learner", "Steps", "Learners", "Skills on − off, training simulator",
+                   "Skills on − off, MuJoCo"), effects, words=2))
+
+
 def search_outcomes():
     """How each final-study search ended, and how large the resulting libraries were."""
-    def read(path):
-        record = json.loads(path.read_text(encoding="utf-8"))
-        return [outcome(stage["proposal"]) for stage in record["stages"]]
-
-    results = []
-    for _, key in BUDGETS:
-        with ThreadPoolExecutor() as pool:
-            results.append(list(pool.map(read, sorted((RESULTS / "final").glob(f"*_reuse_{key}.json")))))
-    if [len(r) for r in results] != [400, 400]:
-        raise ValueError("The raw final-study records are required")
+    results = [[[outcome(stage["proposal"]) for stage in stages] for stages in discovery_stages(key)] for _, key in BUDGETS]
     totals = [Counter(o for run in r for o in run) for r in results]
-    libraries = [Counter(run.count("accepted") for run in r) for r in results]
+    sizes = [Counter(run.count("accepted") for run in r) for r in results]
     rows = [(label, *(f"{100 * t[key] / t.total():.1f}%" for t in totals)) for key, label in OUTCOMES.items()]
     rows.append(("Mean skills per learner after six searches",
-                 *(f"{sum(k * n for k, n in c.items()) / 400:.2f}" for c in libraries)))
+                 *(f"{sum(k * n for k, n in c.items()) / 400:.2f}" for c in sizes)))
     rows.append(("Learners with 0 / 1 / 2 / 3 or more skills", *(
-        " / ".join(str(n) for n in (c[0], c[1], c[2], 400 - c[0] - c[1] - c[2])) for c in libraries)))
+        " / ".join(str(n) for n in (c[0], c[1], c[2], 400 - c[0] - c[1] - c[2])) for c in sizes)))
     return table(("Outcome of a search", "10,800 steps", "32,400 steps"), rows)
 
 
@@ -280,6 +315,7 @@ def tables():
     for r in rows:
         writer.writerow([f"{v:.6g}" if isinstance(v, float) else v for v in (
             *(r[f] for f in fields), r["middle"], *(x for name in pairs for x in r[name]))])
+    generated["skills"], generated["skill types"] = skill_contents()
     generated["retest gaps"], generated["retest arms"] = retest()
     generated["speed"], generated["stopping"], generated["environments"] = diagnosis()
     return generated, stream.getvalue()

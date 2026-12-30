@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A robot that searches for reusable motion sequences spends simulator time it could have used for practice. In a six-stage navigation curriculum, a learner that discovered sequences returned to its first environment 12.5 percentage points less often than a learner using primitive commands alone, under the same step budget (80 paired training seeds). We ask why. A learner that paid for the search but never ran a sequence lost just as much. Restoring the gradient updates that search had displaced, with no extra experience, recovered 10.7 of the points. We then tuned the update rate for both learners and trained 400 new seeds. The deficit fell to −1.4 points at the original budget and 0.0 at three times that budget, and discovery showed no overall advantage. In MuJoCo, however, the same frozen policies trailed primitive learners by 6.7 and 5.9 points. An exploratory test found that running the same skills helped slightly in the training simulator and hurt in MuJoCo. Later tests on the same policies looked for the reason. Correcting an outdated acceleration reading changed little. Differences in robot speed accounted for up to about a third of the shift. In a secondary test, ending every skill after one command removed most of the loss, which points to the cost of following a fixed sequence without choosing again. In the warehouse, a simple hand-written controller beat every learner in both simulators. Comparing methods at equal simulator steps can therefore misjudge skill discovery, and results from the training simulator alone can hide a transfer cost.
+A robot that searches for reusable motion sequences spends simulator time it could have used for practice. In a six-stage navigation curriculum, a learner that discovered sequences returned to its first environment 12.5 percentage points less often than a learner using primitive commands alone, under the same step budget (80 paired training seeds). We ask why. A learner that paid for the search but never ran a sequence lost just as much. Restoring the gradient updates that search had displaced, with no extra experience, recovered 10.7 of the points. We then tuned the update rate for both learners and trained 400 new seeds. The deficit fell to −1.4 points at the original budget and 0.0 at three times that budget, and discovery showed no overall advantage. In MuJoCo, however, the same frozen policies trailed primitive learners by 6.7 and 5.9 points. An exploratory test found that running the same skills helped slightly in the training simulator and hurt in MuJoCo. Later tests on the same policies looked for the reason. Correcting an outdated acceleration reading changed little. Differences in robot speed explained part of the shift. In a secondary test, ending every skill after one command removed most of the loss from running skills, which points to the cost of following a fixed sequence without choosing again. More than half of the deficit remained when skills were switched off, and its cause is open. Most of the discovered skills only repeated the forward command. In the warehouse, a simple hand-written controller beat every learner in both simulators. Comparing methods at equal simulator steps can therefore misjudge skill discovery, and results from the training simulator alone can hide a transfer cost.
 
 ## 1. Introduction
 
@@ -18,19 +18,23 @@ This paper makes three contributions:
 
 ## 2. Related work
 
-The options framework describes actions that last several time steps [1]. Such actions have sped up learning in some Atari games [2]. The closest work to ours is by Jong, Hester and Stone [3]. In a grid world, an agent that learned options through experience replay beat Q-learning. An agent that spent the same number of replay updates on its ordinary value function, with no options, improved just as much. They concluded that the benefit of options is easily conflated with the benefit of the technique used to obtain them, so the need to match updates is already known.
+The options framework describes actions that last several time steps [1]. Such actions have sped up learning in some Atari games [2]. The closest work to ours is by Jong, Hester and Stone [3]. In a grid world, an agent that learned options through experience replay beat Q-learning. An agent that spent the same number of replay updates on its ordinary value function, with no options, improved just as much. They concluded that the benefit of options is easily conflated with the benefit of the technique used to obtain them. Kielak made a similar case for Atari, where gains credited to new data-efficient methods came from more updates per sample [4], and Fedus and colleagues measured the effect of that ratio directly [5]. The need to match updates is therefore already known.
 
 Our case runs in the opposite direction. In their study, learning options brought extra updates, which could make options look better than they were. In ours, searching for sequences takes updates away, which makes discovery look worse. We are not aware of an earlier study that isolates this effect, though our search of the literature was limited.
 
-Nachum and colleagues attributed most of the benefit of hierarchy in their tasks to exploration [4]. Liu and Jing found that gains from adding options in option-critic did not come from temporal abstraction [5]. More updates are not always better either. Nikishin and colleagues showed that deep agents can overfit to early experience, a problem that grows with the number of updates per step [6].
+Nachum and colleagues attributed most of the benefit of hierarchy in their tasks to exploration [6]. Liu and Jing found that gains from adding options in option-critic did not come from temporal abstraction [7]. More updates are not always better either. Nikishin and colleagues showed that deep agents can overfit to early experience, a problem that grows with the number of updates per step [8].
 
-Continual World measures transfer across a sequence of robot tasks [7]. We measure success on returning to the first task, which combines retention with any benefit of later training.
+Fixed sequences have been used in deep reinforcement learning before. Christodoulou and colleagues extracted action sequences from an agent partway through training and added them to double deep Q-learning [9]. Their agent could abandon a sequence when a primitive action looked better. Interrupting a skill when switching has the higher value was proposed much earlier, with a proof that it does not reduce performance when the values are correct [10]. Other methods learn how long to repeat a single action [11, 12], and random repeats alone can improve exploration [13]. These comparisons matter here because most of our discovered skills turned out to be repeats of one command (Section 5.4).
+
+Policies often fail when the dynamics change. Training under randomized dynamics is one established remedy [14]. We compare two simulators and use no such training.
+
+Continual World measures transfer across a sequence of robot tasks [15]. We measure success on returning to the first task, which combines retention with any benefit of later training.
 
 ## 3. Task and learners
 
 **Task.** A wheeled robot must reach a goal in a 2D world with walls, moving obstacles, a battery and variable traction. It observes range readings, its own motion, the bearing to the goal and a mobility reading, which is its acceleration measured in a short test drive. An attempt succeeds if the robot comes within 0.66 m of the goal before it runs out of time or battery or reaches 12 contacts. Training visits a warehouse, hospital, forest, ice field, disaster area and low-gravity environment, in that order. Each learner then returns to the warehouse with its policy frozen. The outcome is success over 50 warehouse maps that were not used in training.
 
-**Primitive learner.** Every learner is a double deep Q-network [8] with seven primitive commands and experience replay. It keeps its network and replay memory across all six stages. By default it makes one gradient update per five decisions.
+**Primitive learner.** Every learner is a double deep Q-network [16] with seven primitive commands and experience replay. It keeps its network and replay memory across all six stages. By default it makes one gradient update per five decisions.
 
 **Discovery learner.** This learner also builds a library of up to eight skills. A skill is a fixed sequence of two to five primitive commands, taken from rewarding stretches of earlier episodes or recombined from them. Once started, it runs without steering corrections. Each stage includes one search. Candidates are compared with the current primitive policy from the same starting states, and the best one must also pass a check on separate maps. Existing skills are screened on entry to each new environment.
 
@@ -38,16 +42,16 @@ Continual World measures transfer across a sequence of robot tasks [7]. We measu
 
 ## 4. Experimental design
 
-We ran four planned studies in sequence. Each had a written protocol before its main run, and each used new training seeds unless stated.
+We ran four planned studies in sequence. Each had a written protocol before its main run, and each used new training seeds unless stated. Section 8 says what the repository can and cannot show about their timing.
 
 | Study | Seeds | Question |
 |---|---|---|
 | Five arms | 80 | Which cost explains the loss? |
 | Tuning | 30 | How many updates should each learner make? |
-| Final comparison | 400 | Does discovery help once training is fair? |
+| Final comparison | 400 | Does discovery help once updates are matched and tuned? |
 | MuJoCo comparison | Same 400 | Do the final results hold under other physics? |
 
-The training seed is the unit of analysis. Arms that share a seed also share network initialization, training map streams and test maps. We report paired differences in percentage points, with percentile intervals from 20,000 bootstrap samples of whole seeds, following advice to show uncertainty across training runs [9]. Planned contrasts also carry intervals adjusted for the number of contrasts in their study. An effect is called clear when its adjusted interval excludes zero, and small when that interval lies within ±5 points.
+The training seed is the unit of analysis. Arms that share a seed also share network initialization, training map streams and test maps. We report paired differences in percentage points, with percentile intervals from 20,000 bootstrap samples of whole seeds, following advice to show uncertainty across training runs [17]. Planned contrasts also carry intervals adjusted for the number of contrasts in their study. An effect is called clear when its adjusted interval excludes zero, and small when that interval lies within ±5 points.
 
 Three further studies followed the MuJoCo results and reuse the same policies. The first switched skills off and is exploratory. The second, a retest with a corrected physics reading, and the third, which tested robot speed, early stopping and other environments, each had a written protocol. All three are reported separately from the planned studies, and none changes an original result.
 
@@ -61,9 +65,9 @@ In our first matched comparison, 46 paired seeds each received 10,800 steps. Dis
 
 We trained five arms on 80 new seeds. The protocol fixed three primary contrasts before the run.
 
-Search alone explains the loss. A learner that paid for search but never ran a skill trailed primitive learning by 12.0 points (adjusted interval −18.5 to −5.3). Full discovery trailed by 12.5, which repeats the earlier result. Being able to run skills changed success by −0.5 points (95% interval −4.7 to +3.7).
+Search alone reproduced the loss. A learner that paid for search but never ran a skill trailed primitive learning by 12.0 points (adjusted interval −18.5 to −5.3). Full discovery trailed by 12.5, which repeats the earlier result. Being able to run skills changed success by −0.5 points (95% interval −4.7 to +3.7).
 
-Lost updates explain most of that cost. Raising the update count to the primitive learner's schedule, while resampling only existing experience, gained 10.7 points (adjusted +4.6 to +16.8). Storing search steps as ordinary experience gained 11.0 (adjusted +5.1 to +16.7). The second change adds data and updates together, so it does not show a separate benefit from the data.
+Restoring the lost updates recovered most of that cost. Raising the update count to the primitive learner's schedule, while resampling only existing experience, gained 10.7 points (adjusted +4.6 to +16.8). Storing search steps as ordinary experience gained 11.0 (adjusted +5.1 to +16.7). The second change adds data and updates together, so it does not show a separate benefit from the data. We did not run the reverse test, which would remove updates from a primitive learner.
 
 ![Figure 1. Warehouse return in the five-arm study. The two arms with restored learning updates sit close to the primitive learner.](figures/mechanism.png)
 
@@ -73,7 +77,7 @@ Neither repaired arm beat primitive learning. Their differences from it were −
 
 If updates matter this much, the primitive learner may have been undertrained too. We therefore compared one, two, four and eight updates per five steps, at the original budget and at three times that budget. Both learners followed the same update schedule. Discovery stored its search steps for learning. The 30 tuning seeds served only to choose settings.
 
-Both learners did best at the same rate: two updates per five steps at 10,800 steps, and one at 32,400. Eight updates harmed both. The chosen settings therefore favor neither learner.
+Both learners did best at the same rate: two updates per five steps at 10,800 steps, and one at 32,400. Eight updates harmed both. Each learner therefore ran at its own best tested rate. At the larger budget that was the lowest rate we tried, so a lower one might do better. Other settings were not tuned.
 
 Discovery led by 4.7 and 3.6 points at the chosen settings, but neither lead was clear, and neither survived on the new seeds of the final study. Reporting the tuning runs as a result would have been misleading.
 
@@ -97,13 +101,15 @@ We trained three arms on 400 new seeds at the tuned settings. A third arm search
 | Running − never running skills, 10,800 | +2.4 | +0.6 to +4.2 | +0.1 to +4.7 |
 | Running − never running skills, 32,400 | +1.3 | 0.0 to +2.7 | −0.4 to +3.1 |
 
-With fair training, the large deficit disappeared and no overall advantage took its place. All four adjusted intervals lie within ±5 points, so any effect in the training simulator is small.
+With updates matched and tuned, the large deficit disappeared and no overall advantage took its place. All four adjusted intervals lie within ±5 points, so any effect in the training simulator is small.
+
+**What the skills were.** Most accepted skills only repeated the forward command: 60% of 566 at the smaller budget and 70% of 455 at the larger one. The most common was forward five times. The search ranks candidates by mean reward, and reward pays for progress toward the goal, which favors driving straight ahead. The study therefore tests mostly a learned choice between single commands and repeated forward motion. It says little about richer skills. Appendix C lists the contents.
 
 Running skills helped slightly at the smaller budget, but this result is fragile. It only just met the adjusted threshold. A stricter correction, applied later across all studies, gives p = 0.05 over the eleven original planned contrasts and p = 0.17 once the 24 from the later studies are included (Appendix F). Search cost about as much as the skills returned: the learner that searched without running skills trailed primitive learning by 3.7 points there (unadjusted 95% interval −6.0 to −1.4).
 
 ### 5.5 A second simulator
 
-Skills chosen in one simulator may rely on its particular dynamics. We ran all 2,400 final policies in MuJoCo [10], where wheel joints, contact and friction determine motion. Each training seed received 50 new warehouse maps, used in both engines. The policies kept the mobility reading taken in the training simulator, a choice that Section 5.7 examines. We wrote this protocol before reading any result of the final comparison.
+Skills chosen in one simulator may rely on its particular dynamics. We ran all 2,400 final policies in MuJoCo [18], where wheel joints, contact and friction determine motion. Each training seed received 50 new warehouse maps, used in both engines. The policies kept the mobility reading taken in the training simulator, a choice that Section 5.7 examines. We wrote this protocol before reading any result of the final comparison.
 
 ![Figure 3. The four planned contrasts in each simulator. None led to the same conclusion in both.](figures/transfer.png)
 
@@ -120,7 +126,7 @@ The planned contrasts compare policies that were trained differently. After seei
 | 10,800 steps | +2.2 | −2.5 |
 | 32,400 steps | +1.4 | −2.9 |
 
-All four 95% intervals exclude zero. The same sequences helped a little where they were discovered and hurt under different dynamics. This fits their design, since a fixed sequence cannot correct for motion that differs from what it was selected on. Section 5.8 tests this explanation.
+All four 95% intervals exclude zero. The same sequences helped a little where they were discovered and hurt under different dynamics. This fits their design, since a fixed sequence cannot correct for motion that differs from what it was selected on. Section 5.8 tests this explanation. The pattern was the same for learners whose usable skills were only forward repeats (Appendix C).
 
 Skills explain only part of the MuJoCo deficit. With skills off, these policies still trailed primitive learners there by 4.2 points (1.6 to 6.8) and 3.1 (1.1 to 5.0). In the training simulator the matching gaps were 3.5 (1.1 to 5.9) and 1.6 (−0.2 to 3.4). That remainder reflects the cost of training with search and skills.
 
@@ -154,15 +160,15 @@ A second protocol, committed before its run, fixed three more tests of the same 
 | Faster training robot, 10,800 steps | +2.2 | +0.6 (−0.8 to +1.9) | −1.6 (−2.9 to −0.4) |
 | Faster training robot, 32,400 steps | +1.4 | +0.9 (−0.3 to +2.2) | −0.4 (−1.7 to +0.8) |
 
-All four changes went in the predicted direction, but only two were clear, one in each simulator and at different budgets. Under the planned rules, speed contributes to the loss and is not its main cause. The effect of skills differed between simulators by 4.7 points at the smaller budget and 4.3 at the larger one. Changing the speed accounted for between 10% and 35% of that difference. The evidence is moderate: the reading rests on the slower MuJoCo robot at 32,400 steps, whose change has p = 0.06 after correction over all 35 planned contrasts.
+All four changes went in the predicted direction, but only two were clear, one in each simulator and at different budgets. Under the planned rules, speed contributes to the loss and is not its main cause. The effect of skills differed between simulators by 4.7 points at the smaller budget and 4.3 at the larger one. By point estimates, changing the speed accounted for between 10% and 35% of that difference. These shares are uncertain, with unadjusted 95% intervals that together span −12% to 54%. The evidence is moderate: the reading rests on the slower MuJoCo robot at 32,400 steps, whose change has p = 0.06 after correction over all 35 planned contrasts.
 
 **Skills that can stop.** A skill now ended when the range reading straight ahead fell below the distance at which the hand-written controller starts to avoid obstacles. In MuJoCo this gained 1.3 points at 10,800 steps (adjusted +0.8 to +1.9) and 1.1 at 32,400 (+0.6 to +1.6). By the planned rules it repaired the loss at the smaller budget and part of it at the larger one. It did not make skills useful. Stoppable skills still trailed the same policies without skills by 1.1 points (adjusted −2.5 to +0.2) and 1.8 (−3.0 to −0.6).
 
 ![Figure 5. The effect of running skills in each condition of the first two tests. Ending every skill after one command left the smallest loss in MuJoCo.](figures/diagnosis.png)
 
-A secondary rule ended every skill after a single command. It gained 2.4 points in MuJoCo at 10,800 steps (95% interval 1.6 to 3.2) and 2.2 at 32,400 (1.5 to 3.0). The remaining difference from running no skills was −0.1 (−1.1 to +0.9) and −0.6 (−1.4 to +0.2). Most of the loss therefore came from the commands after the first, which the robot follows without choosing again. Choosing again after every command helped more than choosing again only near obstacles. This was a secondary comparison with unadjusted intervals, so the explanation still needs a planned test.
+A secondary rule ended every skill after a single command. It gained 2.4 points in MuJoCo at 10,800 steps (95% interval 1.6 to 3.2) and 2.2 at 32,400 (1.5 to 3.0). The remaining difference from running no skills was −0.1 (−1.1 to +0.9) and −0.6 (−1.4 to +0.2). In the warehouse, most of the loss from running skills therefore came from the commands after the first, which the robot follows without choosing again. A skill cut to one command is close to an ordinary command, so a small remaining difference is what this explanation predicts. The result does not explain the larger gap to primitive learning, which stayed at 4.3 and 3.7 points under this rule. Choosing again after every command helped more than choosing again only near obstacles. This was a secondary comparison with unadjusted intervals, so the explanation still needs a planned test.
 
-**Other environments.** Each policy also ran on 20 new maps in each of the other five training environments. Averaged over the five, discovery trailed primitive learning in MuJoCo by 2.8 points at both budgets (adjusted −5.2 to −0.4 and −4.5 to −1.2). In the training simulator the differences were +0.5 and −1.8 points, small and not clear. The MuJoCo deficit is therefore not specific to the warehouse, although it is smaller elsewhere. It also varies. In MuJoCo, discovery trailed by 4.7 to 7.7 points in the hospital and the disaster area. On ice and in low gravity the differences ranged from −1.2 to +1.0, and every interval included zero. Appendix H gives every environment.
+**Other environments.** Each policy also ran on 20 new maps in each of the other five training environments. Averaged over the five, discovery trailed primitive learning in MuJoCo by 2.8 points at both budgets (adjusted −5.2 to −0.4 and −4.5 to −1.2). In the training simulator the differences were +0.5 and −1.8 points, small and not clear. The MuJoCo deficit is therefore not specific to the warehouse, although it is smaller elsewhere. Running skills explains little of it there: the average skill effect in MuJoCo was −0.1 and −1.3 points. It also varies. In MuJoCo, discovery trailed by 4.7 to 7.7 points in the hospital and the disaster area. On ice and in low gravity the differences ranged from −1.2 to +1.0, and every interval included zero. In the disaster area discovery also trailed in the training simulator, by 4.1 and 4.8 points, so not every deficit is specific to MuJoCo. Appendix H gives every environment.
 
 ### 5.9 A simple controller wins in the warehouse
 
@@ -174,21 +180,25 @@ The later study shows where this ordering holds. The controller also led every l
 
 Equal steps did not mean equal learning. When updates are tied to decisions, a method that spends steps on search also gives up updates. Studies of skill discovery should report update counts, keep search experience where possible and tune the update rate for every arm.
 
-Fair training removed the harm in the training simulator but revealed no net benefit. Skills that are cheap to run still have to repay the cost of finding them. The final learners held few skills, 1.4 on average at the smaller budget and 1.1 at the larger one, so these results describe a small library.
+Matching and tuning the updates removed the warehouse deficit in the training simulator but revealed no net benefit. Matching simulator steps and matching updates answer different questions, since search has a real cost in steps. Skills that are cheap to run still have to repay the cost of finding them. The final learners held few skills, 1.4 on average at the smaller budget and 1.1 at the larger one, so these results describe a small library made mostly of repeated forward motion.
 
-Validation in the training simulator was not enough. Every skill had passed checks against the primitive policy on separate maps, yet running those skills hurt under different physics. The later tests narrow down the reason. An outdated physics reading did not explain the loss. The robot's speed explains part of it. Most of the loss disappeared when the robot chose again after every command, so the main cost appears to be commitment to a sequence chosen under other dynamics.
+Validation in the training simulator was not enough. Every skill had passed checks against the primitive policy on separate maps, yet running those skills hurt under different physics. The later tests narrow down the reason. An outdated physics reading did not explain the loss. The robot's speed explains part of it. Most of the loss from running skills disappeared when the robot chose again after every command, so the main cost of running them appears to be commitment to a sequence chosen under other dynamics.
 
-Removing that cost does not make these skills worthwhile. No stopping rule gave a gain over running no skills in MuJoCo, and with every rule discovery still trailed primitive learning there. Part of that deficit comes from training with search and skills, which stopping cannot repair. Screening skills under varied dynamics, and learning when to stop, are next steps that we have not tested.
+Removing that cost does not make these skills worthwhile. No stopping rule gave a gain over running no skills in MuJoCo, and with every rule discovery still trailed primitive learning there. More than half of the MuJoCo deficit remained with skills switched off. It must come from how these policies were trained. Search replaced part of the ordinary practice, changed what the replay memory held and gave the network extra outputs to learn. We did not separate these possibilities, and this is the largest question the study leaves open. Screening skills under varied dynamics, and learning when to stop, are next steps that we have not tested.
 
 ## 7. Limitations
 
-These are simulation results from one learning algorithm, one style of skill and one order of environments. The main outcome is one return task. The later test in five other environments used environments seen in training, so it does not measure success in unfamiliar ones. The skills are short and open loop, so the findings may not extend to skills with feedback. Each decision to accept a skill rested on at most four short comparisons, so some accepted skills may have passed by luck. Tuning covered the update rate and training budget but not the learning rate, network size or search limits.
+These are simulation results from one learning algorithm, one style of skill and one order of environments. The main outcome is one return task. The later test in five other environments used environments seen in training, so it does not measure success in unfamiliar ones. The skills are short, open loop and mostly repeats of one command, so the findings may not extend to richer skills or to skills with feedback. Each decision to accept a skill rested on at most four short comparisons, so some accepted skills may have passed by luck. Tuning covered the update rate and training budget but not the learning rate, network size or search limits.
+
+The learners had little training. Primitive learning was still improving between the two budgets, from 43.6% to 52.0%, and stayed below the hand-written controller in the warehouse. The return task also mixes learning the warehouse with remembering it after five other environments. Learners trained to convergence, or in one environment, could give a different answer.
 
 Both engines share map generation, range sensing and the goal bearing, so agreement between them would say nothing about sensing errors. No physical robot was tested.
 
 The skills-off test, the retest and the study in Section 5.8 were designed after the MuJoCo results were known. They reuse the same policies and, in the warehouse, the same maps. They help explain those results but do not replicate them. All of them changed how finished policies were run and retrained nothing, so learners trained with stoppable skills could behave differently. The speed test matched forward motion only. Contact, turning and friction still differed between the engines.
 
 ## 8. Changes to the plans
+
+The protocols were written before their runs but were not registered publicly, and the repository's history confirms this order only in part. The five-arm, final and MuJoCo protocols first appear in the same commit as their results, and the tuning protocol was committed during its run. The protocols in Sections 5.7 and 5.8 were committed before their runs.
 
 Departures from the written protocols and later additions were:
 
@@ -216,16 +226,32 @@ The protocols are the [matched study](../MATCHED.md), [five arms](../MECHANISM.m
 
 [3] Jong, N. K., Hester, T. & Stone, P. (2008). [The utility of temporal abstraction in reinforcement learning](https://www.cs.utexas.edu/~pstone/Papers/bib2html-links/AAMAS08-jong.pdf). Seventh International Conference on Autonomous Agents and Multiagent Systems (AAMAS).
 
-[4] Nachum, O., Tang, H., Lu, X., Gu, S., Lee, H. & Levine, S. (2019). [Why does hierarchy (sometimes) work so well in reinforcement learning?](https://arxiv.org/abs/1909.10618) arXiv:1909.10618.
+[4] Kielak, K. (2020). [Importance of using appropriate baselines for evaluation of data-efficiency in deep reinforcement learning for Atari](https://arxiv.org/abs/2003.10181). arXiv:2003.10181.
 
-[5] Liu, B. & Jing, Y. (2026). [When do options help? Policy necrosis and redundant coverage in option-critic](https://arxiv.org/abs/2609.05508). arXiv:2609.05508.
+[5] Fedus, W., Ramachandran, P., Agarwal, R., Bengio, Y., Larochelle, H., Rowland, M. & Dabney, W. (2020). [Revisiting fundamentals of experience replay](https://proceedings.mlr.press/v119/fedus20a.html). International Conference on Machine Learning (ICML), 3061–3071.
 
-[6] Nikishin, E., Schwarzer, M., D'Oro, P., Bacon, P.-L. & Courville, A. (2022). [The primacy bias in deep reinforcement learning](https://arxiv.org/abs/2205.07802). International Conference on Machine Learning (ICML).
+[6] Nachum, O., Tang, H., Lu, X., Gu, S., Lee, H. & Levine, S. (2019). [Why does hierarchy (sometimes) work so well in reinforcement learning?](https://arxiv.org/abs/1909.10618) arXiv:1909.10618.
 
-[7] Wołczyk, M., Zając, M., Pascanu, R., Kuciński, Ł. & Miłoś, P. (2021). [Continual World: A robotic benchmark for continual reinforcement learning](https://papers.nips.cc/paper/2021/hash/ef8446f35513a8d6aa2308357a268a7e-Abstract.html). Advances in Neural Information Processing Systems 34.
+[7] Liu, B. & Jing, Y. (2026). [When do options help? Policy necrosis and redundant coverage in option-critic](https://arxiv.org/abs/2609.05508). arXiv:2609.05508.
 
-[8] van Hasselt, H., Guez, A. & Silver, D. (2016). [Deep reinforcement learning with double Q-learning](https://doi.org/10.1609/aaai.v30i1.10295). Proceedings of the AAAI Conference on Artificial Intelligence, 30(1).
+[8] Nikishin, E., Schwarzer, M., D'Oro, P., Bacon, P.-L. & Courville, A. (2022). [The primacy bias in deep reinforcement learning](https://arxiv.org/abs/2205.07802). International Conference on Machine Learning (ICML).
 
-[9] Agarwal, R., Schwarzer, M., Castro, P. S., Courville, A. & Bellemare, M. G. (2021). [Deep reinforcement learning at the edge of the statistical precipice](https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html). Advances in Neural Information Processing Systems 34.
+[9] Christodoulou, P., Lange, R. T., Shafti, A. & Faisal, A. A. (2019). [Reinforcement learning with structured hierarchical grammar representations of actions](https://arxiv.org/abs/1910.02876). arXiv:1910.02876.
 
-[10] Todorov, E., Erez, T. & Tassa, Y. (2012). [MuJoCo: A physics engine for model-based control](https://doi.org/10.1109/IROS.2012.6386109). IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 5026–5033.
+[10] Sutton, R. S., Singh, S., Precup, D. & Ravindran, B. (1998). [Improved switching among temporally abstract actions](https://proceedings.neurips.cc/paper/1998/hash/9597353e41e6957b5e7aa79214fcb256-Abstract.html). Advances in Neural Information Processing Systems 11.
+
+[11] Sharma, S., Srinivas, A. & Ravindran, B. (2017). [Learning to repeat: Fine grained action repetition for deep reinforcement learning](https://arxiv.org/abs/1702.06054). arXiv:1702.06054.
+
+[12] Biedenkapp, A., Rajan, R., Hutter, F. & Lindauer, M. (2021). [TempoRL: Learning when to act](https://proceedings.mlr.press/v139/biedenkapp21a.html). International Conference on Machine Learning (ICML), 914–924.
+
+[13] Dabney, W., Ostrovski, G. & Barreto, A. (2020). [Temporally-extended ε-greedy exploration](https://arxiv.org/abs/2006.01782). arXiv:2006.01782.
+
+[14] Peng, X. B., Andrychowicz, M., Zaremba, W. & Abbeel, P. (2017). [Sim-to-real transfer of robotic control with dynamics randomization](https://arxiv.org/abs/1710.06537). arXiv:1710.06537.
+
+[15] Wołczyk, M., Zając, M., Pascanu, R., Kuciński, Ł. & Miłoś, P. (2021). [Continual World: A robotic benchmark for continual reinforcement learning](https://papers.nips.cc/paper/2021/hash/ef8446f35513a8d6aa2308357a268a7e-Abstract.html). Advances in Neural Information Processing Systems 34.
+
+[16] van Hasselt, H., Guez, A. & Silver, D. (2016). [Deep reinforcement learning with double Q-learning](https://doi.org/10.1609/aaai.v30i1.10295). Proceedings of the AAAI Conference on Artificial Intelligence, 30(1).
+
+[17] Agarwal, R., Schwarzer, M., Castro, P. S., Courville, A. & Bellemare, M. G. (2021). [Deep reinforcement learning at the edge of the statistical precipice](https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html). Advances in Neural Information Processing Systems 34.
+
+[18] Todorov, E., Erez, T. & Tassa, Y. (2012). [MuJoCo: A physics engine for model-based control](https://doi.org/10.1109/IROS.2012.6386109). IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 5026–5033.

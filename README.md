@@ -17,7 +17,7 @@ Each learner keeps its network and experience while moving from warehouse to hos
 | Study | Result |
 |---|---|
 | [Discovery under equal steps](results/mechanism/REPORT.md), 80 seeds | Discovery trailed by 12.5 points. A learner that searched but never ran a skill trailed by 12.0. Restoring the lost updates recovered 10.7. |
-| [Tuned comparison](results/final/REPORT.md), 400 new seeds | Discovery minus primitive learning was −1.4 points at 10,800 steps and 0.0 at 32,400. Any effect was small. |
+| [Tuned comparison](results/final/REPORT.md), 400 new seeds | Discovery minus primitive learning was −1.4 points at 10,800 steps and 0.0 at 32,400. Any effect was small. Most discovered skills (60% and 70%) only repeated the forward command. |
 | [The same policies in MuJoCo](results/crosscheck/REPORT.md) | Discovery trailed by 6.7 and 5.9 points. None of the four planned comparisons led to the same conclusion in both simulators. |
 | [Skills switched on and off](results/masked-transfer/REPORT.md), exploratory | In the same policies, skills added 2.2 and 1.4 points in the training simulator and cost 2.5 and 2.9 in MuJoCo. |
 | [Corrected physics reading](results/retest/REPORT.md), later study | Policies had used an acceleration reading from the training simulator. Correcting it did not explain the loss: discovery still trailed by 7.0 and 5.5 points. |

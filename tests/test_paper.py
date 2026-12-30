@@ -56,6 +56,19 @@ class PaperNumbers(unittest.TestCase):
                 values = [a - b for a, b in zip(columns[f"reuse_{key}_success"], columns[f"{right}_{key}_success"])]
                 self.quoted(self.adjusted(values, 4))
 
+    @unittest.skipUnless(find_spec("scipy"), "The appendix statistics need SciPy")
+    def test_skill_contents(self):
+        from embodied.environment import ACTION_NAMES
+        from research.contrasts import BUDGETS, libraries
+
+        self.assertEqual(ACTION_NAMES[1], "forward")
+        found = []
+        for _, key in BUDGETS:
+            skills = [s for owned, _ in libraries(key) for s in owned]
+            self.assertEqual(max(set(skills), key=skills.count), (1,) * 5)
+            found.append(f"{100 * sum(set(s) == {1} for s in skills) / len(skills):.0f}% of {len(skills)}")
+        self.quoted(f"{found[0]} at the smaller budget and {found[1]} at the larger one")
+
     def test_mujoco_contrasts(self):
         from research.figures import seed_columns
 
@@ -135,6 +148,7 @@ class PaperNumbers(unittest.TestCase):
                 shares.append(100 * abs(change["difference"]) / shift[budget])
         self.quoted(f"by {number(shift['1x'])} points at the smaller budget and {number(shift['3x'])} at the larger",
                     f"between {min(shares):.0f}% and {max(shares):.0f}% of that difference")
+        self.quoted("span \u221212% to 54%")
         for budget, reading in (("1x", "Repairs the loss"), ("3x", "Repairs part of the loss")):
             change, effect = saved[f"front:change@{budget}"], saved[f"front:effect@{budget}"]
             self.assertEqual(saved[f"front:reading@{budget}"], reading)

@@ -70,6 +70,37 @@ This appendix gives the details needed to check or repeat the studies. Every tab
 
 The table counts all 2,400 searches per budget by the final study's discovery learners. Most searches found nothing that cleared the bar, so most learners finished with zero, one or two skills.
 
+**What the skills were.** The most common skills were repeats of the forward command. The commands of every skill are saved with its learner.
+
+<!-- skills -->
+
+| Accepted skills, final study | 10,800 steps | 32,400 steps |
+| --- | ---: | ---: |
+| Accepted skills | 566 | 455 |
+| Only the forward command | 60% | 70% |
+| Forward, five times | 36% | 42% |
+| Forward, three times | 19% | 20% |
+| Five commands long | 65% | 65% |
+| Blocked after the last training stage | 5% | 2% |
+| Learners with a usable skill | 333 | 300 |
+
+<!-- end -->
+
+Skills blocked on entry to the low-gravity stage stayed blocked in the warehouse test. This affected few skills.
+
+The next table splits the learners by the skills they could use at the end of training. It is exploratory, with unadjusted 95% intervals, and uses the warehouse maps of the MuJoCo comparison.
+
+<!-- skill types -->
+
+| Usable skills of a learner | Steps | Learners | Skills on − off, training simulator | Skills on − off, MuJoCo |
+| --- | --- | ---: | ---: | ---: |
+| Only forward repeats | 10,800 | 168 | +2.6 (+1.0 to +4.2) | −3.8 (−5.7 to −1.9) |
+| At least one other | 10,800 | 165 | +2.7 (+0.8 to +4.7) | −2.2 (−4.2 to −0.2) |
+| Only forward repeats | 32,400 | 196 | +2.4 (+1.0 to +3.8) | −3.9 (−5.4 to −2.5) |
+| At least one other | 32,400 | 104 | +0.9 (−1.6 to +3.3) | −3.7 (−6.2 to −1.2) |
+
+<!-- end -->
+
 ## D. Where the steps went
 
 | Learner, mean per run | Screening | Discovery | All steps | Training episodes |
@@ -369,7 +400,9 @@ Each study folder holds a manifest with SHA-256 hashes of the protocol and code 
 ## J. What could undermine these results
 
 - **One algorithm, one kind of skill.** Skills are fixed sequences of at most five commands. Skills with feedback may behave differently.
+- **Mostly forward repeats.** At least 60% of accepted skills repeat one command, so the results say little about richer sequences.
 - **Weak skill selection.** Four short comparisons per decision admit some skills by luck. Better selection could change the value of skills, at a higher search cost.
+- **Little training.** Success was still rising between the two budgets, and the learners stayed below a simple controller in the warehouse.
 - **Untuned search.** The update rate was tuned for both learners. The search settings were not, which may understate discovery.
 - **One return task.** The planned studies measured success only on returning to the warehouse. The later test in other environments reused environments from training.
 - **Shared parts.** The simulators share sensing and map code. Agreement between them would not rule out errors there.
