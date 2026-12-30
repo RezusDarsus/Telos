@@ -81,6 +81,14 @@ def planned():
             yield ("Environments", f"Discovery − primitive, {name if engine == 'mujoco' else name.lower()}", steps, 4,
                    np.mean([difference(f"{e}_{engine}:reuse_{key}", f"{e}_{engine}:primitive_{key}")
                             for e, _ in ENVIRONMENTS], axis=0))
+    difference = scaled("repeat")
+    for left, right, name in (("given", "reuse", "Given repeats − discovery"),
+                              ("given", "primitive", "Given repeats − primitive"),
+                              ("reuse", "primitive", "Discovery − primitive")):
+        for engine, simulator in SIMULATORS:
+            for steps, key in BUDGETS:
+                yield ("Repeats", f"{name}, {simulator if engine == 'mujoco' else simulator.lower()}", steps, 4,
+                       difference(f"{engine}:{left}_{key}", f"{engine}:{right}_{key}"))
 
 
 def bootstrap(values, *levels, statistic=None):
@@ -290,6 +298,35 @@ def diagnosis():
                    "Skills on − off"), environments, words=2))
 
 
+def repeats():
+    """Success of the learners trained on new seeds, and what their skills did in the same policies."""
+    saved = json.loads((RESULTS / "repeat/contrasts.json").read_text(encoding="utf-8"))
+    data, difference = columns("repeat"), scaled("repeat")
+
+    def rate(name):
+        values = 100 * data[name]
+        return f"{number(values.mean(), False)}% ({span(bootstrap(values, 0.95)[0], False)})"
+
+    def effect(left, right):
+        values = difference(left, right)
+        return f"{number(values.mean())} ({span(bootstrap(values, 0.95)[0])})"
+
+    learners, effects = [], []
+    for arm, name in (("primitive", "Primitive"), ("reuse", "Discovery"), ("given", "Given repeats")):
+        for steps, key in BUDGETS:
+            shares = [saved["totals"][f"{engine}:{arm}_{key}"] for engine, _ in SIMULATORS]
+            learners.append((name, steps, *(rate(f"{engine}:{arm}_{key}") for engine, _ in SIMULATORS),
+                             *(f"{100 * s['skill_steps'] / s['steps']:.0f}%" for s in shares)))
+            if arm != "primitive":
+                effects += [(name, simulator, steps, effect(f"{engine}:{arm}_{key}", f"{engine}:{arm}_{key}_off"),
+                             effect(f"{engine}:{arm}_{key}_off", f"{engine}:primitive_{key}"))
+                            for engine, simulator in SIMULATORS]
+    learners.append(("Hand-written", "none", *(rate(f"{engine}:reactive") for engine, _ in SIMULATORS), "none", "none"))
+    return (table(("Controller", "Steps", "Training simulator", "MuJoCo", "Inside skills, training simulator",
+                   "Inside skills, MuJoCo"), learners, words=2),
+            table(("Policies", "Simulator", "Steps", "Skills on − off", "Skills off − primitive"), effects, words=2))
+
+
 def tables():
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(analyse, planned()))
@@ -318,6 +355,7 @@ def tables():
     generated["skills"], generated["skill types"] = skill_contents()
     generated["retest gaps"], generated["retest arms"] = retest()
     generated["speed"], generated["stopping"], generated["environments"] = diagnosis()
+    generated["repeat rates"], generated["repeat effects"] = repeats()
     return generated, stream.getvalue()
 
 

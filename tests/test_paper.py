@@ -115,8 +115,8 @@ class PaperNumbers(unittest.TestCase):
                        ("Final", "Running − never running", "10,800"))
         original = [float(r["p"]) for r in rows if r["study"] in ("Five arms", "Final", "MuJoCo")]
         later = float(fragile["p"]) * sum(p >= float(fragile["p"]) for p in original)
-        self.assertEqual((len(original), len(rows)), (11, 35))
-        self.quoted(f"p = {later:.2f} over the eleven", f"p = {float(fragile['holm']):.2f} once the 24")
+        self.assertEqual((len(original), len(rows)), (11, 47))
+        self.quoted(f"p = {later:.2f} over the eleven", f"p = {float(fragile['holm']):.2f} once the 36")
 
     def test_speed_stopping_and_other_environments(self):
         import csv
@@ -171,6 +171,56 @@ class PaperNumbers(unittest.TestCase):
                for engine in ("fast", "mujoco")
                if rate(f"{e}_{engine}:reactive").mean() < rate(f"{e}_{engine}:primitive_3x_1u").mean()}
         self.assertEqual(led, {("disaster", "fast"), ("disaster", "mujoco"), ("hospital", "mujoco")})
+
+    def test_given_repeats_on_new_learners(self):
+        import csv
+        import json
+
+        import numpy as np
+
+        saved = json.loads((ROOT / "results/repeat/contrasts.json").read_text(encoding="utf-8"))
+        with (ROOT / "results/repeat/seeds.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([int(r["seed"]) for r in rows], list(range(1000, 1400)))
+        rate = {name: np.array([100 * float(r[name]) for r in rows]) for name in rows[0] if name != "seed"}
+
+        def span(pair):
+            return " to ".join(number(x, True) for x in pair)
+
+        settings = [(engine, key) for engine in ("fast", "mujoco") for key in ("1x_2u", "3x_1u")]
+        for name, arm in (("Primitive only", "primitive"), ("Discovery", "reuse"), ("Given repeats", "given")):
+            cells = " | ".join(f"{number(rate[f'{engine}:{arm}_{key}'].mean())}%" for engine, key in settings)
+            self.quoted(f"| {name} | {cells} |")
+        clear = "Given repeats are worth more than discovery"
+        self.assertEqual([saved[f"given-reuse:{e}@{k[0]}x"]["reading"] for e, k in settings],
+                         [clear] * 3 + ["No more than a small difference"])
+        for contrast, engine, budgets in (("given-reuse", "fast", "13"), ("given-reuse", "mujoco", "13"),
+                                          ("given-primitive", "fast", "13"), ("given-primitive", "mujoco", "3"),
+                                          ("reuse-primitive", "mujoco", "13")):
+            for budget in budgets:
+                row = saved[f"{contrast}:{engine}@{budget}x"]
+                self.quoted(number(abs(row["difference"])), span(row["adjusted"]))
+        for engine, key in settings:
+            self.assertTrue(saved[f"reuse-primitive:{engine}@{key[0]}x"]["reading"].endswith(". Repeated"))
+        skills = [saved[f"skills@{budget}x"] for budget in "13"]
+        first, second = (f"{100 * s['forward'] / s['accepted']:.0f}% of {s['accepted']}" for s in skills)
+        self.quoted(f"{first} skills and {second}")
+        # What is left of discovery's MuJoCo deficit without skills, in the new learners and in the first ones.
+        shares = []
+        with (ROOT / "results/diagnosis/seeds.csv").open(encoding="utf-8", newline="") as stream:
+            old = list(csv.DictReader(stream))
+        first_set = {n: np.array([100 * float(r[f"original_{n}"]) for r in old])
+                     for n in (f"mujoco:{a}_{k}{x}" for k in ("1x_2u", "3x_1u")
+                               for a, x in (("primitive", ""), ("reuse", ""), ("reuse", "_off")))}
+        for source in (rate, first_set):
+            for key in ("1x_2u", "3x_1u"):
+                base = source[f"mujoco:primitive_{key}"].mean()
+                shares.append(100 * (base - source[f"mujoco:reuse_{key}_off"].mean()) / (base - source[f"mujoco:reuse_{key}"].mean()))
+        self.quoted("{:.0f}% and {:.0f}% of the deficit, compared with {:.0f}% and {:.0f}%".format(*shares))
+        # The hand-written controller still led every learner in both simulators.
+        for engine in ("fast", "mujoco"):
+            best = max(rate[f"{engine}:{arm}_3x_1u"].mean() for arm in ("primitive", "reuse", "given"))
+            self.quoted(f"{number(rate[f'{engine}:reactive'].mean())}% against {number(best)}%")
 
     @unittest.skipUnless(find_spec("scipy"), "The appendix statistics need SciPy")
     def test_appendix_tables_match_the_saved_results(self):

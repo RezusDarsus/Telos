@@ -76,7 +76,11 @@ The same 400 seeds, policies and maps, with the mobility reading measured in MuJ
 
 The same 400 seeds, discovery policies and maps. Each condition is compared with the same policies running no skills. This study was also planned after the original MuJoCo results were known. The last condition is a secondary comparison. [Report](../../results/diagnosis/REPORT.md) · [Data](diagnosis.csv) · [SVG](diagnosis.svg) · [PDF](diagnosis.pdf)
 
-Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all five from the per-seed tables.
+![Given repeats, discovery and primitive learning compared in both simulators](repeat.png)
+
+Four hundred new training seeds, 1000 to 1399, with 50 new maps each. The code calls the learner with two given skills `given`. This study was planned after the results above were known, and its protocol was published before the run. [Report](../../results/repeat/REPORT.md) · [Data](repeat.csv) · [SVG](repeat.svg) · [PDF](repeat.pdf)
+
+Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all six from the per-seed tables.
 
 ## Do the engines agree on individual outcomes?
 

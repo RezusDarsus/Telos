@@ -1,0 +1,13 @@
+contrast,steps,engine,difference_pp,low_pp,high_pp
+given-reuse,1,fast,10.14,8.055,12.205
+given-reuse,1,mujoco,8.345,6.099875,10.55
+given-reuse,3,fast,5.63,3.68,7.57
+given-reuse,3,mujoco,1.665,-0.505125,3.87
+given-primitive,1,fast,8.215,6.124875,10.345
+given-primitive,1,mujoco,1.565,-0.6949999999999998,3.8
+given-primitive,3,fast,4.02,2.1850000000000005,5.845
+given-primitive,3,mujoco,-5.37,-7.275,-3.515
+reuse-primitive,1,fast,-1.9250000000000003,-4.335125,0.53
+reuse-primitive,1,mujoco,-6.78,-9.315,-4.17
+reuse-primitive,3,fast,-1.61,-3.48,0.18999999999999992
+reuse-primitive,3,mujoco,-7.035,-9.185,-4.95

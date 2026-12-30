@@ -20,7 +20,7 @@ GRID = {
 def entries():
     for filename in ("README.md", "EMBODIED.md", "PROTOCOL.md", "PAPER.md", "GRID.md",
                      "MATCHED.md", "FOLLOWUP.md", "MECHANISM.md", "TUNING.md", "FINAL.md", "CROSSCHECK.md", "RETEST.md",
-                     "DIAGNOSIS.md",
+                     "DIAGNOSIS.md", "REPEAT.md",
                      "studio_theme.py", ".gitignore", ".gitattributes", "LICENSE", "CITATION.cff"):
         yield ROOT / filename
     for directory in ("embodied", "robotics", "tests", "research"):
@@ -44,7 +44,7 @@ def entries():
             for artifact in ("demo.json", "episodes.jsonl", "lineage.json", "memory.json",
                              "policy.json", "summary.json"):
                 yield base / "runs" / run / artifact
-    for study in ("mechanism", "tuning", "final", "crosscheck", "masked-transfer", "retest", "diagnosis"):
+    for study in ("mechanism", "tuning", "final", "crosscheck", "masked-transfer", "retest", "diagnosis", "repeat"):
         for name in ("REPORT.md", "seeds.csv", "contrasts.json", "choice.json", "manifest.json"):
             if name != ("contrasts.json" if study == "tuning" else "choice.json"):
                 yield RESULTS / study / name

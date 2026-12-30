@@ -528,12 +528,50 @@ def diagnosis_plot(columns):
     return table
 
 
+def repeat_plot(columns):
+    import numpy as np
+    ax = panel("Two given skills did better than a search for skills",
+               "400 new training seeds   /   The same frozen policies and 50 new maps per seed in both simulators")
+    for x, color, marker, text in ((46, FIRST, "o", "Training simulator"), (250, SECOND, "s", "MuJoCo")):
+        ax.scatter(x + 7, 145, color=color, marker=marker, s=70)
+        label(ax, x + 24, 145, text, 11)
+    label(ax, 1154, 145, "Difference [95% interval]", 10.5, SUB, "right", True)
+    line(ax, 46, 1154, 172)
+    def place(value):
+        return 610 + value * 23
+    for tick in range(-10, 16, 5):
+        ax.vlines(place(tick), 172, 480, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .75)
+        label(ax, place(tick), 499, str(tick).replace("-", MINUS), 10, SUB, "center")
+    rows = [(left, right, name, scale) for left, right, name in (
+        ("given", "reuse", "Given repeats vs discovery"), ("given", "primitive", "Given repeats vs primitive only"),
+        ("reuse", "primitive", "Discovery vs primitive only")) for scale in ("1x_2u", "3x_1u")]
+    table = []
+    for index, (left, right, name, scale) in enumerate(rows):
+        y = 200 + 51 * index
+        label(ax, 46, y - 8, name, 11.5, INK, bold=True)
+        label(ax, 46, y + 11, "10,800 steps" if scale[0] == "1" else "32,400 steps", 9.5, SUB)
+        for offset, engine, color, marker in ((-9, "fast", FIRST, "o"), (9, "mujoco", SECOND, "s")):
+            first, second = (np.array(columns[f"{engine}:{arm}_{scale}"]) for arm in (left, right))
+            values = (float((first - second).mean()), *summary(list(first - second))[1:])  # Rounds ties as the report does.
+            line(ax, place(values[1]), place(values[2]), y + offset, color, 2)
+            ax.scatter(place(values[0]), y + offset, color=color, marker=marker, s=60, zorder=3)
+            point, low, high = (f"{v:+.1f}".replace("-", MINUS) for v in values)
+            label(ax, 1154, y + offset, f"{point}  [{low}, {high}]", 10.5, INK, "right")
+            table.append({"contrast": f"{left}-{right}", "steps": scale[0], "engine": engine,
+                          "difference_pp": values[0], "low_pp": values[1], "high_pp": values[2]})
+    line(ax, 46, 1154, 520)
+    label(ax, 46, 545, "Differences in success, percentage points. Left of zero, the first-named learner did worse.", 10.5, SUB)
+    label(ax, 46, 572, "Intervals resample whole training seeds. All arms at one budget make the same number of updates.", 10.5, SUB)
+    export(ax, "repeat")
+    return table
+
+
 def main():
     import matplotlib
     matplotlib.rcParams.update({"svg.hashsalt": "zer-research", "pdf.fonttype": 42})
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matched", action="store_true", help="Only rebuild the 46-pair matched training study.")
-    parser.add_argument("--fairness", action="store_true", help="Only rebuild the five-arm, tuning, transfer, retest and diagnosis figures.")
+    parser.add_argument("--fairness", action="store_true", help="Only rebuild the five-arm, tuning, transfer, retest, diagnosis and repeat figures.")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.matched:
@@ -548,7 +586,8 @@ def main():
         save_table("transfer.csv", transfer_plot(seed_columns("crosscheck")))
         save_table("retest.csv", retest_plot(seed_columns("retest")))
         save_table("diagnosis.csv", diagnosis_plot(seed_columns("diagnosis")))
-        print("Rebuilt the five-arm, tuning, transfer, retest and diagnosis figures from per-seed tables.")
+        save_table("repeat.csv", repeat_plot(seed_columns("repeat")))
+        print("Rebuilt the five-arm, tuning, transfer, retest, diagnosis and repeat figures from per-seed tables.")
         return
     rows, by_arm = grid_summary()
     warehouse = warehouse_summary()

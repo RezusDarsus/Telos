@@ -2,7 +2,7 @@
 
 **Rezo Darsavelidze** · Working paper, 2026 · [Read the paper](research/paper.pdf) · [Cite this work](CITATION.cff)
 
-Can a robot learn useful motion sequences without giving up too much practice time? In this simulated six-environment curriculum, searching for sequences first looked harmful, mostly because it displaced learning updates. With updates matched and tuned, discovery drew level with a learner using individual actions. It gained no overall advantage, and it fell behind in a second simulator. Later tests traced most of the cost of running skills there to following a fixed sequence without choosing again.
+Can a robot learn useful motion sequences without giving up too much practice time? In this simulated six-environment curriculum, searching for sequences first looked harmful, mostly because it displaced learning updates. With updates matched and tuned, discovery drew level with a learner using individual actions. It gained no overall advantage, and it fell behind in a second simulator. Later tests traced most of the cost of running skills there to following a fixed sequence without choosing again. Most discovered skills only repeated the forward command, and two such repeats given from the start did better than the search.
 
 ![Warehouse return in the desktop viewer, with the recorded trajectory, robot state and distance trace](research/screens/warehouse.png)
 
@@ -22,9 +22,10 @@ Each learner keeps its network and experience while moving from warehouse to hos
 | [Skills switched on and off](results/masked-transfer/REPORT.md), exploratory | In the same policies, skills added 2.2 and 1.4 points in the training simulator and cost 2.5 and 2.9 in MuJoCo. |
 | [Corrected physics reading](results/retest/REPORT.md), later study | Policies had used an acceleration reading from the training simulator. Correcting it did not explain the loss: discovery still trailed by 7.0 and 5.5 points. |
 | [Speed, stopping and other environments](results/diagnosis/REPORT.md), later study | Robot speed explains part of the loss in MuJoCo. Letting skills stop near obstacles gained 1.3 and 1.1 points, but skills still gave no benefit there. Across five other environments, discovery trailed by 2.8 points in MuJoCo at both budgets. |
+| [Two given skills instead of a search](results/repeat/REPORT.md), 400 further seeds | Given forward repeats beat discovery by 10.1 and 5.6 points in the training simulator, and by 8.3 in MuJoCo at 10,800 steps. At 32,400 steps in MuJoCo the difference was small, and both trailed primitive learning. On these new learners, discovery again trailed in MuJoCo, by 6.8 and 7.0 points. |
 | Hand-written controller | In the warehouse it reached 58.5% in the training simulator and 73.3% in MuJoCo, ahead of every learner. In the disaster area, learners did better. |
 
-Each main study had a written protocol before it ran: [five arms](MECHANISM.md), [tuning](TUNING.md), [final comparison](FINAL.md), [MuJoCo](CROSSCHECK.md), [retest](RETEST.md) and [speed, stopping and other environments](DIAGNOSIS.md). The paper's [technical appendix](research/appendix.md) covers the simulator, learner, skill search and statistics.
+Each main study had a written protocol before it ran: [five arms](MECHANISM.md), [tuning](TUNING.md), [final comparison](FINAL.md), [MuJoCo](CROSSCHECK.md), [retest](RETEST.md), [speed, stopping and other environments](DIAGNOSIS.md) and [given repeats](REPEAT.md). The paper's [technical appendix](research/appendix.md) covers the simulator, learner, skill search and statistics.
 
 ## Check the results
 
