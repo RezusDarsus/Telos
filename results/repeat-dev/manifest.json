@@ -1,0 +1,93 @@
+{
+  "seeds": [
+    96
+  ],
+  "development": true,
+  "arms": {
+    "primitive": {
+      "search": false,
+      "execute": false
+    },
+    "reuse": {
+      "search": true,
+      "execute": true
+    },
+    "given": {
+      "search": false,
+      "execute": true
+    }
+  },
+  "given": [
+    {
+      "actions": [
+        1,
+        1,
+        1
+      ],
+      "context": [],
+      "source": "given",
+      "creation": "given",
+      "evidence": 0.0,
+      "trials": 0
+    },
+    {
+      "actions": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "context": [],
+      "source": "given",
+      "creation": "given",
+      "evidence": 0.0,
+      "trials": 0
+    }
+  ],
+  "settings": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      1
+    ]
+  ],
+  "families": [
+    "warehouse",
+    "hospital",
+    "forest",
+    "ice",
+    "disaster",
+    "unknown_planet"
+  ],
+  "maps": 50,
+  "check_seeds": [
+    600,
+    733,
+    866
+  ],
+  "torch": "2.14.0+cu130",
+  "numpy": "2.5.2",
+  "mujoco": "3.8.0",
+  "sha256_before_run": {
+    "REPEAT.md": "21249a09a51571e1e47f58c96584ed129850c7085217d81ae01ea6677fa29996",
+    "FINAL.md": "0ec97a4dfc4a4970ef9282831bc193ba84700fdb434c4f6b1d63e10351586f2b",
+    "TUNING.md": "14079fff8b9ff54988846c8cfc3b3dcc92baa02411337137de717420257ae841",
+    "embodied/repeat.py": "2a1753e36e5b89095f442b9c53e99f5d5165680b845e47d50a6c8edde15417ea",
+    "embodied/diagnosis.py": "7e353ffeb3415b7588d9c1afa82922798c801d06d84b0523f4d6c9a790ef0aa2",
+    "embodied/retest.py": "23ec331b003b8b790696b6ff0c86a3cff710be6652d563c43589547ef5321470",
+    "embodied/crosscheck.py": "a6bfdfbe9d10867686383dc3392e1d43d0a8b650c048d75ae32e8eab3833b578",
+    "embodied/final.py": "5952f334685eb1c1cecc010c167f8a5239e15cc81985bbcbf7457258194e8f1c",
+    "embodied/tuning.py": "4695af7a1a2aa225cc7aeee34cc5ad2b8c5441c306c1a6bbe938cc9b8ddcec95",
+    "embodied/mechanism.py": "89dcd451ca71af8d24c86ff1b7c596048f41f99b95926d9c996f3198d8823228",
+    "embodied/matched.py": "7754f65bd7a345aa4a2ec42ae67adde41b04afe17490deec87a7f5d78fa86a38",
+    "embodied/learning.py": "199506ac2e527219642483609d6ae6fbe3840faa2f7e871394f048ebd483bf3e",
+    "embodied/lifetime.py": "f3131c8d915b14c85d44f5484a96883a52b6a39a4f38ae62edfd13a6ccc78523",
+    "embodied/environment.py": "3463d11a50802505aad6debcc6bb7e9a9218f8d55599daf1b7c2b7a3f144cb2a",
+    "embodied/worlds.py": "983a8c34f631b7eddae35e3c04942a8226463ce6cc3a13a919781cdbc92e9be0",
+    "embodied/physics.py": "11167cd0a8d2b2e8a808eea1ca46d6d5bed495bb7b3fd1bd3859e53961ece412"
+  }
+}
