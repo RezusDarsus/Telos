@@ -72,7 +72,11 @@ Four hundred seeds and 50 new maps each, with the same frozen policies in both e
 
 The same 400 seeds, policies and maps, with the mobility reading measured in MuJoCo. This study was planned after the original MuJoCo results were known. [Report](../../results/retest/REPORT.md) · [Data](retest.csv) · [SVG](retest.svg) · [PDF](retest.pdf)
 
-Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all four from the per-seed tables.
+![The effect of running skills in the training simulator and MuJoCo under changed robot speeds and stopping rules](diagnosis.png)
+
+The same 400 seeds, discovery policies and maps. Each condition is compared with the same policies running no skills. This study was also planned after the original MuJoCo results were known. The last condition is a secondary comparison. [Report](../../results/diagnosis/REPORT.md) · [Data](diagnosis.csv) · [SVG](diagnosis.svg) · [PDF](diagnosis.pdf)
+
+Run `.venv/Scripts/python.exe -m research.figures --fairness` to rebuild all five from the per-seed tables.
 
 ## Do the engines agree on individual outcomes?
 

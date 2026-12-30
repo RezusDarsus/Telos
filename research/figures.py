@@ -487,12 +487,53 @@ def retest_plot(columns):
     return table
 
 
+def diagnosis_plot(columns):
+    import numpy as np
+    ax = panel("Shortening skills removed most of their cost in MuJoCo",
+               "400 training seeds   /   The same discovery policies and maps, each compared with its skills switched off")
+    for x, color, marker, text in ((46, FIRST, "o", "10,800 steps"), (250, SECOND, "s", "32,400 steps")):
+        ax.scatter(x + 7, 145, color=color, marker=marker, s=70)
+        label(ax, x + 24, 145, text, 11)
+    label(ax, 1154, 145, "Effect of skills [95% interval]", 10.5, SUB, "right", True)
+    line(ax, 46, 1154, 172)
+    def place(value):
+        return 690 + value * 48
+    for tick in range(-4, 5, 2):
+        ax.vlines(place(tick), 172, 480, color=SUB if tick == 0 else LIGHT, lw=1.2 if tick == 0 else .75)
+        label(ax, place(tick), 499, str(tick).replace("-", MINUS), 10, SUB, "center")
+    rows = [("original_fast", "original_fast", "Training simulator", "Original condition"),
+            ("quickened", "quickened", "Training simulator, faster robot", "MuJoCo's speed"),
+            ("original_mujoco", "original_mujoco", "MuJoCo", "Original condition"),
+            ("slowed", "slowed", "MuJoCo, slower robot", "The training simulator's speed"),
+            ("front_mujoco", "original_mujoco", "MuJoCo, skills can stop", "Close to an obstacle"),
+            ("every_mujoco", "original_mujoco", "MuJoCo, skills cut short", "After every command")]
+    table = []
+    for index, (condition, base, name, note) in enumerate(rows):
+        y = 200 + 51 * index
+        label(ax, 46, y - 8, name, 11.5, INK, bold=True)
+        label(ax, 46, y + 11, note, 9.5, SUB)
+        for offset, scale, color, marker in ((-9, "1x_2u", FIRST, "o"), (9, "3x_1u", SECOND, "s")):
+            left, right = (np.array(columns[name]) for name in (f"{condition}:reuse_{scale}", f"{base}:reuse_{scale}_off"))
+            values = (float((left - right).mean()), *summary(list(left - right))[1:])  # Rounds ties as the report does.
+            line(ax, place(values[1]), place(values[2]), y + offset, color, 2)
+            ax.scatter(place(values[0]), y + offset, color=color, marker=marker, s=60, zorder=3)
+            point, low, high = (f"{v:+.1f}".replace("-", MINUS) for v in values)
+            label(ax, 1154, y + offset, f"{point}  [{low}, {high}]", 10.5, INK, "right")
+            table.append({"condition": condition, "steps": scale[0], "difference_pp": values[0],
+                          "low_pp": values[1], "high_pp": values[2]})
+    line(ax, 46, 1154, 520)
+    label(ax, 46, 545, "Differences in success, percentage points. Left of zero, running skills did worse than not running them.", 10.5, SUB)
+    label(ax, 46, 572, "Intervals resample whole training seeds. Planned after the original MuJoCo results were known.", 10.5, SUB)
+    export(ax, "diagnosis")
+    return table
+
+
 def main():
     import matplotlib
     matplotlib.rcParams.update({"svg.hashsalt": "zer-research", "pdf.fonttype": 42})
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matched", action="store_true", help="Only rebuild the 46-pair matched training study.")
-    parser.add_argument("--fairness", action="store_true", help="Only rebuild the five-arm, tuning, transfer and retest figures.")
+    parser.add_argument("--fairness", action="store_true", help="Only rebuild the five-arm, tuning, transfer, retest and diagnosis figures.")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.matched:
@@ -506,7 +547,8 @@ def main():
         save_table("tuning.csv", tuning_plot(seed_columns("tuning")))
         save_table("transfer.csv", transfer_plot(seed_columns("crosscheck")))
         save_table("retest.csv", retest_plot(seed_columns("retest")))
-        print("Rebuilt the five-arm, tuning, transfer and retest figures from per-seed tables.")
+        save_table("diagnosis.csv", diagnosis_plot(seed_columns("diagnosis")))
+        print("Rebuilt the five-arm, tuning, transfer, retest and diagnosis figures from per-seed tables.")
         return
     rows, by_arm = grid_summary()
     warehouse = warehouse_summary()

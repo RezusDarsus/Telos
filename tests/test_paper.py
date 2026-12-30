@@ -100,10 +100,63 @@ class PaperNumbers(unittest.TestCase):
             rows = list(csv.DictReader(stream))
         fragile = next(r for r in rows if (r["study"], r["contrast"], r["steps"]) ==
                        ("Final", "Running − never running", "10,800"))
-        original = [float(r["p"]) for r in rows if r["study"] != "Retest"]
+        original = [float(r["p"]) for r in rows if r["study"] in ("Five arms", "Final", "MuJoCo")]
         later = float(fragile["p"]) * sum(p >= float(fragile["p"]) for p in original)
-        self.assertEqual(len(original), 11)
-        self.quoted(f"p = {later:.2f} over the eleven", f"p = {float(fragile['holm']):.2f} once the eight")
+        self.assertEqual((len(original), len(rows)), (11, 35))
+        self.quoted(f"p = {later:.2f} over the eleven", f"p = {float(fragile['holm']):.2f} once the 24")
+
+    def test_speed_stopping_and_other_environments(self):
+        import csv
+        import json
+
+        import numpy as np
+
+        saved = json.loads((ROOT / "results/diagnosis/contrasts.json").read_text(encoding="utf-8"))
+        with (ROOT / "results/diagnosis/seeds.csv").open(encoding="utf-8", newline="") as stream:
+            table = list(csv.DictReader(stream))
+
+        def rate(name):
+            return np.array([100 * float(row[name]) for row in table])
+
+        def span(pair, signed=True):
+            return " to ".join(number(x, signed) for x in pair)
+
+        self.assertEqual(saved["speed:overall"], "Speed contributes to the skill loss")
+        shares, shift = [], {}
+        for condition, engine, name in (("slowed", "mujoco", "Slower MuJoCo robot"),
+                                        ("quickened", "fast", "Faster training robot")):
+            for steps, budget, key in (("10,800", "1x", "1x_2u"), ("32,400", "3x", "3x_1u")):
+                effect = {e: (rate(f"original_{e}:reuse_{key}") - rate(f"original_{e}:reuse_{key}_off")).mean()
+                          for e in ("fast", "mujoco")}
+                now, change = (saved[f"{condition}:{part}@{budget}"] for part in ("skill effect", "change"))
+                cells = [f"{number(r['difference'], True)} ({span(r['adjusted'])})" for r in (now, change)]
+                self.quoted(f"| {name}, {steps} steps | {number(effect[engine], True)} | {' | '.join(cells)} |")
+                shift[budget] = effect["fast"] - effect["mujoco"]
+                shares.append(100 * abs(change["difference"]) / shift[budget])
+        self.quoted(f"by {number(shift['1x'])} points at the smaller budget and {number(shift['3x'])} at the larger",
+                    f"between {min(shares):.0f}% and {max(shares):.0f}% of that difference")
+        for budget, reading in (("1x", "Repairs the loss"), ("3x", "Repairs part of the loss")):
+            change, effect = saved[f"front:change@{budget}"], saved[f"front:effect@{budget}"]
+            self.assertEqual(saved[f"front:reading@{budget}"], reading)
+            self.quoted(span(change["adjusted"]), f"({'adjusted ' * (budget == '1x')}{span(effect['adjusted'])})")
+            full, off = (saved[f"every_mujoco:minus {other}@{budget}"] for other in ("full", "off"))
+            self.quoted(span(full["ci95"], False), f"{number(off['difference'], True)} ({span(off['ci95'])})")
+            pooled = saved[f"environments_mujoco:discovery gap@{budget}"]
+            self.assertEqual(number(pooled["difference"]), "\u22122.8")
+            self.quoted(span(pooled["adjusted"]))
+        with (ROOT / "research/figures/diagnosis.csv").open(encoding="utf-8", newline="") as stream:
+            drawn = {(r["condition"], r["steps"]): r for r in csv.DictReader(stream)}
+        for condition, key in (("slowed", "slowed:skill effect"), ("quickened", "quickened:skill effect"),
+                               ("front_mujoco", "front:effect"), ("every_mujoco", "every_mujoco:minus off")):
+            for scale in "13":
+                row, source = drawn[condition, scale], saved[f"{key}@{scale}x"]
+                self.assertEqual([number(float(row[name])) for name in ("difference_pp", "low_pp", "high_pp")],
+                                 [number(x) for x in (source["difference"], *source["ci95"])])
+        # The learners beat the hand-written controller only where the paper says so.
+        led = {(e, engine) for e in ("hospital", "forest", "ice", "disaster", "unknown_planet")
+               for engine in ("fast", "mujoco")
+               if rate(f"{e}_{engine}:reactive").mean() < rate(f"{e}_{engine}:primitive_3x_1u").mean()}
+        self.assertEqual(led, {("disaster", "fast"), ("disaster", "mujoco"), ("hospital", "mujoco")})
 
     @unittest.skipUnless(find_spec("scipy"), "The appendix statistics need SciPy")
     def test_appendix_tables_match_the_saved_results(self):

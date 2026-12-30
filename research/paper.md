@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A robot that searches for reusable motion sequences spends simulator time it could have used for practice. In a six-stage navigation curriculum, a learner that discovered sequences returned to its first environment 12.5 percentage points less often than a learner using primitive commands alone, under the same step budget (80 paired training seeds). We ask why. A learner that paid for the search but never ran a sequence lost just as much. Restoring the gradient updates that search had displaced, with no extra experience, recovered 10.7 of the points. We then tuned the update rate for both learners and trained 400 new seeds. The deficit fell to −1.4 points at the original budget and 0.0 at three times that budget, and discovery showed no overall advantage. In MuJoCo, however, the same frozen policies trailed primitive learners by 6.7 and 5.9 points. An exploratory test found that running the same skills helped slightly in the training simulator and hurt in MuJoCo. The policies had been given an acceleration reading taken in the training simulator, but correcting it left the gaps at 7.0 and 5.5 points. A simple hand-written controller beat every learner in both simulators. Comparing methods at equal simulator steps can therefore misjudge skill discovery, and results from the training simulator alone can hide a transfer cost.
+A robot that searches for reusable motion sequences spends simulator time it could have used for practice. In a six-stage navigation curriculum, a learner that discovered sequences returned to its first environment 12.5 percentage points less often than a learner using primitive commands alone, under the same step budget (80 paired training seeds). We ask why. A learner that paid for the search but never ran a sequence lost just as much. Restoring the gradient updates that search had displaced, with no extra experience, recovered 10.7 of the points. We then tuned the update rate for both learners and trained 400 new seeds. The deficit fell to −1.4 points at the original budget and 0.0 at three times that budget, and discovery showed no overall advantage. In MuJoCo, however, the same frozen policies trailed primitive learners by 6.7 and 5.9 points. An exploratory test found that running the same skills helped slightly in the training simulator and hurt in MuJoCo. Later tests on the same policies looked for the reason. Correcting an outdated acceleration reading changed little. Differences in robot speed accounted for up to about a third of the shift. In a secondary test, ending every skill after one command removed most of the loss, which points to the cost of following a fixed sequence without choosing again. In the warehouse, a simple hand-written controller beat every learner in both simulators. Comparing methods at equal simulator steps can therefore misjudge skill discovery, and results from the training simulator alone can hide a transfer cost.
 
 ## 1. Introduction
 
@@ -14,7 +14,7 @@ This paper makes three contributions:
 
 - A controlled account of why one discovery method lost, separating the cost of search, lost updates and the use of skills.
 - A test of the same method after both learners were tuned with equal effort, on 400 new training seeds.
-- A check of all 2,400 final policies in a second physics engine, which changed the conclusion, and a retest of one possible reason for that change.
+- A check of all 2,400 final policies in a second physics engine, which changed the conclusion, followed by four later tests of possible reasons and of other environments.
 
 ## 2. Related work
 
@@ -49,7 +49,7 @@ We ran four planned studies in sequence. Each had a written protocol before its 
 
 The training seed is the unit of analysis. Arms that share a seed also share network initialization, training map streams and test maps. We report paired differences in percentage points, with percentile intervals from 20,000 bootstrap samples of whole seeds, following advice to show uncertainty across training runs [9]. Planned contrasts also carry intervals adjusted for the number of contrasts in their study. An effect is called clear when its adjusted interval excludes zero, and small when that interval lies within ±5 points.
 
-Two further tests followed the MuJoCo results. The first switched skills off and is exploratory. The second, a retest with a corrected physics reading, had its own protocol. Both are reported separately from the planned studies, and neither changes an original result.
+Three further studies followed the MuJoCo results and reuse the same policies. The first switched skills off and is exploratory. The second, a retest with a corrected physics reading, and the third, which tested robot speed, early stopping and other environments, each had a written protocol. All three are reported separately from the planned studies, and none changes an original result.
 
 ## 5. Results
 
@@ -99,7 +99,7 @@ We trained three arms on 400 new seeds at the tuned settings. A third arm search
 
 With fair training, the large deficit disappeared and no overall advantage took its place. All four adjusted intervals lie within ±5 points, so any effect in the training simulator is small.
 
-Running skills helped slightly at the smaller budget, but this result is fragile. It only just met the adjusted threshold. A stricter correction, applied later across all studies, gives p = 0.05 over the eleven original planned contrasts and p = 0.09 once the eight from the retest are included (Appendix F). Search cost about as much as the skills returned: the learner that searched without running skills trailed primitive learning by 3.7 points there (unadjusted 95% interval −6.0 to −1.4).
+Running skills helped slightly at the smaller budget, but this result is fragile. It only just met the adjusted threshold. A stricter correction, applied later across all studies, gives p = 0.05 over the eleven original planned contrasts and p = 0.17 once the 24 from the later studies are included (Appendix F). Search cost about as much as the skills returned: the learner that searched without running skills trailed primitive learning by 3.7 points there (unadjusted 95% interval −6.0 to −1.4).
 
 ### 5.5 A second simulator
 
@@ -120,7 +120,7 @@ The planned contrasts compare policies that were trained differently. After seei
 | 10,800 steps | +2.2 | −2.5 |
 | 32,400 steps | +1.4 | −2.9 |
 
-All four 95% intervals exclude zero. The same sequences helped a little where they were discovered and hurt under different dynamics. This fits their design, since a fixed sequence cannot correct for motion that differs from what it was selected on. We did not test that mechanism directly.
+All four 95% intervals exclude zero. The same sequences helped a little where they were discovered and hurt under different dynamics. This fits their design, since a fixed sequence cannot correct for motion that differs from what it was selected on. Section 5.8 tests this explanation.
 
 Skills explain only part of the MuJoCo deficit. With skills off, these policies still trailed primitive learners there by 4.2 points (1.6 to 6.8) and 3.1 (1.1 to 5.0). In the training simulator the matching gaps were 3.5 (1.1 to 5.9) and 1.6 (−0.2 to 3.4). That remainder reflects the cost of training with search and skills.
 
@@ -141,9 +141,34 @@ The outdated reading does not explain the loss. Discovery still clearly trailed 
 
 The policies did respond to the reading. Correcting it changed the outcome of 26% to 30% of attempts, yet success fell by 0.8 to 3.0 points in every group of learners. We did not test why. The network input is capped, and every MuJoCo reading exceeded the cap, so the corrected input could not show how much faster the robot was. Whether learners trained with an uncapped reading would transfer better is a separate question. Appendix G reports the secondary conditions.
 
-### 5.8 A simple controller still wins
+### 5.8 Later study: speed, stopping and other environments
 
-The hand-written controller turns toward the goal and steers away from close obstacles. It has no memory and learns nothing. On the final study's maps it reached 58.5%, ahead of the best learner by 6.5 points (95% interval 5.2 to 7.8). In MuJoCo it reached 73.3% against 66.8% for the best learner. Our results compare ways of spending a training budget. They do not show that these learners are good controllers for this task.
+A second protocol, committed before its run, fixed three more tests of the same policies. The first two ask why skills hurt in MuJoCo. The third asks whether discovery's deficit appears outside the warehouse. Warehouse tests reused the same maps, and nothing was retrained.
+
+**Robot speed.** A sequence chosen on a robot that gains speed slowly may carry a faster robot too far. We gave the MuJoCo robot the training simulator's speed, and the training robot MuJoCo's speed.
+
+| Skills on − off, in points | Original | Changed speed (adjusted interval) | Change (adjusted interval) |
+|---|---:|---:|---:|
+| Slower MuJoCo robot, 10,800 steps | −2.5 | −1.1 (−2.7 to +0.5) | +1.4 (−0.1 to +2.9) |
+| Slower MuJoCo robot, 32,400 steps | −2.9 | −1.4 (−2.7 to −0.1) | +1.5 (+0.2 to +2.8) |
+| Faster training robot, 10,800 steps | +2.2 | +0.6 (−0.8 to +1.9) | −1.6 (−2.9 to −0.4) |
+| Faster training robot, 32,400 steps | +1.4 | +0.9 (−0.3 to +2.2) | −0.4 (−1.7 to +0.8) |
+
+All four changes went in the predicted direction, but only two were clear, one in each simulator and at different budgets. Under the planned rules, speed contributes to the loss and is not its main cause. The effect of skills differed between simulators by 4.7 points at the smaller budget and 4.3 at the larger one. Changing the speed accounted for between 10% and 35% of that difference. The evidence is moderate: the reading rests on the slower MuJoCo robot at 32,400 steps, whose change has p = 0.06 after correction over all 35 planned contrasts.
+
+**Skills that can stop.** A skill now ended when the range reading straight ahead fell below the distance at which the hand-written controller starts to avoid obstacles. In MuJoCo this gained 1.3 points at 10,800 steps (adjusted +0.8 to +1.9) and 1.1 at 32,400 (+0.6 to +1.6). By the planned rules it repaired the loss at the smaller budget and part of it at the larger one. It did not make skills useful. Stoppable skills still trailed the same policies without skills by 1.1 points (adjusted −2.5 to +0.2) and 1.8 (−3.0 to −0.6).
+
+![Figure 5. The effect of running skills in each condition of the first two tests. Ending every skill after one command left the smallest loss in MuJoCo.](figures/diagnosis.png)
+
+A secondary rule ended every skill after a single command. It gained 2.4 points in MuJoCo at 10,800 steps (95% interval 1.6 to 3.2) and 2.2 at 32,400 (1.5 to 3.0). The remaining difference from running no skills was −0.1 (−1.1 to +0.9) and −0.6 (−1.4 to +0.2). Most of the loss therefore came from the commands after the first, which the robot follows without choosing again. Choosing again after every command helped more than choosing again only near obstacles. This was a secondary comparison with unadjusted intervals, so the explanation still needs a planned test.
+
+**Other environments.** Each policy also ran on 20 new maps in each of the other five training environments. Averaged over the five, discovery trailed primitive learning in MuJoCo by 2.8 points at both budgets (adjusted −5.2 to −0.4 and −4.5 to −1.2). In the training simulator the differences were +0.5 and −1.8 points, small and not clear. The MuJoCo deficit is therefore not specific to the warehouse, although it is smaller elsewhere. It also varies. In MuJoCo, discovery trailed by 4.7 to 7.7 points in the hospital and the disaster area. On ice and in low gravity the differences ranged from −1.2 to +1.0, and every interval included zero. Appendix H gives every environment.
+
+### 5.9 A simple controller wins in the warehouse
+
+The hand-written controller turns toward the goal and steers away from close obstacles. It has no memory and learns nothing. On the final study's maps it reached 58.5%, ahead of the best learner by 6.5 points (95% interval 5.2 to 7.8). In MuJoCo it reached 73.3% against 66.8% for the best learner.
+
+The later study shows where this ordering holds. The controller also led every learner in the forest, on ice and in low gravity. In the disaster area it reached only 11.4% in the training simulator and 27.0% in MuJoCo, against 26.5% and 42.9% for primitive learners at 32,400 steps. In the hospital it led in the training simulator, but in MuJoCo it reached 52.5% against 55.6% for those learners. Our results compare ways of spending a training budget. They do not show that these learners are good controllers for this task.
 
 ## 6. Discussion
 
@@ -151,15 +176,17 @@ Equal steps did not mean equal learning. When updates are tied to decisions, a m
 
 Fair training removed the harm in the training simulator but revealed no net benefit. Skills that are cheap to run still have to repay the cost of finding them. The final learners held few skills, 1.4 on average at the smaller budget and 1.1 at the larger one, so these results describe a small library.
 
-Validation in the training simulator was not enough. Every skill had passed checks against the primitive policy on separate maps, yet running those skills hurt under different physics. An outdated physics reading was a plausible cause, but correcting it did not close the gap, so the cause remains open. Screening skills under varied dynamics, or letting the robot correct its course during a skill, are natural next steps that we have not tested.
+Validation in the training simulator was not enough. Every skill had passed checks against the primitive policy on separate maps, yet running those skills hurt under different physics. The later tests narrow down the reason. An outdated physics reading did not explain the loss. The robot's speed explains part of it. Most of the loss disappeared when the robot chose again after every command, so the main cost appears to be commitment to a sequence chosen under other dynamics.
+
+Removing that cost does not make these skills worthwhile. No stopping rule gave a gain over running no skills in MuJoCo, and with every rule discovery still trailed primitive learning there. Part of that deficit comes from training with search and skills, which stopping cannot repair. Screening skills under varied dynamics, and learning when to stop, are next steps that we have not tested.
 
 ## 7. Limitations
 
-These are simulation results from one learning algorithm, one style of skill, one order of environments and one return task. The skills are short and open loop, so the findings may not extend to skills with feedback. Each decision to accept a skill rested on at most four short comparisons, so some accepted skills may have passed by luck. Tuning covered the update rate and training budget but not the learning rate, network size or search limits.
+These are simulation results from one learning algorithm, one style of skill and one order of environments. The main outcome is one return task. The later test in five other environments used environments seen in training, so it does not measure success in unfamiliar ones. The skills are short and open loop, so the findings may not extend to skills with feedback. Each decision to accept a skill rested on at most four short comparisons, so some accepted skills may have passed by luck. Tuning covered the update rate and training budget but not the learning rate, network size or search limits.
 
 Both engines share map generation, range sensing and the goal bearing, so agreement between them would say nothing about sensing errors. No physical robot was tested.
 
-The skills-off test and the retest were designed after the MuJoCo results were known and reuse the same maps. They help explain those results but do not replicate them. The retest changed one input of finished policies and retrained nothing.
+The skills-off test, the retest and the study in Section 5.8 were designed after the MuJoCo results were known. They reuse the same policies and, in the warehouse, the same maps. They help explain those results but do not replicate them. All of them changed how finished policies were run and retrained nothing, so learners trained with stoppable skills could behave differently. The speed test matched forward motion only. Contact, turning and friction still differed between the engines.
 
 ## 8. Changes to the plans
 
@@ -171,14 +198,15 @@ Departures from the written protocols and later additions were:
 - The test with skills switched off was added after the MuJoCo results were known.
 - The retest in Section 5.7 was added after the first version of this paper. Its protocol was committed before any policy ran with the corrected reading.
 - The robustness checks in Appendix F were added with the retest and did not replace any planned reading.
+- The study in Section 5.8 was added after the retest. Its protocol was committed before any policy ran under its conditions on the main seeds. The run stopped twice, after 590 and 1,141 of 1,200 records, and resumed from the saved records with unchanged code. Results were first read after the last record.
 
 **Earlier experiments.** This project began with a separate grid study of evolving skills, described in the [grid paper](../PAPER.md). There, the full agent beat ordinary reinforcement learning by 8.9 points and trailed a fixed skill library by 9.9. An early five-seed version of the continuous study was too small to settle the question studied here. Both are recorded in the [figure notes](figures/README.md). Their rates should not be pooled with those above.
 
 ## 9. Data and code
 
-Code, protocols, trained policies and per-seed results are at [github.com/RezusDarsus/Telos](https://github.com/RezusDarsus/Telos). Appendix H explains how to verify the tables and repeat each study.
+Code, protocols, trained policies and per-seed results are at [github.com/RezusDarsus/Telos](https://github.com/RezusDarsus/Telos). Appendix I explains how to verify the tables and repeat each study.
 
-The protocols are the [matched study](../MATCHED.md), [five arms](../MECHANISM.md), [tuning](../TUNING.md), [final comparison](../FINAL.md), [MuJoCo](../CROSSCHECK.md) and [retest](../RETEST.md). The full reports are the [five arms](../results/mechanism/REPORT.md), [tuning](../results/tuning/REPORT.md), [final comparison](../results/final/REPORT.md), [MuJoCo](../results/crosscheck/REPORT.md), [skills switched off](../results/masked-transfer/REPORT.md) and [retest](../results/retest/REPORT.md).
+The protocols are the [matched study](../MATCHED.md), [five arms](../MECHANISM.md), [tuning](../TUNING.md), [final comparison](../FINAL.md), [MuJoCo](../CROSSCHECK.md), [retest](../RETEST.md) and [speed, stopping and other environments](../DIAGNOSIS.md). The full reports are the [five arms](../results/mechanism/REPORT.md), [tuning](../results/tuning/REPORT.md), [final comparison](../results/final/REPORT.md), [MuJoCo](../results/crosscheck/REPORT.md), [skills switched off](../results/masked-transfer/REPORT.md), [retest](../results/retest/REPORT.md) and [speed, stopping and other environments](../results/diagnosis/REPORT.md).
 
 ## References
 

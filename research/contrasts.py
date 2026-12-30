@@ -22,6 +22,10 @@ RESULTS = HERE.parent / "results"
 BUDGETS = (("10,800", "1x_2u"), ("32,400", "3x_1u"))
 OUTCOMES = {"accepted": "Accepted", "low": "Gain of 0 to 0.06, below the bar", "negative": "Negative gain",
             "starts": "Fewer than four eligible starts", "other": "Other (duplicate, contacts, few wins, no candidate)"}
+ORIGINAL = ("Five arms", "Final", "MuJoCo")  # Studies planned before the MuJoCo results were known.
+ENVIRONMENTS = (("hospital", "Hospital"), ("forest", "Forest"), ("ice", "Ice"), ("disaster", "Disaster"),
+                ("unknown_planet", "Low gravity"))
+SIMULATORS = (("fast", "Training simulator"), ("mujoco", "MuJoCo"))
 
 
 @cache
@@ -37,6 +41,12 @@ def gap(study, left, right):
     return 100 * (data[left] - data[right])
 
 
+def scaled(study):
+    """Percentages scaled before subtracting, as in the later studies' reports, so that exact ties round the same way."""
+    data = {name: 100 * values for name, values in columns(study).items()}
+    return lambda left, right: data[left] - data[right]
+
+
 def planned():
     """Every contrast named as primary in a protocol: study, contrast, budget, family size and paired differences."""
     for left, right, name in (("shadow", "primitive", "Search only − primitive"),
@@ -47,15 +57,30 @@ def planned():
         for right, name in (("primitive", "Discovery − primitive"), ("unused", "Running − never running")):
             for steps, key in BUDGETS:
                 yield study, name, steps, 4, gap(folder, f"{prefix}reuse_{key}_success", f"{prefix}{right}_{key}_success")
-    if (RESULTS / "retest/seeds.csv").exists():
-        for right, suffix, name in (("primitive", "", "Discovery − primitive"), ("reuse", "_off", "Skills on − off")):
-            for steps, key in BUDGETS:
-                # Scaled before subtracting, as in the retest report, so that exact ties round the same way.
-                data = {name: 100 * values for name, values in columns("retest").items()}
-                before, after = (data[f"{c}_reuse_{key}"] - data[f"{c}_{right}_{key}{suffix}"]
-                                 for c in ("original_mujoco", "corrected"))
-                yield "Retest", f"{name}, corrected", steps, 8, after
-                yield "Retest", f"{name}, change", steps, 8, after - before
+    difference = scaled("retest")
+    for right, suffix, name in (("primitive", "", "Discovery − primitive"), ("reuse", "_off", "Skills on − off")):
+        for steps, key in BUDGETS:
+            before, after = (difference(f"{c}_reuse_{key}", f"{c}_{right}_{key}{suffix}")
+                             for c in ("original_mujoco", "corrected"))
+            yield "Retest", f"{name}, corrected", steps, 8, after
+            yield "Retest", f"{name}, change", steps, 8, after - before
+    difference = scaled("diagnosis")
+    for condition, engine, name in (("slowed", "mujoco", "slowed MuJoCo"),
+                                    ("quickened", "fast", "faster training simulator")):
+        for steps, key in BUDGETS:
+            before, after = (difference(f"{c}:reuse_{key}", f"{c}:reuse_{key}_off")
+                             for c in (f"original_{engine}", condition))
+            yield "Speed", f"Skills on − off, {name}", steps, 8, after
+            yield "Speed", f"Skills on − off, {name}, change", steps, 8, after - before
+    for suffix, name in (("", "full skills"), ("_off", "no skills")):
+        for steps, key in BUDGETS:
+            yield ("Stopping", f"Stoppable − {name}, MuJoCo", steps, 4,
+                   difference(f"front_mujoco:reuse_{key}", f"original_mujoco:reuse_{key}{suffix}"))
+    for engine, name in SIMULATORS:
+        for steps, key in BUDGETS:
+            yield ("Environments", f"Discovery − primitive, {name if engine == 'mujoco' else name.lower()}", steps, 4,
+                   np.mean([difference(f"{e}_{engine}:reuse_{key}", f"{e}_{engine}:primitive_{key}")
+                            for e, _ in ENVIRONMENTS], axis=0))
 
 
 def bootstrap(values, *levels, statistic=None):
@@ -124,8 +149,6 @@ def rates():
                                   ("Cross-check maps, training simulator", "crosscheck", "fast_{}_success"),
                                   ("Cross-check maps, MuJoCo", "crosscheck", "mujoco_{}_success"),
                                   ("Cross-check maps, MuJoCo, corrected reading", "retest", "corrected_{}")):
-        if not (RESULTS / study / "seeds.csv").exists():
-            continue
         for arm, label in (*names, ("reactive", "Hand-written")):
             keys = [arm] * 2 if arm == "reactive" else [f"{arm}_{key}" for _, key in BUDGETS]
             if pattern.format(keys[0]) not in columns(study):
@@ -190,19 +213,65 @@ def retest():
                    "Wrong reading, training simulator"), arms, words=2))
 
 
+def diagnosis():
+    """The three later tests of the MuJoCo loss, as saved by their report."""
+    folder = RESULTS / "diagnosis"
+    saved, data = json.loads((folder / "contrasts.json").read_text(encoding="utf-8")), columns("diagnosis")
+    difference = scaled("diagnosis")
+
+    def cell(result):
+        return f"{number(result['difference'])} ({span(result['ci95'])})"
+
+    speed, stopping, environments = [], [], []
+    for condition, engine, name in (("slowed", "mujoco", "MuJoCo, slowed"),
+                                    ("quickened", "fast", "Training simulator, faster")):
+        for steps, key in BUDGETS:
+            before = difference(f"original_{engine}:reuse_{key}", f"original_{engine}:reuse_{key}_off")
+            now, change = (saved[f"{condition}:{part}@{key[0]}x"] for part in ("skill effect", "change"))
+            speed.append((name, steps, saved[f"{condition}:reading@{key[0]}x"].split(" (")[0],
+                          f"{number(before.mean())} ({span(bootstrap(before, 0.95)[0])})",
+                          *(f"{number(r['difference'])} ({span(r['adjusted'])})" for r in (now, change))))
+    for rule, name in (("front", "Close to an obstacle"), ("every", "After every command")):
+        for engine, simulator in SIMULATORS:
+            for steps, key in BUDGETS:
+                count = saved["totals"][f"{rule}_{engine}:reuse_{key}"]
+                stopping.append((name, simulator, steps, *(cell(saved[f"{rule}_{engine}:minus {other}@{key[0]}x"])
+                                                           for other in ("full", "off", "primitive")),
+                                 f"{100 * count['stops'] / count['option_calls']:.0f}%"))
+    for environment, name in (*ENVIRONMENTS, ("environments", "Mean of five")):
+        for engine, simulator in SIMULATORS:
+            for steps, key in BUDGETS:
+                members = [environment] if environment != "environments" else [e for e, _ in ENVIRONMENTS]
+                levels = [np.mean([(100 * data[f"{e}_{engine}:{arm}"]).mean() for e in members])
+                          for arm in (f"primitive_{key}", f"reuse_{key}", "reactive")]
+                environments.append((name, simulator, steps, *(f"{number(x, False)}%" for x in levels),
+                                     *(cell(saved[f"{environment}_{engine}:{part}@{key[0]}x"])
+                                       for part in ("discovery gap", "skill effect"))))
+    return (table(("Condition", "Steps", "Planned reading", "Original speed (95%)", "Changed speed (adjusted)", "Change (adjusted)"),
+                  speed, words=3),
+            table(("Skills end", "Simulator", "Steps", "Minus full skills", "Minus no skills", "Minus primitive", "Ended early"),
+                  stopping, words=2),
+            table(("Environment", "Simulator", "Steps", "Primitive", "Discovery", "Hand-written", "Discovery − primitive",
+                   "Skills on − off"), environments, words=2))
+
+
 def tables():
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(analyse, planned()))
     for row, value in zip(rows, holm(np.array([row["p"] for row in rows]))):
         row["holm"] = value
-    main = table(("Study", "Planned contrast", "Steps", "Seeds", "Difference", "95% interval", "Adjusted interval"),
-                 [(r["study"], r["contrast"], r["steps"], r["seeds"], number(r["difference"]), span(r["ci95"]),
-                   span(r["adjusted"])) for r in rows], words=2)
-    robust = table(("Study", "Planned contrast", "Steps", "SD", "Detectable", "t interval, 95%", "Middle half, 95%",
-                    "p", "Holm p"),
-                   [(r["study"], r["contrast"], r["steps"], number(r["sd"], False), number(r["detectable"], False),
-                     span(r["t95"]), f"{number(r['middle'])} ({span(r['middle95'])})", p_value(r["p"]),
-                     p_value(r["holm"])) for r in rows], words=2)
+    generated = {"rates": rates(), "search": search_outcomes()}
+    for prefix, chosen in (("", [r for r in rows if r["study"] in ORIGINAL]),
+                           ("later ", [r for r in rows if r["study"] not in ORIGINAL])):
+        generated[f"{prefix}contrasts"] = table(
+            ("Study", "Planned contrast", "Steps", "Seeds", "Difference", "95% interval", "Adjusted interval"),
+            [(r["study"], r["contrast"], r["steps"], r["seeds"], number(r["difference"]), span(r["ci95"]),
+              span(r["adjusted"])) for r in chosen], words=2)
+        generated[f"{prefix}robustness"] = table(
+            ("Study", "Planned contrast", "Steps", "SD", "Detectable", "t interval, 95%", "Middle half, 95%", "p", "Holm p"),
+            [(r["study"], r["contrast"], r["steps"], number(r["sd"], False), number(r["detectable"], False),
+              span(r["t95"]), f"{number(r['middle'])} ({span(r['middle95'])})", p_value(r["p"]), p_value(r["holm"]))
+             for r in chosen], words=2)
     stream = io.StringIO()
     fields = ("study", "contrast", "steps", "seeds", "difference", "sd", "detectable", "p", "holm", "adjusted_level")
     pairs = ("ci95", "adjusted", "t95", "middle95")
@@ -211,8 +280,8 @@ def tables():
     for r in rows:
         writer.writerow([f"{v:.6g}" if isinstance(v, float) else v for v in (
             *(r[f] for f in fields), r["middle"], *(x for name in pairs for x in r[name]))])
-    generated = {"contrasts": main, "robustness": robust, "rates": rates(), "search": search_outcomes()}
     generated["retest gaps"], generated["retest arms"] = retest()
+    generated["speed"], generated["stopping"], generated["environments"] = diagnosis()
     return generated, stream.getvalue()
 
 

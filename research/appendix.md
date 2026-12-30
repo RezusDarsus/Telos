@@ -1,6 +1,6 @@
 # Technical appendix
 
-This appendix gives the details needed to check or repeat the studies. Every table of results is generated from the saved per-seed data by `python -m research.contrasts`. Appendix G covers the later retest and is kept apart from the original studies.
+This appendix gives the details needed to check or repeat the studies. Every table of results is generated from the saved per-seed data by `python -m research.contrasts`. Appendices G and H cover the later studies, which are kept apart from the original ones.
 
 ## A. The simulated task
 
@@ -92,6 +92,8 @@ Calibration takes 12 steps per stage in every arm. Search took 34% of the smalle
 | MuJoCo comparison | 600 to 999 | 50 new | Planned, same policies |
 | Skills switched off | 600 to 999 | Same as MuJoCo | Exploratory |
 | Retest | 600 to 999 | Same as MuJoCo | Planned after the original results |
+| Speed and stopping | 600 to 999 | Same as MuJoCo | Planned after the original results |
+| Other environments | 600 to 999 | 20 new per environment | Planned after the original results |
 
 Development seeds 96 to 99 are excluded. Training, selection, validation, screening, calibration and test maps come from separate ranges of map seeds.
 
@@ -105,7 +107,7 @@ The two robots differ most in how fast they gain speed. From rest in the warehou
 
 **Unit of analysis.** The training seed. The 50 attempts of one policy are averaged first, because they share a network and are not independent evidence about a learning method.
 
-**Intervals.** Percentile intervals from 20,000 bootstrap samples of whole seeds. The adjusted interval divides 5% by the number of planned contrasts in that study. The protocols fixed both choices.
+**Intervals.** Percentile intervals from 20,000 bootstrap samples of whole seeds. The adjusted interval divides 5% by the number of planned contrasts in that study. The protocols fixed both choices. The first table lists the contrasts planned before the MuJoCo results were known.
 
 <!-- contrasts -->
 
@@ -122,6 +124,15 @@ The two robots differ most in how fast they gain speed. From rest in the warehou
 | MuJoCo | Discovery − primitive | 32,400 | 400 | −5.9 | −7.9 to −4.0 | −8.4 to −3.5 |
 | MuJoCo | Running − never running | 10,800 | 400 | −1.9 | −4.0 to +0.1 | −4.5 to +0.6 |
 | MuJoCo | Running − never running | 32,400 | 400 | −2.9 | −4.3 to −1.4 | −4.8 to −1.0 |
+
+<!-- end -->
+
+The second table lists the contrasts of the later studies, which reuse the final policies. *Speed*, *Stopping* and *Environments* are the three tests of Appendix H.
+
+<!-- later contrasts -->
+
+| Study | Planned contrast | Steps | Seeds | Difference | 95% interval | Adjusted interval |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Retest | Discovery − primitive, corrected | 10,800 | 400 | −7.0 | −9.7 to −4.2 | −10.7 to −3.1 |
 | Retest | Discovery − primitive, change | 10,800 | 400 | −0.3 | −1.6 to +1.1 | −2.1 to +1.6 |
 | Retest | Discovery − primitive, corrected | 32,400 | 400 | −5.5 | −7.4 to −3.6 | −8.2 to −2.8 |
@@ -130,36 +141,77 @@ The two robots differ most in how fast they gain speed. From rest in the warehou
 | Retest | Skills on − off, change | 10,800 | 400 | +0.7 | −0.2 to +1.7 | −0.6 to +2.1 |
 | Retest | Skills on − off, corrected | 32,400 | 400 | −2.8 | −3.8 to −1.8 | −4.1 to −1.4 |
 | Retest | Skills on − off, change | 32,400 | 400 | +0.1 | −0.7 to +0.9 | −1.1 to +1.2 |
+| Speed | Skills on − off, slowed MuJoCo | 10,800 | 400 | −1.1 | −2.2 to +0.1 | −2.7 to +0.5 |
+| Speed | Skills on − off, slowed MuJoCo, change | 10,800 | 400 | +1.4 | +0.3 to +2.4 | −0.1 to +2.9 |
+| Speed | Skills on − off, slowed MuJoCo | 32,400 | 400 | −1.4 | −2.3 to −0.4 | −2.7 to −0.1 |
+| Speed | Skills on − off, slowed MuJoCo, change | 32,400 | 400 | +1.5 | +0.5 to +2.5 | +0.2 to +2.8 |
+| Speed | Skills on − off, faster training simulator | 10,800 | 400 | +0.6 | −0.4 to +1.6 | −0.8 to +1.9 |
+| Speed | Skills on − off, faster training simulator, change | 10,800 | 400 | −1.6 | −2.6 to −0.8 | −2.9 to −0.4 |
+| Speed | Skills on − off, faster training simulator | 32,400 | 400 | +0.9 | +0.1 to +1.8 | −0.3 to +2.2 |
+| Speed | Skills on − off, faster training simulator, change | 32,400 | 400 | −0.4 | −1.3 to +0.4 | −1.7 to +0.8 |
+| Stopping | Stoppable − full skills, MuJoCo | 10,800 | 400 | +1.3 | +0.9 to +1.8 | +0.8 to +1.9 |
+| Stopping | Stoppable − full skills, MuJoCo | 32,400 | 400 | +1.1 | +0.7 to +1.5 | +0.6 to +1.6 |
+| Stopping | Stoppable − no skills, MuJoCo | 10,800 | 400 | −1.1 | −2.2 to −0.1 | −2.5 to +0.2 |
+| Stopping | Stoppable − no skills, MuJoCo | 32,400 | 400 | −1.8 | −2.7 to −0.8 | −3.0 to −0.6 |
+| Environments | Discovery − primitive, training simulator | 10,800 | 400 | +0.5 | −1.5 to +2.6 | −2.0 to +3.1 |
+| Environments | Discovery − primitive, training simulator | 32,400 | 400 | −1.8 | −3.4 to −0.2 | −3.8 to +0.2 |
+| Environments | Discovery − primitive, MuJoCo | 10,800 | 400 | −2.8 | −4.7 to −0.9 | −5.2 to −0.4 |
+| Environments | Discovery − primitive, MuJoCo | 32,400 | 400 | −2.8 | −4.1 to −1.6 | −4.5 to −1.2 |
 
 <!-- end -->
 
-**Robustness checks added later.** These were not in the protocols and did not replace any planned reading. *SD* is the standard deviation of the paired differences. *Detectable* is the true difference that study could find with 80% power at its adjusted level, given that SD. The *t interval* does not rely on resampling. *Middle half* is the mean of the central 50% of paired differences, which ignores extreme seeds. *p* comes from 100,000 random sign flips of the paired differences. *Holm p* corrects it for every planned contrast in the table together, across studies.
+**Robustness checks added later.** These were not in the protocols and did not replace any planned reading. *SD* is the standard deviation of the paired differences. *Detectable* is the true difference that study could find with 80% power at its adjusted level, given that SD. The *t interval* does not rely on resampling. *Middle half* is the mean of the central 50% of paired differences, which ignores extreme seeds. *p* comes from 100,000 random sign flips of the paired differences. *Holm p* corrects it for all 35 planned contrasts together, across the original and later studies.
 
 <!-- robustness -->
 
 | Study | Planned contrast | Steps | SD | Detectable | t interval, 95% | Middle half, 95% | p | Holm p |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Five arms | Search only − primitive | 10,800 | 24.8 | 9.0 | −17.5 to −6.5 | −13.6 (−19.5 to −7.3) | <0.001 | 0.001 |
+| Five arms | Search only − primitive | 10,800 | 24.8 | 9.0 | −17.5 to −6.5 | −13.6 (−19.5 to −7.3) | <0.001 | 0.002 |
 | Five arms | Search steps stored − discovery | 10,800 | 21.7 | 7.8 | +6.2 to +15.8 | +11.8 (+6.4 to +17.2) | <0.001 | <0.001 |
-| Five arms | Updates restored − discovery | 10,800 | 22.8 | 8.3 | +5.6 to +15.8 | +10.7 (+5.2 to +16.2) | <0.001 | 0.001 |
+| Five arms | Updates restored − discovery | 10,800 | 22.8 | 8.3 | +5.6 to +15.8 | +10.7 (+5.2 to +16.2) | <0.001 | 0.002 |
 | Final | Discovery − primitive | 10,800 | 24.5 | 4.1 | −3.8 to +1.0 | −1.3 (−3.7 to +1.0) | 0.269 | 1.000 |
 | Final | Discovery − primitive | 32,400 | 17.8 | 3.0 | −1.7 to +1.8 | +0.4 (−1.3 to +2.1) | 0.995 | 1.000 |
-| Final | Running − never running | 10,800 | 18.4 | 3.1 | +0.6 to +4.2 | +1.8 (+0.3 to +3.3) | 0.010 | 0.090 |
-| Final | Running − never running | 32,400 | 14.1 | 2.4 | −0.1 to +2.7 | +1.0 (+0.1 to +2.0) | 0.061 | 0.491 |
+| Final | Running − never running | 10,800 | 18.4 | 3.1 | +0.6 to +4.2 | +1.8 (+0.3 to +3.3) | 0.010 | 0.165 |
+| Final | Running − never running | 32,400 | 14.1 | 2.4 | −0.1 to +2.7 | +1.0 (+0.1 to +2.0) | 0.061 | 0.737 |
 | MuJoCo | Discovery − primitive | 10,800 | 27.1 | 4.5 | −9.3 to −4.0 | −6.7 (−9.6 to −3.8) | <0.001 | <0.001 |
 | MuJoCo | Discovery − primitive | 32,400 | 19.9 | 3.3 | −7.9 to −4.0 | −5.5 (−7.4 to −3.7) | <0.001 | <0.001 |
-| MuJoCo | Running − never running | 10,800 | 21.0 | 3.5 | −4.0 to +0.1 | −1.2 (−2.9 to +0.5) | 0.064 | 0.491 |
-| MuJoCo | Running − never running | 32,400 | 14.9 | 2.5 | −4.3 to −1.4 | −1.6 (−2.6 to −0.6) | <0.001 | 0.002 |
+| MuJoCo | Running − never running | 10,800 | 21.0 | 3.5 | −4.0 to +0.1 | −1.2 (−2.9 to +0.5) | 0.064 | 0.737 |
+| MuJoCo | Running − never running | 32,400 | 14.9 | 2.5 | −4.3 to −1.4 | −1.6 (−2.6 to −0.6) | <0.001 | 0.005 |
+
+<!-- end -->
+
+<!-- later robustness -->
+
+| Study | Planned contrast | Steps | SD | Detectable | t interval, 95% | Middle half, 95% | p | Holm p |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Retest | Discovery − primitive, corrected | 10,800 | 27.8 | 5.0 | −9.7 to −4.2 | −7.2 (−10.2 to −4.3) | <0.001 | <0.001 |
 | Retest | Discovery − primitive, change | 10,800 | 13.6 | 2.4 | −1.6 to +1.0 | 0.0 (−1.3 to +1.3) | 0.662 | 1.000 |
 | Retest | Discovery − primitive, corrected | 32,400 | 19.9 | 3.6 | −7.4 to −3.5 | −4.5 (−6.4 to −2.7) | <0.001 | <0.001 |
 | Retest | Discovery − primitive, change | 32,400 | 11.6 | 2.1 | −0.7 to +1.6 | +0.7 (−0.5 to +1.9) | 0.442 | 1.000 |
-| Retest | Skills on − off, corrected | 10,800 | 11.7 | 2.1 | −2.9 to −0.6 | −0.8 (−1.6 to 0.0) | 0.003 | 0.029 |
-| Retest | Skills on − off, change | 10,800 | 9.5 | 1.7 | −0.2 to +1.7 | +0.4 (−0.3 to +1.1) | 0.137 | 0.823 |
+| Retest | Skills on − off, corrected | 10,800 | 11.7 | 2.1 | −2.9 to −0.6 | −0.8 (−1.6 to 0.0) | 0.003 | 0.060 |
+| Retest | Skills on − off, change | 10,800 | 9.5 | 1.7 | −0.2 to +1.7 | +0.4 (−0.3 to +1.1) | 0.137 | 1.000 |
 | Retest | Skills on − off, corrected | 32,400 | 9.9 | 1.8 | −3.7 to −1.8 | −1.1 (−1.8 to −0.4) | <0.001 | <0.001 |
 | Retest | Skills on − off, change | 32,400 | 8.4 | 1.5 | −0.7 to +0.9 | 0.0 (−0.5 to +0.5) | 0.820 | 1.000 |
+| Speed | Skills on − off, slowed MuJoCo | 10,800 | 11.8 | 2.1 | −2.2 to +0.1 | −0.2 (−0.9 to +0.4) | 0.069 | 0.737 |
+| Speed | Skills on − off, slowed MuJoCo, change | 10,800 | 10.7 | 1.9 | +0.3 to +2.5 | +1.2 (+0.3 to +2.0) | 0.010 | 0.165 |
+| Speed | Skills on − off, slowed MuJoCo | 32,400 | 9.6 | 1.7 | −2.3 to −0.4 | −0.6 (−1.1 to 0.0) | 0.005 | 0.081 |
+| Speed | Skills on − off, slowed MuJoCo, change | 32,400 | 10.0 | 1.8 | +0.5 to +2.5 | +0.7 (+0.1 to +1.4) | 0.003 | 0.060 |
+| Speed | Skills on − off, faster training simulator | 10,800 | 10.2 | 1.8 | −0.4 to +1.6 | +0.7 (+0.1 to +1.3) | 0.267 | 1.000 |
+| Speed | Skills on − off, faster training simulator, change | 10,800 | 9.3 | 1.7 | −2.5 to −0.7 | −0.8 (−1.4 to −0.1) | <0.001 | 0.012 |
+| Speed | Skills on − off, faster training simulator | 32,400 | 8.8 | 1.6 | +0.1 to +1.8 | +0.7 (+0.2 to +1.3) | 0.032 | 0.452 |
+| Speed | Skills on − off, faster training simulator, change | 32,400 | 8.9 | 1.6 | −1.3 to +0.4 | −0.1 (−0.7 to +0.5) | 0.324 | 1.000 |
+| Stopping | Stoppable − full skills, MuJoCo | 10,800 | 4.5 | 0.7 | +0.9 to +1.8 | +0.5 (+0.3 to +0.9) | <0.001 | <0.001 |
+| Stopping | Stoppable − full skills, MuJoCo | 32,400 | 4.0 | 0.7 | +0.7 to +1.5 | +0.3 (+0.2 to +0.6) | <0.001 | <0.001 |
+| Stopping | Stoppable − no skills, MuJoCo | 10,800 | 11.0 | 1.8 | −2.2 to −0.1 | −0.2 (−0.9 to +0.5) | 0.040 | 0.519 |
+| Stopping | Stoppable − no skills, MuJoCo | 32,400 | 9.7 | 1.6 | −2.7 to −0.8 | −0.7 (−1.4 to −0.1) | <0.001 | 0.009 |
+| Environments | Discovery − primitive, training simulator | 10,800 | 20.8 | 3.5 | −1.5 to +2.6 | +0.3 (−1.7 to +2.3) | 0.606 | 1.000 |
+| Environments | Discovery − primitive, training simulator | 32,400 | 16.1 | 2.7 | −3.4 to −0.2 | −2.3 (−3.6 to −0.8) | 0.025 | 0.380 |
+| Environments | Discovery − primitive, MuJoCo | 10,800 | 19.4 | 3.2 | −4.7 to −0.9 | −3.2 (−4.7 to −1.6) | 0.004 | 0.081 |
+| Environments | Discovery − primitive, MuJoCo | 32,400 | 12.9 | 2.2 | −4.1 to −1.6 | −2.3 (−3.3 to −1.2) | <0.001 | <0.001 |
 
 <!-- end -->
+
+The middle half is often closer to zero than the mean for skill effects. In the original MuJoCo condition, running skills changed nothing for 28% of discovery learners at 10,800 steps and 32% at 32,400, because they held no skill, never used one or gained as often as they lost. The average loss comes mainly from a minority of learners with large losses.
 
 <!-- rates -->
 
@@ -231,9 +283,80 @@ The network input reached its cap in about 14% of training stages, so the correc
 
 With the cap removed, discovery trailed primitive learning by 8.3 points at 10,800 steps (95% interval 5.3 to 11.4) and 6.1 at 32,400 (3.6 to 8.6). The skill effect was +1.8 (+0.6 to +3.0) and −1.6 (−2.5 to −0.8). The positive value is the only case in MuJoCo where running skills helped. It is a secondary result from policies that had lost 16 to 20 points of success.
 
-## H. Computation and reproduction
+## H. Later tests: speed, stopping and other environments
 
-All studies ran on one laptop with a six-core AMD Ryzen 5 7535HS processor. Learners trained on the CPU with one Torch thread each. A learner took about 20 seconds at 10,800 steps and 40 at 32,400. The final study used 19.8 CPU hours of training and the tuning study 9.9. The retest took 2.2 hours on six processes.
+This study came after the retest and used the same 400 seeds and policies. Its [protocol](../DIAGNOSIS.md) was committed before any policy ran under these conditions on the main seeds. Nothing was retrained. The episode loop was first checked against the original warehouse records of 20 seeds in both engines, and every saved field matched.
+
+**Speed conditions.** In *MuJoCo, slowed*, forward and reverse commands follow the training simulator's top speed and rate of speed change. In *Training simulator, faster*, they follow MuJoCo's. One gain per condition was set on 100 calibration maps, without any policy, so that the mean mobility reading matched the other simulator. Turning, contact and friction kept each simulator's own rules. The adjusted intervals are at 99.375%, for eight primary quantities.
+
+<!-- speed -->
+
+| Condition | Steps | Planned reading | Original speed (95%) | Changed speed (adjusted) | Change (adjusted) |
+| --- | --- | --- | ---: | ---: | ---: |
+| MuJoCo, slowed | 10,800 | No support | −2.5 (−3.6 to −1.3) | −1.1 (−2.7 to +0.5) | +1.4 (−0.1 to +2.9) |
+| MuJoCo, slowed | 32,400 | Accounts for part of the loss | −2.9 (−3.9 to −1.9) | −1.4 (−2.7 to −0.1) | +1.5 (+0.2 to +2.8) |
+| Training simulator, faster | 10,800 | Reduces the benefit of skills | +2.2 (+1.2 to +3.3) | +0.6 (−0.8 to +1.9) | −1.6 (−2.9 to −0.4) |
+| Training simulator, faster | 32,400 | No support | +1.4 (+0.5 to +2.3) | +0.9 (−0.3 to +2.2) | −0.4 (−1.7 to +0.8) |
+
+<!-- end -->
+
+The protocol would have called speed the main cause only if slowing MuJoCo had accounted for the loss at both budgets and the faster training simulator had shown a clear negative change at both. Its overall reading is that speed contributes to the loss. Discovery still trailed primitive learning in the slowed MuJoCo by 5.6 points at 10,800 steps (95% interval 3.0 to 8.2) and 4.6 at 32,400 (2.7 to 6.6).
+
+**Stopping rules.** *Close to an obstacle* ends a skill after any command that leaves the front range reading below 0.24 of sensor range (1.25 m in the warehouse) or leaves no reading. The hand-written controller already used this threshold, and it was not tuned. *After every command* ends every skill after one command. The policy may choose the same skill again. The primary contrasts are the first two differences for the first rule in MuJoCo, listed as *Stopping* in Appendix F. All intervals below are unadjusted 95% intervals.
+
+<!-- stopping -->
+
+| Skills end | Simulator | Steps | Minus full skills | Minus no skills | Minus primitive | Ended early |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Close to an obstacle | Training simulator | 10,800 | −0.5 (−0.9 to −0.1) | +1.7 (+0.6 to +2.7) | −1.8 (−4.1 to +0.6) | 18% |
+| Close to an obstacle | Training simulator | 32,400 | −0.4 (−0.8 to −0.1) | +0.9 (+0.1 to +1.8) | −0.7 (−2.4 to +1.1) | 13% |
+| Close to an obstacle | MuJoCo | 10,800 | +1.3 (+0.9 to +1.8) | −1.1 (−2.2 to −0.1) | −5.3 (−8.0 to −2.7) | 19% |
+| Close to an obstacle | MuJoCo | 32,400 | +1.1 (+0.7 to +1.5) | −1.8 (−2.7 to −0.8) | −4.8 (−6.8 to −2.9) | 14% |
+| After every command | Training simulator | 10,800 | −0.7 (−1.5 to +0.1) | +1.5 (+0.7 to +2.4) | −1.9 (−4.3 to +0.4) | 99% |
+| After every command | Training simulator | 32,400 | −1.1 (−1.8 to −0.4) | +0.3 (−0.5 to +1.0) | −1.3 (−3.1 to +0.4) | 99% |
+| After every command | MuJoCo | 10,800 | +2.4 (+1.6 to +3.2) | −0.1 (−1.1 to +0.9) | −4.3 (−6.8 to −1.7) | 99% |
+| After every command | MuJoCo | 32,400 | +2.2 (+1.5 to +3.0) | −0.6 (−1.4 to +0.2) | −3.7 (−5.6 to −1.8) | 99% |
+
+<!-- end -->
+
+In the training simulator both rules lowered success slightly. Following a sequence to its end was worth a little there, which fits the way the skills were selected.
+
+**Five other environments.** Each policy ran on 20 new maps per environment and seed. All five environments were part of training. Policies received the mobility reading from their own training stage in that environment. Skills blocked in the last training stage stayed blocked. The primary quantity is the mean difference over the five environments, listed as *Environments* in Appendix F. The intervals below are unadjusted, and no correction covers the comparison of single environments.
+
+<!-- environments -->
+
+| Environment | Simulator | Steps | Primitive | Discovery | Hand-written | Discovery − primitive | Skills on − off |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hospital | Training simulator | 10,800 | 43.2% | 39.6% | 59.9% | −3.6 (−6.1 to −1.2) | +0.7 (−0.6 to +1.9) |
+| Hospital | Training simulator | 32,400 | 54.3% | 52.5% | 59.9% | −1.8 (−3.9 to +0.4) | +0.1 (−1.1 to +1.2) |
+| Hospital | MuJoCo | 10,800 | 42.4% | 34.7% | 52.5% | −7.7 (−10.1 to −5.3) | −2.5 (−3.8 to −1.2) |
+| Hospital | MuJoCo | 32,400 | 55.6% | 50.9% | 52.5% | −4.7 (−6.9 to −2.6) | −3.8 (−5.0 to −2.6) |
+| Forest | Training simulator | 10,800 | 68.5% | 68.2% | 90.8% | −0.3 (−2.9 to +2.4) | −1.7 (−3.0 to −0.4) |
+| Forest | Training simulator | 32,400 | 82.4% | 78.9% | 90.8% | −3.5 (−5.5 to −1.4) | −2.1 (−3.3 to −1.0) |
+| Forest | MuJoCo | 10,800 | 78.1% | 78.1% | 94.4% | 0.0 (−2.5 to +2.5) | +0.4 (−0.9 to +1.8) |
+| Forest | MuJoCo | 32,400 | 89.5% | 88.1% | 94.4% | −1.5 (−3.1 to +0.1) | −1.2 (−2.1 to −0.4) |
+| Ice | Training simulator | 10,800 | 68.9% | 74.5% | 100.0% | +5.6 (+1.2 to +9.9) | +4.3 (+2.0 to +6.6) |
+| Ice | Training simulator | 32,400 | 86.6% | 86.3% | 100.0% | −0.2 (−3.5 to +3.1) | +1.4 (−0.3 to +3.3) |
+| Ice | MuJoCo | 10,800 | 83.2% | 81.9% | 99.7% | −1.2 (−4.8 to +2.3) | +1.8 (0.0 to +3.6) |
+| Ice | MuJoCo | 32,400 | 94.5% | 94.1% | 99.7% | −0.3 (−2.4 to +1.6) | +0.5 (−0.5 to +1.6) |
+| Disaster | Training simulator | 10,800 | 21.0% | 16.9% | 11.4% | −4.1 (−5.8 to −2.3) | −0.4 (−1.5 to +0.7) |
+| Disaster | Training simulator | 32,400 | 26.5% | 21.7% | 11.4% | −4.8 (−6.5 to −3.0) | −1.0 (−1.9 to 0.0) |
+| Disaster | MuJoCo | 10,800 | 32.4% | 26.2% | 27.0% | −6.2 (−8.3 to −4.1) | −0.9 (−2.1 to +0.3) |
+| Disaster | MuJoCo | 32,400 | 42.9% | 35.7% | 27.0% | −7.2 (−9.3 to −5.1) | −2.7 (−3.8 to −1.6) |
+| Low gravity | Training simulator | 10,800 | 52.1% | 57.1% | 99.7% | +5.1 (+1.3 to +8.8) | +1.9 (−0.2 to +4.0) |
+| Low gravity | Training simulator | 32,400 | 64.3% | 65.5% | 99.7% | +1.2 (−2.1 to +4.5) | +2.7 (+0.8 to +4.7) |
+| Low gravity | MuJoCo | 10,800 | 74.1% | 75.1% | 99.1% | +1.0 (−2.0 to +4.0) | +0.5 (−1.3 to +2.3) |
+| Low gravity | MuJoCo | 32,400 | 83.1% | 82.7% | 99.1% | −0.4 (−2.9 to +2.0) | +0.5 (−1.0 to +2.0) |
+| Mean of five | Training simulator | 10,800 | 50.7% | 51.3% | 72.4% | +0.5 (−1.5 to +2.6) | +0.9 (0.0 to +1.9) |
+| Mean of five | Training simulator | 32,400 | 62.8% | 61.0% | 72.4% | −1.8 (−3.4 to −0.2) | +0.2 (−0.6 to +1.0) |
+| Mean of five | MuJoCo | 10,800 | 62.0% | 59.2% | 74.5% | −2.8 (−4.7 to −0.9) | −0.1 (−1.0 to +0.7) |
+| Mean of five | MuJoCo | 32,400 | 73.1% | 70.3% | 74.5% | −2.8 (−4.1 to −1.6) | −1.3 (−2.0 to −0.7) |
+
+<!-- end -->
+
+## I. Computation and reproduction
+
+All studies ran on one laptop with a six-core AMD Ryzen 5 7535HS processor. Learners trained on the CPU with one Torch thread each. A learner took about 20 seconds at 10,800 steps and 40 at 32,400. The final study used 19.8 CPU hours of training and the tuning study 9.9. The retest took 2.2 hours on six processes and the study in Appendix H about 3.5.
 
 The software was Python 3.14.7, PyTorch 2.14.0, NumPy 2.5.2, Gymnasium 1.3.0 and MuJoCo 3.8.0 on Windows. The file `research/environment.txt` lists exact versions. Results were reproduced exactly on this machine. We have not tested whether another processor or operating system gives identical trajectories.
 
@@ -243,11 +366,11 @@ Each study folder holds a manifest with SHA-256 hashes of the protocol and code 
 - **Rebuild one report from saved records:** `python -m embodied.final results/final --report-only`
 - **Repeat a study:** give its command a new output folder, as its protocol shows.
 
-## I. What could undermine these results
+## J. What could undermine these results
 
 - **One algorithm, one kind of skill.** Skills are fixed sequences of at most five commands. Skills with feedback may behave differently.
 - **Weak skill selection.** Four short comparisons per decision admit some skills by luck. Better selection could change the value of skills, at a higher search cost.
 - **Untuned search.** The update rate was tuned for both learners. The search settings were not, which may understate discovery.
-- **One return task.** Success was measured only on returning to the warehouse.
+- **One return task.** The planned studies measured success only on returning to the warehouse. The later test in other environments reused environments from training.
 - **Shared parts.** The simulators share sensing and map code. Agreement between them would not rule out errors there.
-- **Policies were chosen by neither engine, but questions were.** The skills-off test and the retest were designed after seeing the MuJoCo results, on the same maps.
+- **Policies were chosen by neither engine, but questions were.** The skills-off test, the retest and the tests in Appendix H were designed after seeing the MuJoCo results, on the same policies.
