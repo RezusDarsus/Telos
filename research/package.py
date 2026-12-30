@@ -20,7 +20,7 @@ GRID = {
 def entries():
     for filename in ("README.md", "EMBODIED.md", "PROTOCOL.md", "PAPER.md", "GRID.md",
                      "MATCHED.md", "FOLLOWUP.md", "MECHANISM.md", "TUNING.md", "FINAL.md", "CROSSCHECK.md", "RETEST.md",
-                     "DIAGNOSIS.md", "REPEAT.md",
+                     "DIAGNOSIS.md", "REPEAT.md", "GAP.md",
                      "studio_theme.py", ".gitignore", ".gitattributes", "LICENSE", "CITATION.cff"):
         yield ROOT / filename
     for directory in ("embodied", "robotics", "tests", "research"):
