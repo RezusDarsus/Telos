@@ -1,0 +1,432 @@
+{
+  "totals": {
+    "fast:reactive": {
+      "attempts": 20000,
+      "success": 11682,
+      "contacts": 139826,
+      "option_calls": 0,
+      "steps": 1108404,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "mujoco:reactive": {
+      "attempts": 20000,
+      "success": 14563,
+      "contacts": 100558,
+      "option_calls": 0,
+      "steps": 933380,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "fast:primitive_1x_2u": {
+      "attempts": 20000,
+      "success": 8956,
+      "contacts": 141131,
+      "option_calls": 0,
+      "steps": 1278890,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "mujoco:primitive_1x_2u": {
+      "attempts": 20000,
+      "success": 10867,
+      "contacts": 124303,
+      "option_calls": 0,
+      "steps": 1291925,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "fast:reuse_1x_2u": {
+      "attempts": 20000,
+      "success": 8571,
+      "contacts": 148123,
+      "option_calls": 61181,
+      "steps": 1253826,
+      "skill_steps": 256697,
+      "skill_contacts": 20429,
+      "stops": 0
+    },
+    "fast:reuse_1x_2u_off": {
+      "attempts": 20000,
+      "success": 8374,
+      "contacts": 146548,
+      "option_calls": 0,
+      "steps": 1282088,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "mujoco:reuse_1x_2u": {
+      "attempts": 20000,
+      "success": 9511,
+      "contacts": 137816,
+      "option_calls": 56285,
+      "steps": 1266601,
+      "skill_steps": 233680,
+      "skill_contacts": 23402,
+      "stops": 0
+    },
+    "mujoco:reuse_1x_2u_off": {
+      "attempts": 20000,
+      "success": 10286,
+      "contacts": 128788,
+      "option_calls": 0,
+      "steps": 1317209,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "fast:given_1x_2u": {
+      "attempts": 20000,
+      "success": 10599,
+      "contacts": 136426,
+      "option_calls": 142263,
+      "steps": 1143830,
+      "skill_steps": 547721,
+      "skill_contacts": 31317,
+      "stops": 0
+    },
+    "fast:given_1x_2u_off": {
+      "attempts": 20000,
+      "success": 8430,
+      "contacts": 142959,
+      "option_calls": 0,
+      "steps": 1360867,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "mujoco:given_1x_2u": {
+      "attempts": 20000,
+      "success": 11180,
+      "contacts": 131575,
+      "option_calls": 124968,
+      "steps": 1088543,
+      "skill_steps": 482654,
+      "skill_contacts": 36086,
+      "stops": 0
+    },
+    "mujoco:given_1x_2u_off": {
+      "attempts": 20000,
+      "success": 10447,
+      "contacts": 130371,
+      "option_calls": 0,
+      "steps": 1326272,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "fast:primitive_3x_1u": {
+      "attempts": 20000,
+      "success": 10425,
+      "contacts": 135087,
+      "option_calls": 0,
+      "steps": 1156616,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "mujoco:primitive_3x_1u": {
+      "attempts": 20000,
+      "success": 13426,
+      "contacts": 102376,
+      "option_calls": 0,
+      "steps": 1151033,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "fast:reuse_3x_1u": {
+      "attempts": 20000,
+      "success": 10103,
+      "contacts": 138777,
+      "option_calls": 69806,
+      "steps": 1166512,
+      "skill_steps": 268837,
+      "skill_contacts": 15630,
+      "stops": 0
+    },
+    "fast:reuse_3x_1u_off": {
+      "attempts": 20000,
+      "success": 9746,
+      "contacts": 139238,
+      "option_calls": 0,
+      "steps": 1199498,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "mujoco:reuse_3x_1u": {
+      "attempts": 20000,
+      "success": 12019,
+      "contacts": 117896,
+      "option_calls": 65965,
+      "steps": 1153297,
+      "skill_steps": 251770,
+      "skill_contacts": 18795,
+      "stops": 0
+    },
+    "mujoco:reuse_3x_1u_off": {
+      "attempts": 20000,
+      "success": 12536,
+      "contacts": 111688,
+      "option_calls": 0,
+      "steps": 1189223,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "fast:given_3x_1u": {
+      "attempts": 20000,
+      "success": 11229,
+      "contacts": 130494,
+      "option_calls": 126046,
+      "steps": 1100147,
+      "skill_steps": 472686,
+      "skill_contacts": 23097,
+      "stops": 0
+    },
+    "fast:given_3x_1u_off": {
+      "attempts": 20000,
+      "success": 10514,
+      "contacts": 134885,
+      "option_calls": 0,
+      "steps": 1166718,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    },
+    "mujoco:given_3x_1u": {
+      "attempts": 20000,
+      "success": 12352,
+      "contacts": 116669,
+      "option_calls": 112508,
+      "steps": 1078168,
+      "skill_steps": 423052,
+      "skill_contacts": 25337,
+      "stops": 0
+    },
+    "mujoco:given_3x_1u_off": {
+      "attempts": 20000,
+      "success": 12837,
+      "contacts": 112386,
+      "option_calls": 0,
+      "steps": 1149343,
+      "skill_steps": 0,
+      "skill_contacts": 0,
+      "stops": 0
+    }
+  },
+  "given-reuse:fast@1x": {
+    "difference": 10.14,
+    "ci95": [
+      8.055,
+      12.205
+    ],
+    "adjusted": [
+      7.484968749999998,
+      12.760031250000011
+    ],
+    "reading": "Given repeats are worth more than discovery"
+  },
+  "given-reuse:fast@3x": {
+    "difference": 5.63,
+    "ci95": [
+      3.68,
+      7.57
+    ],
+    "adjusted": [
+      3.16,
+      8.115093750000034
+    ],
+    "reading": "Given repeats are worth more than discovery"
+  },
+  "given-reuse:mujoco@1x": {
+    "difference": 8.345,
+    "ci95": [
+      6.099875000000002,
+      10.55
+    ],
+    "adjusted": [
+      5.459968749999998,
+      11.16
+    ],
+    "reading": "Given repeats are worth more than discovery"
+  },
+  "given-reuse:mujoco@3x": {
+    "difference": 1.665,
+    "ci95": [
+      -0.505124999999998,
+      3.87
+    ],
+    "adjusted": [
+      -1.1099999999999999,
+      4.505
+    ],
+    "reading": "No more than a small difference"
+  },
+  "given-primitive:fast@1x": {
+    "difference": 8.215,
+    "ci95": [
+      6.124875000000002,
+      10.345
+    ],
+    "adjusted": [
+      5.539968749999998,
+      10.94
+    ],
+    "reading": "Resolved"
+  },
+  "given-primitive:fast@3x": {
+    "difference": 4.02,
+    "ci95": [
+      2.1850000000000005,
+      5.845
+    ],
+    "adjusted": [
+      1.7300000000000002,
+      6.37
+    ],
+    "reading": "Resolved"
+  },
+  "given-primitive:mujoco@1x": {
+    "difference": 1.565,
+    "ci95": [
+      -0.6949999999999998,
+      3.8
+    ],
+    "adjusted": [
+      -1.2850625000000044,
+      4.370031250000011
+    ],
+    "reading": "Small"
+  },
+  "given-primitive:mujoco@3x": {
+    "difference": -5.37,
+    "ci95": [
+      -7.275,
+      -3.515
+    ],
+    "adjusted": [
+      -7.7700312500000015,
+      -3.01
+    ],
+    "reading": "Resolved"
+  },
+  "reuse-primitive:fast@1x": {
+    "difference": -1.9250000000000003,
+    "ci95": [
+      -4.335124999999998,
+      0.53
+    ],
+    "adjusted": [
+      -4.955,
+      1.2199999999999998
+    ],
+    "reading": "Small. Repeated"
+  },
+  "reuse-primitive:fast@3x": {
+    "difference": -1.61,
+    "ci95": [
+      -3.48,
+      0.18999999999999992
+    ],
+    "adjusted": [
+      -4.01,
+      0.7000312500000111
+    ],
+    "reading": "Small. Repeated"
+  },
+  "reuse-primitive:mujoco@1x": {
+    "difference": -6.78,
+    "ci95": [
+      -9.315,
+      -4.17
+    ],
+    "adjusted": [
+      -9.990031250000003,
+      -3.495
+    ],
+    "reading": "Resolved. Repeated"
+  },
+  "reuse-primitive:mujoco@3x": {
+    "difference": -7.035,
+    "ci95": [
+      -9.185,
+      -4.95
+    ],
+    "adjusted": [
+      -9.745,
+      -4.3349062499999675
+    ],
+    "reading": "Resolved. Repeated"
+  },
+  "reuse on-off:fast@1x": {
+    "difference": 0.985,
+    "ci95": [
+      -1.8718360195179017e-16,
+      1.965
+    ]
+  },
+  "reuse on-off:fast@3x": {
+    "difference": 1.785,
+    "ci95": [
+      0.9549999999999998,
+      2.64
+    ]
+  },
+  "reuse on-off:mujoco@1x": {
+    "difference": -3.875,
+    "ci95": [
+      -5.025,
+      -2.755
+    ]
+  },
+  "reuse on-off:mujoco@3x": {
+    "difference": -2.585,
+    "ci95": [
+      -3.675,
+      -1.51
+    ]
+  },
+  "given on-off:fast@1x": {
+    "difference": 10.845,
+    "ci95": [
+      9.379875000000004,
+      12.33
+    ]
+  },
+  "given on-off:fast@3x": {
+    "difference": 3.575,
+    "ci95": [
+      2.66,
+      4.505
+    ]
+  },
+  "given on-off:mujoco@1x": {
+    "difference": 3.665,
+    "ci95": [
+      1.945,
+      5.41
+    ]
+  },
+  "given on-off:mujoco@3x": {
+    "difference": -2.425,
+    "ci95": [
+      -3.385,
+      -1.475
+    ]
+  },
+  "skills@1x": {
+    "accepted": 539,
+    "forward": 312
+  },
+  "skills@3x": {
+    "accepted": 486,
+    "forward": 361
+  }
+}
