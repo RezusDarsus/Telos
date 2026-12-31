@@ -26,11 +26,16 @@ ORIGINAL = ("Five arms", "Final", "MuJoCo")  # Studies planned before the MuJoCo
 ENVIRONMENTS = (("hospital", "Hospital"), ("forest", "Forest"), ("ice", "Ice"), ("disaster", "Disaster"),
                 ("unknown_planet", "Low gravity"))
 SIMULATORS = (("fast", "Training simulator"), ("mujoco", "MuJoCo"))
+# Contrasts on the source of the remaining gap: left and right learner, name, and whether the first 400 seeds count.
+SEARCH_COST = (("unused_{}", "primitive_{}", "Search, steps stored − primitive", False),
+               ("reuse_{}_off", "unused_{}", "Discovery, skills off − search, steps stored", False),
+               ("discard_{}", "primitive_{}", "Search, steps discarded − primitive", True),
+               ("unused_{}", "discard_{}", "Search, steps stored − steps discarded", True))
 
 
 @cache
-def columns(study):
-    with (RESULTS / study / "seeds.csv").open(encoding="utf-8", newline="") as stream:
+def columns(study, name="seeds"):
+    with (RESULTS / study / f"{name}.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     return {key: np.array([float(row[key]) for row in rows]) for key in rows[0]}
 
@@ -41,9 +46,9 @@ def gap(study, left, right):
     return 100 * (data[left] - data[right])
 
 
-def scaled(study):
+def scaled(study, name="seeds"):
     """Percentages scaled before subtracting, as in the later studies' reports, so that exact ties round the same way."""
-    data = {name: 100 * values for name, values in columns(study).items()}
+    data = {key: 100 * values for key, values in columns(study, name).items()}
     return lambda left, right: data[left] - data[right]
 
 
@@ -89,6 +94,19 @@ def planned():
             for steps, key in BUDGETS:
                 yield ("Repeats", f"{name}, {simulator if engine == 'mujoco' else simulator.lower()}", steps, 4,
                        difference(f"{engine}:{left}_{key}", f"{engine}:{right}_{key}"))
+    new = columns("gap")["seed"] >= 1000
+    for left, right, name, everyone in SEARCH_COST:
+        yield "Search cost", name, "both", 4, search_cost("mujoco", left, right)[new | everyone]
+    difference = scaled("gap", "reverse")
+    for left, right, name in (("fewer", "primitive", "Fewer updates − primitive"),
+                              ("shadow", "fewer", "Search, steps discarded − fewer updates")):
+        yield "Reverse test", name, "10,800", 2, difference(f"{left}_success", f"{right}_success")
+
+
+def search_cost(engine, left, right, budgets=BUDGETS):
+    """Paired differences of the study on the remaining gap, averaged over the given budgets within each seed."""
+    difference = scaled("gap")
+    return np.mean([difference(f"{engine}:{left.format(key)}", f"{engine}:{right.format(key)}") for _, key in budgets], axis=0)
 
 
 def bootstrap(values, *levels, statistic=None):
@@ -327,6 +345,24 @@ def repeats():
             table(("Policies", "Simulator", "Steps", "Skills on − off", "Skills off − primitive"), effects, words=2))
 
 
+def remaining_gap():
+    """Success with single commands only, and the planned contrasts by budget and simulator, over all 800 seeds."""
+    data = columns("gap")
+
+    def cell(values, signed=True):
+        return f"{number(values.mean(), signed)}{'' if signed else '%'} ({span(bootstrap(values, 0.95)[0], signed)})"
+
+    learners = [(name, steps, *(cell(100 * data[f"{engine}:{arm.format(key)}"], False) for engine, _ in SIMULATORS))
+                for arm, name in (("primitive_{}", "Primitive"), ("reuse_{}_off", "Discovery, skills off"),
+                                  ("unused_{}", "Search, steps stored"), ("discard_{}", "Search, steps discarded"))
+                for steps, key in BUDGETS]
+    effects = [(name, simulator, *(cell(search_cost(engine, left, right, budgets))
+                                   for budgets in (BUDGETS[:1], BUDGETS[1:], BUDGETS)))
+               for left, right, name, _ in SEARCH_COST for engine, simulator in SIMULATORS]
+    return (table(("Learner", "Steps", "Training simulator", "MuJoCo"), learners, words=2),
+            table(("Contrast", "Simulator", "10,800 steps", "32,400 steps", "Mean"), effects, words=2))
+
+
 def tables():
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(analyse, planned()))
@@ -356,6 +392,7 @@ def tables():
     generated["retest gaps"], generated["retest arms"] = retest()
     generated["speed"], generated["stopping"], generated["environments"] = diagnosis()
     generated["repeat rates"], generated["repeat effects"] = repeats()
+    generated["gap rates"], generated["gap effects"] = remaining_gap()
     return generated, stream.getvalue()
 
 

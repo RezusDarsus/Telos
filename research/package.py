@@ -44,10 +44,11 @@ def entries():
             for artifact in ("demo.json", "episodes.jsonl", "lineage.json", "memory.json",
                              "policy.json", "summary.json"):
                 yield base / "runs" / run / artifact
-    for study in ("mechanism", "tuning", "final", "crosscheck", "masked-transfer", "retest", "diagnosis", "repeat"):
+    for study in ("mechanism", "tuning", "final", "crosscheck", "masked-transfer", "retest", "diagnosis", "repeat", "gap"):
         for name in ("REPORT.md", "seeds.csv", "contrasts.json", "choice.json", "manifest.json"):
             if name != ("contrasts.json" if study == "tuning" else "choice.json"):
                 yield RESULTS / study / name
+    yield RESULTS / "gap/reverse.csv"
     yield from (RESULTS / "mechanism/frozen").glob("*")
     for regime in ("lifelong", "primitive", "reset", "frozen-prior"):
         for seed in range(20, 25):

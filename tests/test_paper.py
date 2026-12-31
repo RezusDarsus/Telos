@@ -115,8 +115,10 @@ class PaperNumbers(unittest.TestCase):
                        ("Final", "Running − never running", "10,800"))
         original = [float(r["p"]) for r in rows if r["study"] in ("Five arms", "Final", "MuJoCo")]
         later = float(fragile["p"]) * sum(p >= float(fragile["p"]) for p in original)
-        self.assertEqual((len(original), len(rows)), (11, 47))
-        self.quoted(f"p = {later:.2f} over the eleven", f"p = {float(fragile['holm']):.2f} once the 36")
+        self.assertEqual((len(original), len(rows)), (11, 53))
+        self.quoted(f"p = {later:.2f} over the eleven", f"p = {float(fragile['holm']):.2f} once the 42")
+        speed = next(r for r in rows if (r["contrast"], r["steps"]) == ("Skills on − off, slowed MuJoCo, change", "32,400"))
+        self.quoted(f"p = {float(speed['holm']):.2f} after correction over all {len(rows)}")
 
     def test_speed_stopping_and_other_environments(self):
         import csv
@@ -222,6 +224,61 @@ class PaperNumbers(unittest.TestCase):
             best = max(rate[f"{engine}:{arm}_3x_1u"].mean() for arm in ("primitive", "reuse", "given"))
             self.quoted(f"{number(rate[f'{engine}:reactive'].mean())}% against {number(best)}%")
 
+    def test_cost_of_searching(self):
+        import csv
+        import json
+
+        import numpy as np
+
+        saved = json.loads((ROOT / "results/gap/contrasts.json").read_text(encoding="utf-8"))
+
+        def span(pair, signed=True):
+            return " to ".join(number(x, signed) for x in pair)
+
+        for key, name in (("A1", "Search, steps stored − primitive"),
+                          ("A2", "Discovery, skills off − search, steps stored"),
+                          ("A3", "Search, steps discarded − primitive"),
+                          ("A4", "Search, steps stored − steps discarded"),
+                          ("B1", "Fewer updates − primitive"),
+                          ("B2", "Search, steps discarded − fewer updates")):
+            row = saved[key]
+            self.quoted(f"| {name} | {row['seeds']} | {number(row['difference'], True)} | {span(row['ci95'])} | {span(row['adjusted'])} |")
+        # The planned rules left both sources unresolved because the second interval of each pair passed 2.5 points.
+        self.assertEqual((saved["source"], saved["cost"]), ("Unresolved", "Unresolved"))
+        self.assertTrue(all(saved[key]["adjusted"][1] >= 2.5 for key in ("A2", "A4")))
+        self.quoted("so the formal reading is *unresolved*", "leaves the formal reading unresolved")
+        with (ROOT / "results/gap/seeds.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([int(r["seed"]) for r in rows], list(range(600, 1400)))
+
+        def gap(engine, left, right, *budgets):
+            return np.mean([[100 * (float(r[f"{engine}:{left}_{b}"]) - float(r[f"{engine}:{right}_{b}"])) for r in rows]
+                            for b in budgets]).item()
+
+        both = ("1x_2u", "3x_1u")
+        searched = [number(-gap(engine, "unused", "primitive", *both)) for engine in ("mujoco", "fast")]
+        self.quoted("trailed by {} points in MuJoCo and by {} in the training simulator".format(*searched))
+        extra = saved["A1:mujoco-fast"]
+        self.quoted(f"was {number(-extra['difference'])} points (unadjusted 95% interval "
+                    f"{span([-x for x in reversed(extra['ci95'])], False)})")
+        for budget, phrase in zip(both, ("lost practice cost {} points and the stored steps returned {} (unadjusted 95% interval {})",
+                                         "lost practice cost {} points and the stored steps cost another {} ({})")):
+            stored = saved[f"A4:mujoco@{budget[0]}x:800"]
+            low, high = sorted(abs(x) for x in stored["ci95"])
+            self.quoted(phrase.format(number(-gap("mujoco", "discard", "primitive", budget)),
+                                      number(abs(stored["difference"])), span((low, high), False)))
+        self.quoted(f"lost practice cost {number(-gap('fast', 'discard', 'primitive', '1x_2u'))} points in the training simulator")
+        with (ROOT / "results/gap/reverse.csv").open(encoding="utf-8", newline="") as stream:
+            back = list(csv.DictReader(stream))
+        self.assertEqual([int(r["seed"]) for r in back], list(range(1400, 1800)))
+        self.assertTrue(all(r["fewer_updates"] == r["shadow_updates"] for r in back))
+        full, fewer, search = (100 * np.mean([float(r[f"{n}_success"]) for r in back]) for n in ("primitive", "fewer", "shadow"))
+        updates = [np.mean([float(r[f"{n}_updates"]) for r in back]) for n in ("fewer", "primitive")]
+        self.quoted(f"fell from {number(full)}% to {number(fewer)}%", f"searched reached {number(search)}%",
+                    f"{updates[0]:,.0f} on average instead of {updates[1]:,.0f}")
+        low, high = saved["share"]["ci95"]
+        self.quoted(f"reproduced {saved['share']['share']:.0%} of the loss from searching (unadjusted 95% interval {low:.0%} to {high:.0%})")
+
     @unittest.skipUnless(find_spec("scipy"), "The appendix statistics need SciPy")
     def test_appendix_tables_match_the_saved_results(self):
         from research.contrasts import fill, tables
@@ -248,10 +305,17 @@ class PaperLayout(unittest.TestCase):
         from research.build_paper import document
 
         text = "\n\n".join((ROOT / "research" / name).read_text(encoding="utf-8") for name in ("paper.md", "appendix.md"))
-        for kind, pattern, total in (("tab", r"^\*\*Table (\d+)\.\*\*", 26), ("fig", r"^!\[Figure (\d+)\.", 7)):
+        for kind, pattern, total in (("tab", r"^\*\*Table (\d+)\.\*\*", 29), ("fig", r"^!\[Figure (\d+)\.", 7)):
             self.assertEqual([int(n) for n in re.findall(pattern, text, re.M)], list(range(1, total + 1)))
             cited = set(re.findall(rf"\\ref\{{{kind}:(\d+)\}}", document()))
             self.assertEqual({int(n) for n in cited}, set(range(1, total + 1)))
+
+    def test_every_section_is_numbered_and_every_reference_is_a_link(self):
+        from research.build_paper import document
+
+        text = document()
+        self.assertNotRegex(text, r"section\*\{(?:\d|[A-Z]\.)")
+        self.assertNotRegex(text, r"\b(?:Appendix|Appendices|Sections?|Tables?|Figures?) [A-Z\d]\b")
 
 
 if __name__ == "__main__":
